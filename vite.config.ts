@@ -1,5 +1,5 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
@@ -12,4 +12,8 @@ export default defineConfig({
     }),
     tailwindcss(),
   ],
-})
+  server: {
+    open: true,
+    port: 3000,
+  },
+});
