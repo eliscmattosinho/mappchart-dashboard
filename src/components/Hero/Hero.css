@@ -1,0 +1,32 @@
+.hero {
+    width: 100%;
+    min-height: 100vh;
+    background-image: url("../../assets/purple-cat.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #2e204c4d;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1;
+}
+
+.hero>* {
+    position: relative;
+    z-index: 2;
+}
+
+.goal-input {
+  outline: none;
+  border: none;
+  background: transparent;
+  caret-color: white;
+  color: rgba(255, 255, 255, 0.6);
+}
