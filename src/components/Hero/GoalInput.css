@@ -1,0 +1,7 @@
+.goal-input {
+  outline: none;
+  border: none;
+  background: transparent;
+  caret-color: white;
+  color: rgba(255, 255, 255, 0.6);
+}
