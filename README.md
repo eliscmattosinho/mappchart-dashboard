@@ -1,4 +1,4 @@
-# ![MappChart logo](/logo.png)
+# ![MappChart logo](./public/logo.png)
 
 ## Overview
 

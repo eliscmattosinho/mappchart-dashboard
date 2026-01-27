@@ -1,0 +1,102 @@
+.folder-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px;
+}
+
+.folder {
+    position: relative;
+    width: 300px;
+    height: 230px;
+    border-radius: 6px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 10px 16px rgba(0, 0, 0, 0.594);
+    background-color: var(--folder-color);
+}
+
+.folder-ear {
+    position: absolute;
+    top: -15px;
+    left: 0px;
+    width: 45px;
+    height: 20px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 10px;
+    background-color: var(--folder-color);
+}
+
+.folder-ear::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: -16px;
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 20px solid var(--folder-color);
+}
+
+.folder-body {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.folder-text {
+    text-align: center;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.folder-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
+}
+
+.paw-container,
+.mouse-container {
+    position: absolute;
+}
+
+.paw-container,
+.mouse-container,
+.folder-text {
+    color: var(--text-color);
+    opacity: 65%;
+}
+
+.paw-container {
+    top: -35px;
+    left: -14px;
+}
+
+.mouse-container {
+    bottom: -15px;
+    right: -12px;
+    display: flex;
+    align-items: baseline;
+}
+
+.mouse-container::before {
+    content: "......";
+    color: var(--text-color);
+    font-size: 12px;
+}
+
+.mouse {
+    transform: rotateY(180deg);
+}
