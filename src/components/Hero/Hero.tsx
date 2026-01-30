@@ -5,7 +5,7 @@ import "./Hero.css";
 
 export default function Hero() {
     return (
-        <section className="hero relative min-h-screen">
+        <section className="hero relative">
             <Header />
 
             <div className="hero-content flex flex-col items-center gap-10 justify-center min-h-screen pt-16">
