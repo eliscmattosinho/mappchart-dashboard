@@ -8,36 +8,39 @@ export default function Hero() {
         <section className="hero relative">
             <Header />
 
-            <div className="hero-content flex flex-col items-center gap-10 justify-center min-h-screen pt-16">
+            <div className="hero-content flex flex-col items-center gap-10 justify-center min-h-screen py-10">
                 <div className="folder-container folder-carrousel">
                     <Folder
                         color="#6a4c9c"
                         textColor="white"
                         text="Acompanhe sua jornada"
                         showIcons={true}
-                     />
+                    />
                     <Folder
                         color="#ECE4FF"
                         textColor="#553C84"
                         text="Entenda seu ritmo"
                         showIcons={true}
-                        purple={true} />
+                        purple={true}
+                    />
                     <Folder
                         color="#B9532F"
                         textColor="white"
                         text="Desbrave seus padrões"
                         showIcons={true}
-                     />
+                    />
                 </div>
 
                 <GoalInput />
 
-                <button
-                    type="button"
-                    className="bg-[rgba(128,104,174,0.65)] backdrop-blur-xs text-white border-none rounded-full px-5 py-3 cursor-pointer hover:scale-110 hover:shadow-xl duration-300 ease-in-out"
+                <label
+                    htmlFor="csv-upload"
+                    className="inline-block bg-[rgba(128,104,174,0.65)] backdrop-blur-xs text-white rounded-full px-5 py-3 cursor-pointer hover:scale-110 hover:shadow-xl transition-transform duration-300 ease-in-out"
                 >
-                    Upload your .csv
-                </button>
+                    Carregue seu .csv
+                </label>
+
+                <input id="csv-upload" type="file" accept=".csv" className="hidden" />
             </div>
         </section>
     );
