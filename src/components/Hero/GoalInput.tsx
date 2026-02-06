@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 
+import "./GoalInput.css";
+
 interface GoalInputProps {
   initialText?: string;
   min?: number;

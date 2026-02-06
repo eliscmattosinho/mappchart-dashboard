@@ -13,7 +13,7 @@ export default function Header() {
                 href="https://maratona.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className=" philosopher-regular flex items-center border border-white rounded-md px-3 py-1 text-white"
+                className=" philosopher-regular flex items-center border border-white rounded-md px-3 py-1 text-white hover:scale-105 hover:shadow-lg duration-300 ease-in-out"
             >
                 Maratona.app
             </a>

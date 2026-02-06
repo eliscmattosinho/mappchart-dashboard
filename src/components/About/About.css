@@ -1,0 +1,14 @@
+.about-logo {
+    width: 250px;
+}
+
+@media (min-width: 780px) {
+    .bottom-sheet {
+        max-width: 75%;
+        padding: 2rem 3rem 10rem 3rem;
+    }
+
+    .about-logo {
+        width: 350px;
+    }
+}
