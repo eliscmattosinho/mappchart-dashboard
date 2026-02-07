@@ -8,6 +8,51 @@
     "types": ["vite/client"],
     "skipLibCheck": true,
 
+    /* Alias */
+    "paths": {
+      // General
+      "@/*": [
+        "./src/*"
+      ],
+      "@sections/*": [
+        "./src/sections/*"
+      ],
+      "@contexts/*": [
+        "./src/contexts/*"
+      ],
+      "@hooks/*": [
+        "./src/hooks/*"
+      ],
+      "@assets/*": [
+        "./src/assets/*"
+      ],
+      "@components/*": [
+        "./src/components/*"
+      ],
+      "@data/*": [
+        "./src/data/*"
+      ],
+
+      // Assets icons
+      "@detail/*": [
+        "./src/assets/icons/detail/*"
+      ],
+      "@format/*": [
+        "./src/assets/icons/format/*"
+      ],
+      "@rate/*": [
+        "./src/assets/icons/rate/*"
+      ],
+
+      // UI access
+      "@badges/*": [
+        "./src/components/badges/*"
+      ],
+      "@charts/*": [
+        "./src/components/charts/*"
+      ],
+    },
+
     /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,

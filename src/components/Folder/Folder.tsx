@@ -1,10 +1,10 @@
 import React from "react";
 import "./Folder.scss";
 
-import DoublePaw from "../../assets/double-paw.svg";
-import PurpleDoublePaw from "../../assets/purple-double-paw.svg";
-import Mouse from "../../assets/mouse-toy.svg";
-import DarkMouse from "../../assets/purple-mouse-toy.svg";
+import DoublePaw from "@detail/double-paw.svg";
+import PurpleDoublePaw from "@detail/purple-double-paw.svg";
+import Mouse from "@detail/mouse-toy.svg";
+import DarkMouse from "@detail/purple-mouse-toy.svg";
 
 interface FolderProps {
   color: string;

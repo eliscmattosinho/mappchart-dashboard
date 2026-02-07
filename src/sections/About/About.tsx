@@ -1,7 +1,7 @@
 import Logo from "/logo.png";
 import "./About.css";
 
-import Footer from "../Footer/Footer";
+import Footer from "@sections/Footer/Footer";
 
 export default function About() {
     return (
