@@ -1,5 +1,5 @@
 import { motion, useCycle } from "framer-motion";
-import "./hourglass.scss";
+import "./Hourglass.scss";
 
 const PARTICLE_COUNT = 16;
 const BASE_SIZE = 220;
