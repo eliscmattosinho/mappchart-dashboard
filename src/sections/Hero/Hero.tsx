@@ -1,6 +1,6 @@
-import Header from "../Header/Header";
+import Header from "@sections/Header/Header";
 import GoalInput from "./GoalInput";
-import Folder from "../Folder/Folder";
+import Folder from "@components/Folder/Folder";
 import FolderCarousel from "./FolderCarousel";
 import "./Hero.css";
 
