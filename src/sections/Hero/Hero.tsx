@@ -4,6 +4,8 @@ import Folder from "@components/Folder/Folder";
 import FolderCarousel from "./FolderCarousel";
 import "./Hero.css";
 
+import { Sparkles } from "@components/Sparkles/Sparkles";
+
 export default function Hero() {
   return (
     <section className="hero relative">
@@ -53,12 +55,14 @@ export default function Hero() {
           <GoalInput />
 
           <div className="btn-upload">
-            <label
-              htmlFor="csv-upload"
-              className="inline-block bg-[rgba(128,104,174,0.65)] backdrop-blur-xs text-white rounded-full px-5 py-3 cursor-pointer hover:scale-110 hover:shadow-xl transition-transform duration-300 ease-in-out"
-            >
-              Carregue seu .csv
-            </label>
+            <Sparkles count={10}>
+              <label
+                htmlFor="csv-upload"
+                className="inline-block bg-[rgba(128,104,174,0.65)] backdrop-blur-xs text-white rounded-full px-5 py-3 cursor-pointer hover:scale-110 hover:shadow-xl transition-transform duration-300 ease-in-out"
+              >
+                Carregue seu .csv
+              </label>
+            </Sparkles>
             <input
               id="csv-upload"
               type="file"
