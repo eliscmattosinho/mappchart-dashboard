@@ -11,7 +11,7 @@ export default function About() {
             </figure>
 
             <div
-                className="bottom-sheet max-w-9/10 bg-linear-to-b from-[#553C84] to-[#2E204C] p-6 shadow-[16px_16px_16px_rgba(0,0,0,0.25)] rounded-t-[10px] pb-10"
+                className="bottom-sheet max-w-9/10 bg-linear-to-b from-[#553C84] to-[#2E204C] p-6 shadow-[16px_16px_16px_rgba(0,0,0,0.25)] rounded-[10px] pb-10"
             >
                 <article className="flex flex-col gap-6 text-justify text-white">
                     <h2 className="title w-full philosopher-bold mt-3">Sobre</h2>
