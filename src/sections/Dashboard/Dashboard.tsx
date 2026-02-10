@@ -3,7 +3,7 @@ import Maboo from "/maboo.png";
 import "./Dashboard.css";
 
 import Folder from "@components/Folder/Folder";
-import Hourglass from "@components/Loader/Hourglass";
+import Hourglass from "@/components/Hourglass/Hourglass";
 
 export default function Dashboard() {
     return (
