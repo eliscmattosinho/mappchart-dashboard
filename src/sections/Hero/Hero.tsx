@@ -12,7 +12,7 @@ export default function Hero() {
       <Header />
 
       <div className="hero-content flex items-center justify-center min-h-screen">
-        <div className="flex flex-col items-center gap-8">
+        <div className="flex flex-col items-center gap-12">
           <FolderCarousel
             items={[
               {

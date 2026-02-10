@@ -68,18 +68,32 @@ const Folder: React.FC<FolderProps> = ({
           {showIcons && (
             <div className="folder-icons">
               <figure className="paw-container">
-                <img src={image} className="double-paw" alt="Paw Icon" />
+                <img
+                  src={image}
+                  className="double-paw select-none"
+                  draggable="false"
+                  alt="Paw Icon"
+                />
               </figure>
 
               <figure className="mouse-container">
-                <img src={mouse} className="mouse" alt="Mouse Toy" />
+                <img
+                  src={mouse}
+                  className="mouse select-none"
+                  draggable="false"
+                  alt="Mouse Toy"
+                />
               </figure>
             </div>
           )}
 
           {children
             ? children
-            : text && <p className="folder-text philosopher-bold">{text}</p>}
+            : text && (
+              <p className="folder-text philosopher-bold pointer-events-none select-none">
+                {text}
+              </p>
+            )}
         </div>
       </div>
     </div>
