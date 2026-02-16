@@ -6,6 +6,8 @@
     .bottom-sheet {
         max-width: 75%;
         padding: 2rem 3rem 10rem 3rem;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
     }
 
     .about-logo {

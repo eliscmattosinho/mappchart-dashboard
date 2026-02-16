@@ -22,10 +22,3 @@
     position: relative;
     z-index: 2;
 }
-
-.folder-container {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    max-width: 300px;
-}

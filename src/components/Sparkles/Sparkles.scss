@@ -1,0 +1,42 @@
+.sparkles {
+  position: relative;
+  display: inline-flex;
+  overflow: visible;
+  padding: 0;
+
+  --sparkles-first-color: #5415ff;
+  --sparkles-second-color: #de32e2;
+  --sparkles-third-color: rgba(216, 170, 6, 0.529);
+  --sparkles-fourth-color: #2268e9;
+}
+
+.sparkles__content {
+  position: relative;
+  z-index: 1;
+}
+
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+
+  /* otimização */
+  will-change: transform, opacity;
+}
+
+/* cores */
+.sparkle--first path {
+  fill: var(--sparkles-first-color);
+}
+
+.sparkle--second path {
+  fill: var(--sparkles-second-color);
+}
+
+.sparkle--third path {
+  fill: var(--sparkles-third-color);
+}
+
+.sparkle--fourth path {
+  fill: var(--sparkles-fourth-color);
+}

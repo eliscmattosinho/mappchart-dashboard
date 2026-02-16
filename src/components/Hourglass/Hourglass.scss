@@ -1,0 +1,149 @@
+$purple: #7b61ff;
+
+/* CONTAINER */
+.hourglass-wrapper {
+    --size: 220px;
+    --particle-scale: calc(var(--size) / 220);
+
+    position: relative;
+    width: clamp(120px, var(--size), 260px);
+    aspect-ratio: 1 / 1;
+
+    display: grid;
+    place-items: center;
+}
+
+/* AMPULHETA */
+.hourglass {
+    position: relative;
+    width: 30%;
+    aspect-ratio: 2 / 3;
+    z-index: 2;
+    transform-origin: center;
+}
+
+/* VIDRO */
+.glass-shape {
+    position: absolute;
+    width: 100%;
+    height: 50%;
+    left: 0;
+
+    background: linear-gradient(120deg,
+            rgba(255, 255, 255, 0.55),
+            rgba(255, 255, 255, 0.08),
+            rgba(255, 255, 255, 0.35));
+
+    backdrop-filter: blur(18px) saturate(130%);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+
+    border-radius: 16%;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+        inset 0 -6px 12px rgba(0, 0, 0, 0.15),
+        0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Estrutura roxa */
+.glass-shape::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            rgba(123, 97, 255, 0.9),
+            rgba(86, 64, 200, 1));
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+}
+
+/* Espessura do vidro */
+.glass-shape::after {
+    content: "";
+    position: absolute;
+    top: 6%;
+    bottom: 6%;
+    left: 8%;
+    width: 3%;
+    background: linear-gradient(to bottom,
+            rgba(255, 255, 255, 0.8),
+            rgba(255, 255, 255, 0));
+    opacity: 0.6;
+}
+
+.glass-shape.top {
+    top: 0;
+    clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%);
+    border-top: 3px solid darkblue;
+}
+
+.glass-shape.bottom {
+    bottom: 0;
+    clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+    border-bottom: 3px solid darkblue;
+}
+
+/* AREIA */
+.sand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65%;
+    background: radial-gradient(circle at 50% 0%, #fff5cc, #d6b36a);
+    opacity: 0.9;
+    filter: blur(0.4px);
+    z-index: 1;
+}
+
+.sand.top {
+    top: 10%;
+    clip-path: polygon(0 0, 100% 0, 60% 100%, 40% 100%);
+}
+
+.sand.bottom {
+    bottom: 10%;
+    clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+}
+
+/* FLUXO */
+.sand-stream {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    width: 3%;
+    height: 6%;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, transparent, #e8d18a, transparent);
+    z-index: 1;
+}
+
+/* ARCOS */
+.arc {
+    position: absolute;
+    width: 72%;
+    aspect-ratio: 1 / 1;
+    border: clamp(2px, 0.8vw, 5px) solid transparent;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.arc-top {
+    border-top-color: darkblue;
+    transform: rotate(-35deg);
+}
+
+.arc-bottom {
+    border-bottom-color: darkblue;
+    transform: rotate(-35deg);
+}
+
+/* PARTÍCULAS */
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff, $purple);
+    opacity: 0.85;
+    z-index: 0;
+    transform: scale(var(--particle-scale));
+}
