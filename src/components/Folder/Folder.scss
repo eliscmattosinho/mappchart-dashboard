@@ -17,6 +17,7 @@
   flex-direction: column;
   box-shadow: 0 10px 16px rgba(0, 0, 0, 0.594);
   background-color: var(--folder-color);
+  z-index: 999;
 }
 
 /* Folder ear */
@@ -53,15 +54,6 @@
   border-left: 20px solid transparent;
   border-right: 20px solid transparent;
   border-bottom: 20px solid var(--folder-color);
-}
-
-.folder-ear-text {
-  font-size: clamp(1rem, var(--ear-text-size), 3rem);
-  line-height: 1;
-  color: var(--text-color);
-  white-space: nowrap;
-  user-select: none;
-  z-index: 1;
 }
 
 /* Body */

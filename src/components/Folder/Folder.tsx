@@ -6,7 +6,7 @@ import PurpleDoublePaw from "@detail/purple-double-paw.svg";
 import Mouse from "@detail/mouse-toy.svg";
 import DarkMouse from "@detail/purple-mouse-toy.svg";
 
-interface FolderProps {
+export interface FolderProps {
   color: string;
   text?: string;
   textColor?: string;
@@ -14,7 +14,8 @@ interface FolderProps {
   purple?: boolean;
   width?: number | string;
   height?: number | string;
-  earText?: string;
+
+  ear?: React.ReactNode;
   children?: React.ReactNode;
 }
 
@@ -29,13 +30,14 @@ const Folder: React.FC<FolderProps> = ({
   purple = false,
   width = DEFAULT_WIDTH,
   height = DEFAULT_HEIGHT,
-  earText,
+  ear,
   children,
 }) => {
   const image = purple ? PurpleDoublePaw : DoublePaw;
   const mouse = purple ? DarkMouse : Mouse;
 
   const numericWidth = typeof width === "number" ? width : DEFAULT_WIDTH;
+
   const scale = numericWidth / DEFAULT_WIDTH;
 
   return (
@@ -56,13 +58,7 @@ const Folder: React.FC<FolderProps> = ({
           } as React.CSSProperties
         }
       >
-        <span className="folder-ear">
-          {earText && (
-            <span className="folder-ear-text philosopher-regular cursor-pointer">
-              {earText}
-            </span>
-          )}
-        </span>
+        <span className="folder-ear">{ear}</span>
 
         <div className="folder-body">
           {showIcons && (
