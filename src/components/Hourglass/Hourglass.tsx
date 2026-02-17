@@ -1,5 +1,5 @@
 import { motion, useCycle, useReducedMotion, useInView } from "motion/react";
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, memo } from "react";
 import "./Hourglass.scss";
 
 const PARTICLE_COUNT = 16;
@@ -23,7 +23,7 @@ type Particle = {
   baseY: number;
 };
 
-export default function Hourglass({ size = 220 }: HourglassProps) {
+const Hourglass = memo(function Hourglass({ size = 220 }: HourglassProps) {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const isInView = useInView(wrapperRef, {
     once: true,
@@ -74,6 +74,7 @@ export default function Hourglass({ size = 220 }: HourglassProps) {
             initial={{
               x: side * (40 + r2 * 40) * fieldScale,
               y: baseY * fieldScale,
+              opacity: 0,
             }}
             animate={{
               y: [
@@ -81,7 +82,7 @@ export default function Hourglass({ size = 220 }: HourglassProps) {
                 (baseY - 12) * fieldScale,
                 baseY * fieldScale,
               ],
-              opacity: [0.3, 1, 0.3],
+              opacity: [0, 1, 0],
             }}
             transition={{
               duration: 2.5 + r4 * 2,
@@ -128,7 +129,7 @@ export default function Hourglass({ size = 220 }: HourglassProps) {
           {!shouldReduceMotion && (
             <motion.div
               className="sand-stream"
-              animate={{ opacity: [0.2, 1, 0.2] }}
+              animate={{ opacity: [0, 1, 0] }}
               transition={{
                 duration: 1.2,
                 repeat: Infinity,
@@ -143,4 +144,6 @@ export default function Hourglass({ size = 220 }: HourglassProps) {
       )}
     </div>
   );
-}
+});
+
+export default Hourglass;
