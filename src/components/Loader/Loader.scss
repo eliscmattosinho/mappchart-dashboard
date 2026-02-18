@@ -1,0 +1,87 @@
+/** 
+* model: https://sketchfab.com/3d-models/cat-walk-animation-8dff7c4747ac4dd583c7b83780d1445e
+1 - 3 | 2 - 4 */
+
+.loader-container {
+    background: linear-gradient(180deg, #2e204c 0%, #432f69 100%);
+}
+
+.cat-track-overlay {
+    position: absolute;
+    width: 260px;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+}
+
+$paw-count: 6;
+$interval: 0.8s;
+$visible: 1.6s;
+$total: $paw-count * $interval;
+
+.paw-print {
+    width: 120px;
+    height: auto;
+    position: absolute;
+    opacity: 0;
+    transform: scale(0.7);
+    animation: stompEffect $total linear infinite;
+    will-change: transform, opacity;
+
+    @for $i from 0 through 5 {
+        &.step-#{$i} {
+            bottom: #{($i * 22) + "%"};
+            z-index: $i; // ordem fixa
+
+            @if $i % 2==0 {
+                left: 0;
+            }
+
+            @else {
+                right: 0;
+            }
+
+            animation-name: stompEffect-#{$i};
+        }
+    }
+}
+
+@for $i from 0 through 5 {
+    $start: (
+        $i * $interval) / $total * 100%;
+    $end: (
+        ($i * $interval + $visible) / $total) * 100%;
+
+    @keyframes stompEffect-#{$i} {
+        0% {
+            opacity: 0;
+            transform: scale(0.7
+            );
+    }
+
+    #{$start} {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    #{$start + 10%} {
+        opacity: 0.9;
+        transform: scale(1);
+    }
+
+    #{$end - 10%} {
+        opacity: 0.9;
+        transform: scale(1);
+    }
+
+    #{$end} {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+}
+}
