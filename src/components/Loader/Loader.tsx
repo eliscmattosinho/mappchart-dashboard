@@ -18,7 +18,7 @@ export default function LoaderPaw() {
                 ))}
             </div>
 
-            <StateProcess />
+            <StateProcess variant="runtime" />
         </div>
     );
 }
