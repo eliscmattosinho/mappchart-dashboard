@@ -1,6 +1,6 @@
 import React, { useState, useMemo, memo } from "react";
-import Folder from "./Folder";
-import type { FolderProps } from "./Folder";
+import Folder from "../Folder";
+import type { FolderProps } from "../Folder";
 import "./FolderTabs.scss";
 
 export interface FolderTabItem {

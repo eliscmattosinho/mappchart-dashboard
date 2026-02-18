@@ -1,11 +1,11 @@
 import Maboo from "/maboo.png";
 import "./Dashboard.css";
 
-import FolderTabs from "@components/Folder/FolderTabs";
+import FolderTabs from "@components/Folder/FolderTabs/FolderTabs";
 
-import WeekContent from "@/sections/Period/WeekContent";
-import MonthContent from "@/sections/Period/MonthContent";
-import YearContent from "@/sections/Period/YearContent";
+import WeekContent from "@/sections/Dashboard/Period/WeekContent";
+import MonthContent from "@/sections/Dashboard/Period/MonthContent";
+import YearContent from "@/sections/Dashboard/Period/YearContent";
 
 export default function Dashboard() {
   return (
