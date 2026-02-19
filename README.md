@@ -5,6 +5,10 @@
 **MappChart** is a client-side web application that analyzes reading data from `.csv` files exported by **Maratona.app**, generating charts, metrics and insights.
 All processing is performed entirely in the browser.
 
+- [Data](docs/data.md)
+
+<br />
+
 <!-- @TODO: Mudar links -->
 [![Notion](https://img.shields.io/badge/Notion-000000?style=for-the-badge&logo=notion&logoColor=white)](https://www.notion.so/)
 [![Behance](https://img.shields.io/badge/Behance-1769FF?style=for-the-badge&logo=behance&logoColor=white)](https://www.behance.net/portfolio/editor?project_id=242387825)
