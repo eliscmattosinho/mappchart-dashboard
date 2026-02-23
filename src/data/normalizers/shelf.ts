@@ -10,7 +10,7 @@ export const normalizeShelf = (shelf: string): string => {
 };
 
 /**
- * Padroniza a visibilidade
+ * Visibilidade
  */
 export const normalizeVisibility = (
     visibility: string,
