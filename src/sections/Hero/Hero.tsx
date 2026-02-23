@@ -1,12 +1,15 @@
 import Header from "@sections/Header/Header";
-import GoalInput from "./GoalInput";
+import GoalInput from "./GoalInput/GoalInput";
 import Folder from "@components/Folder/Folder";
-import FolderCarousel from "./FolderCarousel";
+import FolderCarousel from "./FolderCarousel/FolderCarousel";
 import "./Hero.css";
 
 import { Sparkles } from "@components/Sparkles/Sparkles";
+import { useData } from "@hooks/useData";
 
 export default function Hero() {
+  const { handleFileUpload } = useData();
+
   return (
     <section className="hero relative">
       <Header />
@@ -68,6 +71,7 @@ export default function Hero() {
               type="file"
               accept=".csv"
               className="hidden"
+              onChange={handleFileUpload}
             />
           </div>
         </div>
