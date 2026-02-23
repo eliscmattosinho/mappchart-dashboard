@@ -32,6 +32,9 @@
       "@data/*": [
         "./src/data/*"
       ],
+      "@utils/*": [
+        "./src/utils/*"
+      ],
 
       // Assets icons
       "@detail/*": [
