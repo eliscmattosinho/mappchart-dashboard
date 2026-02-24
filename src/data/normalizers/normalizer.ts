@@ -15,8 +15,8 @@ import type { RawRow, NormalizedEntry } from "../types";
  * TRANSFORMATION LOGIC: Transforma linha bruta (RawRow) em uma entrada pronta para o Dashboard
  */
 export const normalizeEntry = (row: RawRow): NormalizedEntry => {
-  const ratingData = normalizeRating(row.avaliacao);
   const dateData = normalizeDate(row.historico_em);
+  const ratingData = normalizeRating(row.avaliacao);
   const reviewData = normalizeReview(row.resenha);
 
   return {
@@ -34,12 +34,11 @@ export const normalizeEntry = (row: RawRow): NormalizedEntry => {
     // Unificando as métricas de data
     ...dateData,
     
+    // Mapeando rating
+    ...ratingData,
+    
     // Unificando as métricas de resenha
     ...reviewData,
-
-    // Mapeando rating
-    ratingLabel: ratingData?.label,
-    ratingValue: ratingData?.value,
   };
 };
 
