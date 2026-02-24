@@ -1,14 +1,20 @@
 import { trim } from "@/utils/parsers";
+import type { RatingMetrics } from "../types";
 
+// Mapeamento interno para converter a string bruta
 const RATING_MAP: Record<string, { label: string; value: number }> = {
-  abandonei: { label: "Abandonei", value: 1 },
-  nao_gostei: { label: "Não gostei", value: 2 },
+  abandonei: { label: "Abandonei", value: 0 },
+  nao_gostei: { label: "Não gostei", value: 1 },
+  neutro: { label: "Neutro", value: 2 },
   gostei: { label: "Gostei", value: 3 },
   adorei: { label: "Adorei", value: 4 },
-  favorito: { label: "Favorito", value: 5 },
+  favoritei: { label: "Favoritei", value: 5 },
 };
 
-export function normalizeRating(rawRating?: string) {
+/**
+ * Normaliza a avaliação do livro
+ */
+export function normalizeRating(rawRating?: string): RatingMetrics | undefined {
   const cleaned = trim(rawRating || "").toLowerCase();
 
   if (!cleaned || !RATING_MAP[cleaned]) {
@@ -18,8 +24,8 @@ export function normalizeRating(rawRating?: string) {
   const { label, value } = RATING_MAP[cleaned];
 
   return {
-    label,
-    value,
-    formatted: `${value} - ${label}`,
+    ratingLabel: label,
+    ratingValue: value,
+    ratingFormatted: `${value} - ${label}`,
   };
 }

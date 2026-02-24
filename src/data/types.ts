@@ -9,6 +9,12 @@ export interface DateMetrics {
   timeSlot: string;
 }
 
+export interface RatingMetrics {
+  ratingLabel?: string;
+  ratingValue?: number;
+  ratingFormatted?: string;
+}
+
 export interface ReviewMetrics {
   review?: string;
   hasReview: boolean;
