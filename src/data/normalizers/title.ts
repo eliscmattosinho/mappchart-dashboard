@@ -1,20 +1,34 @@
 import { trim } from "@/utils/parsers";
 
+/**
+ * Normaliza títulos de livros/obras:
+ * - Remove termos técnicos e metadados (Volume, Edição, etc.)
+ * - Aplica Title Case respeitando exceções (preposições, artigos)
+ * - Garante maiúscula após pontuação de subtítulo (: ou —)
+ */
 export const normalizeTitle = (rawTitle: string): string => {
     let title = trim(rawTitle);
     if (!title || title === '""') return "Título Desconhecido";
 
-    // Remove subtítulos técnicos (Livro, Vol, etc)
+    // Limpeza de subtítulos técnicos
+    // Remove tudo após :, — ou - se for seguido de palavras-chave técnicas
     title = title.replace(/[:—-]\s*(Livro|Vol|Edição|Série|Book|#).*$/gi, "");
+    
+    // Remove parênteses que contenham termos técnicos
     title = title.replace(
         /\s*\([^)]*(Livro|Série|Coleção|Book|Vol|#)[^)]*\)/gi,
         "",
     );
+    
+    // Remove parênteses genéricos no final do título
     title = title.replace(/\s*\(.*?\)$/g, "");
+    
+    // Remove numeração estilo ", #123"
     title = title.replace(/,\s*#\d+/g, "");
 
-    // Title Case
-    const words = title.toLowerCase().split(/\s+/);
+    // Preparação para Title Case
+    // split com filter(Boolean) remove espaços extras e evita índices vazios
+    const words = title.toLowerCase().split(/\s+/).filter(Boolean);
 
     const exceptions = [
         // Português
@@ -31,15 +45,34 @@ export const normalizeTitle = (rawTitle: string): string => {
         "as", "at", "by", "for", "from", "in", "of", "on", "per", "to", "with"
     ];
 
+    // Processamento de Capitalização
     const formattedTitle = words
         .map((word, index) => {
-            if (index === 0) return word.charAt(0).toUpperCase() + word.slice(1);
+            // Primeira palavra sempre maiúscula
+            if (index === 0) return capitalize(word);
 
-            if (exceptions.includes(word)) return word;
+            // Verifica se a palavra anterior termina com pontuação que exige maiúscula
+            const previousWord = words[index - 1];
+            const isAfterSubtitleMarker = /[:\-—]$/.test(previousWord);
 
-            return word.charAt(0).toUpperCase() + word.slice(1);
+            // Capitaliza se:
+            // - Estiver logo após um marcador de subtítulo (ex: "Título: O Subtítulo")
+            // - NÃO for uma das exceções (preposição, artigo, etc.)
+            if (isAfterSubtitleMarker || !exceptions.includes(word)) {
+                return capitalize(word);
+            }
+
+            return word;
         })
         .join(" ");
 
     return trim(formattedTitle);
+};
+
+/**
+ * Helper capitalizer
+ */
+const capitalize = (word: string): string => {
+    if (!word) return "";
+    return word.charAt(0).toUpperCase() + word.slice(1);
 };
