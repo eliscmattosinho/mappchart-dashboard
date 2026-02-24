@@ -2,16 +2,19 @@ import Header from "@sections/Header/Header";
 import GoalInput from "./GoalInput/GoalInput";
 import Folder from "@components/Folder/Folder";
 import FolderCarousel from "./FolderCarousel/FolderCarousel";
+import Loader from "@components/Loader/Loader";
 import "./Hero.css";
 
 import { Sparkles } from "@components/Sparkles/Sparkles";
 import { useData } from "@hooks/useData";
 
 export default function Hero() {
-  const { handleFileUpload } = useData();
+  const { handleFileUpload, isLoading } = useData();
 
   return (
     <section className="hero relative">
+      {isLoading && <Loader />}
+
       <Header />
 
       <div className="hero-content flex items-center justify-center min-h-screen">
@@ -61,9 +64,9 @@ export default function Hero() {
             <Sparkles count={10}>
               <label
                 htmlFor="csv-upload"
-                className="inline-block bg-[rgba(128,104,174,0.65)] backdrop-blur-xs text-white rounded-full px-5 py-3 cursor-pointer hover:scale-110 hover:shadow-xl transition-transform duration-300 ease-in-out"
+                className={`inline-block bg-[rgba(128,104,174,0.65)] backdrop-blur-xs text-white rounded-full px-5 py-3 cursor-pointer hover:scale-110 hover:shadow-xl transition-transform duration-300 ease-in-out ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
               >
-                Carregue seu .csv
+                {isLoading ? "Processando..." : "Carregue seu .csv"}
               </label>
             </Sparkles>
             <input
@@ -72,6 +75,7 @@ export default function Hero() {
               accept=".csv"
               className="hidden"
               onChange={handleFileUpload}
+              disabled={isLoading}
             />
           </div>
         </div>

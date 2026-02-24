@@ -1,8 +1,5 @@
 /* Container */
 .steps-container {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
     overflow: hidden;
     position: relative;
     min-height: 60px;
