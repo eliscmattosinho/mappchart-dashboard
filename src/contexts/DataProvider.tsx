@@ -1,0 +1,78 @@
+import { useReducer, useEffect, useCallback } from "react";
+import { DataContext, type Step } from "./DataContext";
+import { validateCSVFile, readFileAsText } from "@utils/fileUtils";
+import { useDataPipeline } from "@hooks/useDataPipeline";
+
+import { dataReducer } from "./data.reducer";
+import { initialDataState } from "./data.initialState";
+import {
+  setFile,
+  startProcessing,
+  setResult,
+  setError,
+  updateStepStatus as updateStepStatusAction,
+} from "./data.actions";
+
+import type { ReactNode } from "react";
+
+export function DataProvider({ children }: { children: ReactNode }) {
+  const [state, dispatch] = useReducer(dataReducer, initialDataState);
+
+  const updateStepStatus = useCallback((id: string, status: Step["status"]) => {
+    dispatch(updateStepStatusAction(id, status));
+  }, []);
+
+  const { execute } = useDataPipeline({ updateStepStatus });
+
+  useEffect(() => {
+    if (!state.file) return;
+
+    const file = state.file;
+
+    const process = async () => {
+      dispatch(startProcessing());
+
+      try {
+        const text = await readFileAsText(file);
+        const result = await execute(text);
+
+        // console.log("Últimos 10 registros:", result.entries.slice(-10));
+
+        dispatch(setResult(result));
+      } catch (err) {
+        console.error("Erro no processamento:", err);
+        dispatch(setError("parsing"));
+      }
+    };
+
+    process();
+  }, [state.file, execute]);
+
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const uploadedFile = event.target.files?.[0];
+    if (!uploadedFile) return;
+
+    const error = validateCSVFile(uploadedFile);
+    if (error) {
+      alert(error);
+      return;
+    }
+
+    dispatch(setFile(uploadedFile));
+  };
+
+  return (
+    <DataContext.Provider
+      value={{
+        file: state.file,
+        data: state.data,
+        isLoading: state.isLoading,
+        steps: state.steps,
+        pipelineStats: state.pipelineStats,
+        handleFileUpload,
+      }}
+    >
+      {children}
+    </DataContext.Provider>
+  );
+}
