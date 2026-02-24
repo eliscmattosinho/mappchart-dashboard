@@ -1,93 +1,74 @@
-import { useState, useEffect } from "react";
+import { useReducer, useEffect, useCallback } from "react";
+import { DataContext, type Step } from "./DataContext";
+import { validateCSVFile, readFileAsText } from "@utils/fileUtils";
+import { useDataPipeline } from "@hooks/useDataPipeline";
+
+import { dataReducer } from "./data.reducer";
+import { initialDataState } from "./data.initialState";
+import {
+  setFile,
+  startProcessing,
+  setResult,
+  setError,
+  updateStepStatus as updateStepStatusAction,
+} from "./data.actions";
+
 import type { ReactNode } from "react";
-import { DataContext } from "./DataContext";
-import { runPipeline } from "../data/pipeline/pipeline";
-import type { DataContextType } from "./DataContext";
-import type { NormalizedEntry, PipelineResult } from "../data/types";
 
 export function DataProvider({ children }: { children: ReactNode }) {
-  const [file, setFile] = useState<File | null>(null);
+  const [state, dispatch] = useReducer(dataReducer, initialDataState);
 
-  // Estados para armazenar o resultado do processamento
-  const [data, setData] = useState<NormalizedEntry[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [pipelineStats, setPipelineStats] = useState<Omit<
-    PipelineResult,
-    "entries"
-  > | null>(null);
+  const updateStepStatus = useCallback((id: string, status: Step["status"]) => {
+    dispatch(updateStepStatusAction(id, status));
+  }, []);
 
-  // Observa o arquivo e dispara o pipeline
+  const { execute } = useDataPipeline({ updateStepStatus });
+
   useEffect(() => {
-    if (!file) return;
+    if (!state.file) return;
 
-    const reader = new FileReader();
-    setIsLoading(true);
+    const file = state.file;
 
-    reader.onload = (e) => {
-      const text = e.target?.result as string;
+    const process = async () => {
+      dispatch(startProcessing());
 
       try {
-        const result = runPipeline(text);
+        const text = await readFileAsText(file);
+        const result = await execute(text);
 
-        // Guarda os livros normalizados
-        setData(result.entries);
+        // console.log("Últimos 10 registros:", result.entries.slice(-10));
 
-        // Guarda as estatísticas (erros, duplicatas, etc) para usar no dashboard
-        setPipelineStats({
-          errors: result.errors,
-          duplicatesRemoved: result.duplicatesRemoved,
-          totalProcessed: result.totalProcessed,
-        });
-
-        console.log(`🦖 OK: ${result.entries.length} livros prontos.`);
+        dispatch(setResult(result));
       } catch (err) {
-        console.error("💔 Erro:", err);
-        alert("Ocorreu um erro inesperado ao processar o arquivo.");
-      } finally {
-        setIsLoading(false);
+        console.error("Erro no processamento:", err);
+        dispatch(setError("parsing"));
       }
     };
 
-    reader.onerror = () => {
-      alert("Erro ao ler o arquivo do disco.");
-      setIsLoading(false);
-    };
+    process();
+  }, [state.file, execute]);
 
-    reader.readAsText(file);
-  }, [file]);
-
-  const handleFileUpload: DataContextType["handleFileUpload"] = (event) => {
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const uploadedFile = event.target.files?.[0];
-
-    // PROTEÇÃO
     if (!uploadedFile) return;
 
-    // Validar extensão/tipo (MIME type)
-    const isCSV =
-      uploadedFile.type === "text/csv" || uploadedFile.name.endsWith(".csv");
-    if (!isCSV) {
-      alert("Por favor, carregue um arquivo no formato .csv");
+    const error = validateCSVFile(uploadedFile);
+    if (error) {
+      alert(error);
       return;
     }
 
-    // Validar tamanho (máx. 5MB)
-    const maxSize = 5 * 1024 * 1024;
-    if (uploadedFile.size > maxSize) {
-      alert("Arquivo muito grande! O limite é de 5MB.");
-      return;
-    }
-
-    // Se passou nas proteções, salva no estado
-    setFile(uploadedFile);
+    dispatch(setFile(uploadedFile));
   };
 
   return (
     <DataContext.Provider
       value={{
-        file,
-        data,
-        isLoading,
-        pipelineStats,
+        file: state.file,
+        data: state.data,
+        isLoading: state.isLoading,
+        steps: state.steps,
+        pipelineStats: state.pipelineStats,
         handleFileUpload,
       }}
     >

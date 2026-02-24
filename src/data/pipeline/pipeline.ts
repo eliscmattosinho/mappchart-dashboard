@@ -1,60 +1,59 @@
-import { parseRawCSV } from "../parsers/parseData";
-import { normalizeEntry } from "../normalizers/normalizer";
-import { validateRow, deduplicateEntries } from "../quality/quality";
+import { parseRawCSV } from "@data/parsers/parseData";
+import { normalizeEntry } from "@data/normalizers/normalizer";
+import { validateRow, deduplicateEntries } from "@data/quality/quality";
 import type { PipelineResult, NormalizedEntry } from "../types";
 
+export type PipelineStepId =
+  | "parsing"
+  | "validation"
+  | "normalization"
+  | "deduplication";
+
 /**
- * ORQUESTRAÇÃO DO PROCESSO:
- * -> Upload (String)
- * -> Parse/Sanitize
- * -> Validate
- * -> Normalize
- * -> Deduplicate
+ * Executa o processamento de dados de forma modular
+ * @param csvContent Conteúdo bruto do CSV
+ * @param onStep Callback opcional para notificar a UI sobre a etapa atual
  */
-export const runPipeline = (csvContent: string): PipelineResult => {
-  // PARSE + SANITIZAÇÃO ESTRUTURAL
+export const runPipeline = async (
+  csvContent: string,
+  onStep?: (step: PipelineStepId) => Promise<void>,
+): Promise<PipelineResult> => {
+  // PARSING
+  if (onStep) await onStep("parsing");
   const rawRows = parseRawCSV(csvContent);
 
-  const validEntries: NormalizedEntry[] = [];
+  // VALIDAÇÃO
+  if (onStep) await onStep("validation");
   const errors: PipelineResult["errors"] = [];
-
-  // VALIDAÇÃO E NORMALIZAÇÃO
-  rawRows.forEach((row, index) => {
-    const lineNumber = index + 1;
-
-    // Valida se tem o NEED
-    const validated = validateRow(row);
-
-    if (!validated) {
+  const validatedRows = rawRows.filter((row, index) => {
+    const isValid = validateRow(row);
+    if (!isValid) {
       errors.push({
-        line: lineNumber,
-        message: `Campos obrigatórios ausentes em: "${row.titulo || "Livro sem título"}"`,
+        line: index + 1,
+        message: `Campos obrigatórios ausentes em: "${row.titulo || "Sem título"}"`,
       });
-      return;
     }
+    return !!isValid;
+  });
 
-    // NORMALIZAÇÃO: Transforma em dado pronto para o gráfico (WANT)
+  // NORMALIZAÇÃO
+  if (onStep) await onStep("normalization");
+  const validEntries: NormalizedEntry[] = [];
+  validatedRows.forEach((row, index) => {
     try {
-      const normalized = normalizeEntry(validated);
-      validEntries.push(normalized);
+      validEntries.push(normalizeEntry(row));
     } catch (err) {
-      // Tratamento do erro (string)
-      const message =
-        err instanceof Error
-          ? err.message
-          : "Erro desconhecido na normalização";
-
       errors.push({
-        line: lineNumber,
-        message,
+        line: index + 1,
+        message: err instanceof Error ? err.message : "Erro na normalização",
       });
     }
   });
 
   // DEDUPLICAÇÃO
+  if (onStep) await onStep("deduplication");
   const { unique, removedCount } = deduplicateEntries(validEntries);
 
-  // RESULTADO FINAL PARA O CONTEXTO/DASHBOARD
   return {
     entries: unique,
     errors,
