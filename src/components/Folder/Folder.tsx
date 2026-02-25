@@ -14,7 +14,6 @@ export interface FolderProps {
   purple?: boolean;
   width?: number | string;
   height?: number | string;
-
   ear?: React.ReactNode;
   children?: React.ReactNode;
 }
@@ -37,8 +36,11 @@ const Folder: React.FC<FolderProps> = ({
   const mouse = purple ? DarkMouse : Mouse;
 
   const numericWidth = typeof width === "number" ? width : DEFAULT_WIDTH;
-
   const scale = numericWidth / DEFAULT_WIDTH;
+
+  // Dimensões calculadas para as imagens (CLS prevention)
+  const pawSize = 50 * scale;
+  const mouseSize = 20 * scale;
 
   return (
     <div className="folder-container">
@@ -52,8 +54,8 @@ const Folder: React.FC<FolderProps> = ({
             "--folder-height":
               typeof height === "number" ? `${height}px` : height,
             "--text-size": `${1.8 * scale}rem`,
-            "--paw-size": `${50 * scale}px`,
-            "--mouse-size": `${20 * scale}px`,
+            "--paw-size": `${pawSize}px`,
+            "--mouse-size": `${mouseSize}px`,
             "--ear-text-size": `${1 * scale}rem`,
           } as React.CSSProperties
         }
@@ -67,6 +69,9 @@ const Folder: React.FC<FolderProps> = ({
                 <img
                   src={image}
                   className="double-paw select-none"
+                  width={pawSize}
+                  height={pawSize}
+                  loading="eager"
                   draggable="false"
                   alt="Paw Icon"
                 />
@@ -76,6 +81,9 @@ const Folder: React.FC<FolderProps> = ({
                 <img
                   src={mouse}
                   className="mouse select-none"
+                  width={mouseSize}
+                  height={mouseSize}
+                  loading="eager"
                   draggable="false"
                   alt="Mouse Toy"
                 />
@@ -83,13 +91,15 @@ const Folder: React.FC<FolderProps> = ({
             </div>
           )}
 
-          {children
-            ? children
-            : text && (
-              <p className="folder-text philosopher-bold pointer-events-none select-none">
-                {text}
-              </p>
-            )}
+          {children ? (
+            children
+          ) : (
+            <p
+              className={`folder-text philosopher-bold pointer-events-none select-none ${!text ? "is-loading" : ""}`}
+            >
+              {text || "\u00A0"}
+            </p>
+          )}
         </div>
       </div>
     </div>

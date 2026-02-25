@@ -25,21 +25,17 @@
   position: absolute;
   top: -15px;
   left: 0;
-
   min-width: 45px;
   height: 20px;
-
   padding: 4px 8px;
   width: fit-content;
-  min-height: fit-content;
-
   border-top-left-radius: 6px;
   border-top-right-radius: 10px;
   background-color: var(--folder-color);
-
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: var(--ear-text-size, 1rem);
 }
 
 .folder-ear::before {
@@ -47,10 +43,8 @@
   position: absolute;
   top: 3px;
   right: -16px;
-
   width: 0;
   height: 0;
-
   border-left: 20px solid transparent;
   border-right: 20px solid transparent;
   border-bottom: 20px solid var(--folder-color);
@@ -68,25 +62,26 @@
 }
 
 .folder-text {
-  max-width: 60%;
+  max-width: 80%;
   text-align: center;
   font-size: var(--text-size, 1.8rem);
-  line-height: 1;
+  line-height: 1.2;
   color: var(--text-color);
   opacity: 0.65;
+  transition: opacity 0.3s ease;
+  min-height: 1.2em;
+
+  &.is-loading {
+    opacity: 0;
+  }
 }
 
 /* Icons */
-.folder-icons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
 .paw-container,
 .mouse-container {
   position: absolute;
   opacity: 0.65;
+  margin: 0;
 }
 
 .paw-container {
@@ -99,19 +94,21 @@
   right: -12px;
   display: flex;
   align-items: baseline;
-}
 
-.mouse-container::before {
-  content: "......";
-  font-size: 14px;
-  color: var(--text-color);
+  &::before {
+    content: "......";
+    font-size: 14px;
+    color: var(--text-color);
+  }
 }
 
 .double-paw {
   width: var(--paw-size, 50px);
+  height: auto;
 }
 
 .mouse {
   width: var(--mouse-size, 20px);
+  height: auto;
   transform: rotateY(180deg);
 }
