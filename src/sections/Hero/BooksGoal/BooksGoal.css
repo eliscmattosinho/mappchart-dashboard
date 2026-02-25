@@ -1,0 +1,26 @@
+.goal-input {
+  outline: none;
+  border: none;
+  background: transparent;
+
+  caret-color: white;
+  color: white;
+  width: 16ch;
+
+  text-align: center;
+}
+
+/* enquanto placeholder estiver visível */
+.goal-input:placeholder-shown {
+  text-align: left;
+}
+
+/* estilo visual do placeholder */
+.goal-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.goal-input::selection {
+  background-color: rgba(253, 20, 175, 0.835);
+  color: white;
+}

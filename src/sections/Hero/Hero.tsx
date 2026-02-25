@@ -1,5 +1,5 @@
 import Header from "@sections/Header/Header";
-import GoalInput from "./GoalInput/GoalInput";
+import BooksGoal from "./BooksGoal/BooksGoal";
 import Folder from "@components/Folder/Folder";
 import FolderCarousel from "./FolderCarousel/FolderCarousel";
 import Loader from "@components/Loader/Loader";
@@ -58,7 +58,7 @@ export default function Hero() {
             ]}
           />
 
-          <GoalInput />
+          <BooksGoal />
 
           <div className="btn-upload">
             <Sparkles count={10}>
