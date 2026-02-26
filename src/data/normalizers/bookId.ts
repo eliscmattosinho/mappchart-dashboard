@@ -1,4 +1,4 @@
-import { trim } from "@/utils/parsers";
+import { trim } from "@/utils/parseUtils";
 
 /**
  * Normaliza o identificador do livro

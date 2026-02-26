@@ -1,4 +1,4 @@
-import { trim } from "@/utils/parsers";
+import { trim } from "@/utils/parseUtils";
 
 export type FormatType = "ebook" | "physical" | "audio" | "unknown";
 

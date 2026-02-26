@@ -1,4 +1,4 @@
-import { toNumber, toBoolean } from "@/utils/parsers";
+import { toNumber, toBoolean } from "@/utils/parseUtils";
 
 import { normalizeAuthor } from "./author";
 import { normalizeBookId } from "./bookId";

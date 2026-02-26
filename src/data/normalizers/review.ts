@@ -1,4 +1,4 @@
-import { trim } from "@/utils/parsers";
+import { trim } from "@/utils/parseUtils";
 import type { ReviewMetrics } from "../types";
 
 /**

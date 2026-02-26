@@ -1,4 +1,4 @@
-import { trim } from "@/utils/parsers";
+import { trim } from "@/utils/parseUtils";
 import type { RatingMetrics } from "../types";
 
 // Mapeamento interno para converter a string bruta

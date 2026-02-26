@@ -1,4 +1,4 @@
-import { trim } from "@/utils/parsers";
+import { trim } from "@/utils/parseUtils";
 
 export const normalizeAuthor = (rawAuthor: string): string => {
   let cleanAuthor = trim(rawAuthor);
