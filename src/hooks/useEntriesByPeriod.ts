@@ -1,0 +1,21 @@
+import { useMemo } from "react";
+import { useData } from "@hooks/useData";
+import { useActiveTab } from "@contexts/Dashboard/TabContext";
+import { filterEntriesByPeriod } from "@utils/filterUtils";
+
+export function useEntriesByPeriod() {
+  const { data, isLoading } = useData();
+  const { activeTab } = useActiveTab();
+
+  const filteredEntries = useMemo(() => {
+    if (!data || data.length === 0) return [];
+
+    return filterEntriesByPeriod(data, activeTab);
+  }, [data, activeTab]);
+
+  return {
+    entries: filteredEntries,
+    activeTab,
+    isLoading,
+  };
+}
