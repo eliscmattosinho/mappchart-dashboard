@@ -1,29 +1,63 @@
+:root {
+    /* PURPLE */
+    --purple-light:  #ECE4FF;
+    --purple-muted:  #C6BDF4;
+    --purple-alt:    #9D6DC0;
+    --purple-vivid:  #630094;
+    --purple-deep:   #553C84;
+    --purple-dark:   #2E204C;
+
+    /* ORANGE */
+    --orange-earth:  #B9532F;
+
+    /* GRAY */
+    --gray-cool:     #C0C0C0;
+    --gray-deep:     #555555;
+}
+
 .dashboard-theme-container {
-    transition:
-        background-color 0.3s ease,
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    transition: 
+        background-color 0.3s ease, 
         color 0.3s ease;
 }
 
-/* Tema Semana - Roxo */
+/* Week theme - Purple */
 .theme-week {
-    --primary-color: #553c84;
-    --accent-color: #ece4ff;
-    --text-highlight: #ece4ff;
-    --chart-line: #886abf;
+    --primary-color: var(--purple-deep);
+    --text-color:    var(--purple-light);
+    
+    --text-chart:    var(--purple-deep);
+    --text-badge:    var(--purple-deep);
+    
+    --accent-color:  var(--purple-vivid);
+    --icon-color:    var(--purple-muted);
+    --gray-scale:    var(--gray-cool);
 }
 
-/* Tema Mês - Tons Claros/Invertidos */
+/* Month theme - Lights */
 .theme-month {
-    --primary-color: #ece4ff;
-    --accent-color: #553c84;
-    --text-highlight: #553c84;
-    --chart-line: #553c84;
+    --primary-color: var(--purple-light);
+    --text-color:    var(--purple-dark);
+    
+    --text-chart:    var(--purple-light);
+    --text-badge:    var(--purple-light);
+    
+    --accent-color:  var(--purple-alt);
+    --icon-color:    var(--purple-dark);
+    --gray-scale:    var(--gray-deep);
 }
 
-/* Tema Ano - Laranja/Terra */
+/* Year theme - Orange */
 .theme-year {
-    --primary-color: #b9532f;
-    --accent-color: #ece4ff;
-    --text-highlight: #ece4ff;
-    --chart-line: #ffd1b3;
+    --primary-color: var(--orange-earth);
+    --text-color:    var(--purple-light);
+    
+    --text-chart:    var(--orange-earth);
+    --text-badge:    var(--orange-earth);
+    
+    --accent-color:  var(--purple-dark);
+    --icon-color:    var(--purple-muted);
+    --gray-scale:    var(--gray-cool);
 }
