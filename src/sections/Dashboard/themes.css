@@ -1,0 +1,29 @@
+.dashboard-theme-container {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* Tema Semana - Roxo */
+.theme-week {
+    --primary-color: #553c84;
+    --accent-color: #ece4ff;
+    --text-highlight: #ece4ff;
+    --chart-line: #886abf;
+}
+
+/* Tema Mês - Tons Claros/Invertidos */
+.theme-month {
+    --primary-color: #ece4ff;
+    --accent-color: #553c84;
+    --text-highlight: #553c84;
+    --chart-line: #553c84;
+}
+
+/* Tema Ano - Laranja/Terra */
+.theme-year {
+    --primary-color: #b9532f;
+    --accent-color: #ece4ff;
+    --text-highlight: #ece4ff;
+    --chart-line: #ffd1b3;
+}
