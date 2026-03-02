@@ -10,6 +10,15 @@ export function useEntriesByPeriod() {
   const filteredEntries = useMemo(() => {
     if (!data || data.length === 0) return [];
 
+    // const result = filterEntriesByPeriod(data, activeTab);
+
+    // LOG DE DEPURAÇÃO
+    // console.group(`📊 Filtro Aplicado: ${activeTab}`);
+    // console.log("Total original:", data.length);
+    // console.log("Total filtrado:", result.length);
+    // console.table(result.slice(0, 6));
+    // console.groupEnd();
+
     return filterEntriesByPeriod(data, activeTab);
   }, [data, activeTab]);
 
