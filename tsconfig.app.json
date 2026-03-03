@@ -49,10 +49,10 @@
 
       // UI access
       "@badges/*": [
-        "./src/components/badges/*"
+        "./src/components/Badges/*"
       ],
       "@charts/*": [
-        "./src/components/charts/*"
+        "./src/components/Charts/*"
       ],
     },
 

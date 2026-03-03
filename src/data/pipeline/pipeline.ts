@@ -1,4 +1,4 @@
-import { parseRawCSV } from "@/data/parseData/parseData";
+import { parseRawCSV } from "@data/parseData/parseData";
 import { normalizeEntry } from "@data/normalizers/normalizer";
 import { validateRow, deduplicateEntries } from "@data/quality/quality";
 import type { PipelineResult, NormalizedEntry } from "../types";

@@ -1,0 +1,361 @@
+import type { NormalizedEntry } from "@data/types";
+import type { TabPeriod } from "@contexts/Dashboard/TabContext";
+import { selectEntriesByFormat } from "@data/selectors/byFormat";
+import type {
+    ReadingListDisplayItem,
+    ReadingProgressDonut,
+    FormatDistributionItem,
+    ReadVsUnreadItem,
+    ActivityLineItem,
+    RatingDistributionItem,
+    AuthorRankingItem,
+    AverageProgressFormatItem,
+} from "./graphs.types";
+
+/**
+ * Lista de leituras
+ * Type: list
+ * - Last 6 most recent register
+ *
+ * @param {NormalizedEntry[]} entries
+ * @returns {ReadingListDisplayItem[]}
+ */
+export const getReadingListData = (
+    entries: NormalizedEntry[],
+): ReadingListDisplayItem[] => {
+    return entries
+        .filter((entry) => entry.isRead || entry.readPages > 0)
+        .sort((a, b) => {
+            // conversão para Date antes de extrair o tempo (ms)
+            const dateA = new Date(a.historyDate).getTime();
+            const dateB = new Date(b.historyDate).getTime();
+            return dateB - dateA;
+        })
+        .slice(0, 6)
+        .map((entry) => ({
+            read: entry.isRead,
+            title: entry.title,
+            author: entry.author,
+            rate: !!(entry.ratingValue && entry.ratingValue > 0),
+            review: entry.hasReview,
+            progress:
+                entry.totalPages > 0
+                    ? Math.round((entry.readPages / entry.totalPages) * 100)
+                    : 0,
+        }));
+};
+
+/**
+ * Porcentagem de páginas lidas / total (todos os registros)
+ * Type: Donut Chart
+ *
+ * @param {NormalizedEntry[]} entries
+ * @returns {ReadingProgressDonut}
+ */
+export const getReadingProgressData = (
+    entries: NormalizedEntry[],
+): ReadingProgressDonut => {
+    const sumReadsPage = entries.reduce(
+        (acc, curr) => acc + (curr.readPages || 0),
+        0,
+    );
+    const sumTotalPages = entries.reduce(
+        (acc, curr) => acc + (curr.totalPages || 0),
+        0,
+    );
+
+    // Dedo-duro: registros inconsistentes para o log
+    const inconsistencies = entries.filter((e) => e.readPages > e.totalPages);
+
+    if (inconsistencies.length > 0) {
+        const titles = inconsistencies
+            .map((e) => `"${e.title}" (${e.readPages}/${e.totalPages})`)
+            .join(", ");
+
+        console.warn(
+            `[🚨 Validate inconsistency] reads_page exceeds total_pages in: ${titles}`,
+        );
+    }
+
+    // Regra de integridade: evitar divisão por zero
+    if (sumTotalPages === 0) {
+        return {
+            percentage: 0,
+            label: "0%",
+            read: sumReadsPage,
+            total: sumTotalPages,
+            errorCount: inconsistencies.length,
+        };
+    }
+
+    /**
+     * Regra de integridade: especificação pelo contexto
+     * - Se (reads_page > total_pages), tratamos como 100% para não quebrar o gráfico
+     * - Se (reads_page == total_pages AND isRead == true), 100%.
+     */
+    let percentage = (sumReadsPage / sumTotalPages) * 100;
+
+    if (sumReadsPage > sumTotalPages) {
+        percentage = 100;
+    }
+
+    const finalPercentage = Math.round(percentage);
+
+    return {
+        percentage: finalPercentage,
+        label: `${finalPercentage}%`,
+        read: sumReadsPage,
+        total: sumTotalPages,
+        errorCount: inconsistencies.length,
+    };
+};
+
+/**
+ * Distribuição por formato (%)
+ * Type: insight
+ * Enum: 0->ebook, 1->physical, 2->audio
+ *
+ * @param {NormalizedEntry[]} entries
+ * @returns {FormatDistributionItem[]}
+ */
+export const getFormatDistribution = (
+    entries: NormalizedEntry[],
+): FormatDistributionItem[] => {
+    const distribution = selectEntriesByFormat(entries);
+
+    return distribution.map((item) => ({
+        name: item.format,
+        value: item.percentage,
+        label: `${item.format} (${item.count})`,
+    }));
+};
+
+/**
+ * Lidos vs Não Lidos
+ * Type: Pie Chart
+ *
+ * @param {NormalizedEntry[]} entries
+ * @returns {ReadVsUnreadItem[]}
+ */
+export const getReadVsUnreadPieData = (
+    entries: NormalizedEntry[],
+): ReadVsUnreadItem[] => {
+    const total = entries.length;
+
+    if (total === 0) {
+        return [
+            { name: "Lidos", value: 0, percentage: 0, label: "0% Lidos" },
+            { name: "Não Lidos", value: 0, percentage: 0, label: "0% Não Lidos" },
+        ];
+    }
+
+    const readCount = entries.filter((e) => e.isRead).length;
+    const unreadCount = total - readCount;
+
+    const readPercentage = Math.round((readCount / total) * 100);
+    const unreadPercentage = 100 - readPercentage;
+
+    return [
+        {
+            name: "Lidos",
+            value: readCount,
+            percentage: readPercentage,
+            label: `${readPercentage}% Lidos`,
+        },
+        {
+            name: "Não Lidos",
+            value: unreadCount,
+            percentage: unreadPercentage,
+            label: `${unreadPercentage}% Não Lidos`,
+        },
+    ];
+};
+
+/**
+ * Registro de atividade [Period]
+ * Type: Line Chart
+ * - Granularidade dinâmica baseada no período selecionado
+ *
+ * @param {NormalizedEntry[]} entries
+ * @param {TabPeriod} period
+ * @returns {ActivityLineItem[]}
+ */
+export const getActivityHistoryLineData = (
+    entries: NormalizedEntry[],
+    period: TabPeriod,
+): ActivityLineItem[] => {
+    if (entries.length === 0) return [];
+
+    const activityMap: Record<string, ActivityLineItem> = {};
+
+    entries.forEach((entry) => {
+        let key = "";
+        let label = "";
+        let sortKey = 0;
+
+        // Lógica de granularidade do contexto
+        if (period === "week") {
+            const days = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+            key = `day-${entry.day}`;
+            label = days[entry.day];
+            sortKey = entry.day;
+        } else if (period === "month") {
+            key = `week-${entry.week}`;
+            label = `Semana ${entry.week}`;
+            sortKey = entry.week;
+        } else if (period === "year") {
+            const months = [
+                "Jan",
+                "Fev",
+                "Mar",
+                "Abr",
+                "Mai",
+                "Jun",
+                "Jul",
+                "Ago",
+                "Set",
+                "Out",
+                "Nov",
+                "Dez",
+            ];
+            key = `month-${entry.month}`;
+            label = months[entry.month - 1];
+            sortKey = entry.month;
+        }
+
+        if (!activityMap[key]) {
+            activityMap[key] = { label, value: 0, sortKey };
+        }
+
+        activityMap[key].value += entry.readPages || 0;
+    });
+
+    return Object.values(activityMap).sort((a, b) => a.sortKey - b.sortKey);
+};
+
+/**
+ * Distribuição de avaliações gerais
+ * Type: Bar Chart
+ * - Agrupa a contagem por valor de avaliação (0 a 5)
+ *
+ * @param {NormalizedEntry[]} entries
+ * @returns {RatingDistributionItem[]}
+ */
+export const getRatingDistributionData = (
+    entries: NormalizedEntry[],
+): RatingDistributionItem[] => {
+    const distribution: Record<number, RatingDistributionItem> = {
+        0: { rating: 0, label: "Abandonei", count: 0 },
+        1: { rating: 1, label: "Não gostei", count: 0 },
+        2: { rating: 2, label: "Neutro", count: 0 },
+        3: { rating: 3, label: "Gostei", count: 0 },
+        4: { rating: 4, label: "Adorei", count: 0 },
+        5: { rating: 5, label: "Favoritei", count: 0 },
+    };
+
+    entries.forEach((entry) => {
+        const val = entry.ratingValue;
+
+        if (val !== undefined && distribution[val] !== undefined) {
+            distribution[val].count++;
+        }
+    });
+
+    return Object.values(distribution);
+};
+
+/**
+ * Ranking de autores
+ * Type: ranking list
+ * - Pega os 3 autores com mais entradas no período, se empata, prioriza o que teve a leitura mais recente
+ *
+ * @param {NormalizedEntry[]} entries
+ * @returns {AuthorRankingItem[]}
+ */
+export const getAuthorRankingData = (
+    entries: NormalizedEntry[],
+): AuthorRankingItem[] => {
+    if (entries.length === 0) return [];
+
+    const authorMap: Record<
+        string,
+        { author: string; count: number; lastDate: Date }
+    > = {};
+
+    entries.forEach((entry) => {
+        const name = entry.author || "Autor Desconhecido";
+
+        if (!authorMap[name]) {
+            authorMap[name] = {
+                author: name,
+                count: 0,
+                lastDate: entry.historyDate,
+            };
+        }
+
+        authorMap[name].count += 1;
+
+        if (entry.historyDate > authorMap[name].lastDate) {
+            authorMap[name].lastDate = entry.historyDate;
+        }
+    });
+
+    const ranking = Object.values(authorMap).sort((a, b) => {
+        if (b.count !== a.count) {
+            return b.count - a.count;
+        }
+        return b.lastDate.getTime() - a.lastDate.getTime();
+    });
+
+    return ranking.slice(0, 3).map((item, index) => ({
+        position: index + 1,
+        author: item.author,
+        totalBooks: item.count,
+        lastRead: item.lastDate,
+    }));
+};
+
+/**
+ * Progresso médio por formato
+ * Type: Bar Chart
+ * Formula: Progresso_m = (1/n) * sum(lidas/total) * 100
+ *
+ * @param {NormalizedEntry[]} entries
+ * @returns {AverageProgressFormatItem[]}
+ */
+export const getAverageProgressByFormatData = (
+    entries: NormalizedEntry[],
+): AverageProgressFormatItem[] => {
+    if (entries.length === 0) return [];
+
+    const formatStats: Record<string, { totalProgress: number; count: number }> =
+        {};
+
+    entries.forEach((entry) => {
+        const format = entry.format || "unknown";
+
+        const individualProgress =
+            entry.totalPages > 0
+                ? Math.min((entry.readPages / entry.totalPages) * 100, 100)
+                : 0;
+
+        if (!formatStats[format]) {
+            formatStats[format] = { totalProgress: 0, count: 0 };
+        }
+
+        formatStats[format].totalProgress += individualProgress;
+        formatStats[format].count += 1;
+    });
+
+    return Object.keys(formatStats).map((format) => {
+        const { totalProgress, count } = formatStats[format];
+        const average = Math.round(totalProgress / count);
+
+        return {
+            format,
+            average,
+            label: `${average}%`,
+            fullLabel: `${format}: ${average}% médio`,
+        };
+    });
+};

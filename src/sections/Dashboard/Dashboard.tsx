@@ -1,6 +1,6 @@
 import { useData } from "@hooks/useData";
 import { TabProvider } from "@contexts/Dashboard/TabProvider";
-import { useScroll } from "@/hooks/useScroll";
+import { useScroll } from "@hooks/useScroll";
 
 import { DashboardContent } from "./DashboardContent";
 import Maboo from "/maboo.png";

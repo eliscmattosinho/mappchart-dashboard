@@ -1,6 +1,9 @@
 import { useActiveTab, type TabPeriod } from "@contexts/Dashboard/TabContext";
 import FolderTabs from "@components/Folder/FolderTabs/FolderTabs";
 
+// import { useEntriesByPeriod } from "@hooks/useEntriesByPeriod";
+// import { runDashboardDebug } from "@/test/debug";
+
 import "./themes.css";
 
 import WeekContent from "@/sections/Dashboard/Period/WeekContent";
@@ -14,11 +17,17 @@ import YearContent from "@/sections/Dashboard/Period/YearContent";
 export const DashboardContent = () => {
     const { activeTab, setActiveTab } = useActiveTab();
 
+    // const { entries, isLoading } = useEntriesByPeriod();
+
     const handleTabChange = (id: string) => {
         setActiveTab(id as TabPeriod);
     };
 
     const themeClass = `theme-${activeTab}`;
+
+    // if (!isLoading && entries.length > 0) {
+    //     runDashboardDebug(entries, activeTab);
+    // }
 
     return (
         <div className={`dashboard-container py-5 ${themeClass}`}>
@@ -28,7 +37,7 @@ export const DashboardContent = () => {
                     height: "auto",
                 }}
                 onChangeTab={handleTabChange}
-                defaultActive="week"
+                defaultActive={activeTab}
                 tabs={[
                     {
                         id: "week",
