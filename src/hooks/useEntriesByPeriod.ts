@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useData } from "@hooks/useData";
 import { useActiveTab } from "@contexts/Dashboard/TabContext";
-import { filterEntriesByPeriod } from "@utils/filterUtils";
+import { filterEntriesByPeriod } from "@utils/filterEntriesByPeriod";
 
 export function useEntriesByPeriod() {
   const { data, isLoading } = useData();

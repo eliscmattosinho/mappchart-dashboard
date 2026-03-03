@@ -7,23 +7,23 @@ import {
   getRatingDistributionData,
   getAuthorRankingData,
   getAverageProgressByFormatData
-} from "@/data/calculations/graphs";
+} from "@data/calculations/graphs/graphs";
 
 import {
   getReviewSummaryBadge,
   getRatingSummaryBadge,
   getMostActiveShelfBadge,
   getReadingRhythmStatus
-} from "@/data/calculations/badges";
+} from "@data/calculations/badges/badges";
 
-import type { NormalizedEntry } from "@/data/types";
-import type { TabPeriod } from "@/contexts/Dashboard/TabContext";
-import type { DashboardBadges } from "@data/calculations/badges.types";
+import type { NormalizedEntry } from "@data/types";
+import type { TabPeriod } from "@contexts/Dashboard/TabContext";
+import type { DashboardBadges } from "@data/calculations/badges/badges.types";
 import type { 
   ReadingListDisplayItem, 
   AuthorRankingItem, 
   AverageProgressFormatItem 
-} from "@data/calculations/graphs.types";
+} from "@data/calculations/graphs/graphs.types";
 
 /**
  * Executa o log detalhado de todos os outputs da Pipeline do Dashboard.

@@ -1,6 +1,6 @@
 import type { TabPeriod } from "@contexts/Dashboard/TabContext";
-import type { NormalizedEntry } from "../types";
-import type { RhythmTable } from "./badges.types";
+import type { NormalizedEntry } from "@data/types";
+import type { RhythmTable } from "@data/calculations/badges/badges.types";
 
 /**
  * Quantidade de resenhas [Period]

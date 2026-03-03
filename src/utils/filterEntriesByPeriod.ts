@@ -1,5 +1,5 @@
 import type { TabPeriod } from "@contexts/Dashboard/TabContext";
-import type { NormalizedEntry } from "@/data/types";
+import type { NormalizedEntry } from "@data/types";
 import { getWeekNumber } from "./dateUtils";
 
 export function filterEntriesByPeriod(

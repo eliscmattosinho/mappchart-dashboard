@@ -1,6 +1,6 @@
-import type { NormalizedEntry } from "../types";
+import type { NormalizedEntry } from "@data/types";
 import type { TabPeriod } from "@contexts/Dashboard/TabContext";
-import { selectEntriesByFormat } from "../selectors/byFormat";
+import { selectEntriesByFormat } from "@data/selectors/byFormat";
 import type {
     ReadingListDisplayItem,
     ReadingProgressDonut,
@@ -15,7 +15,7 @@ import type {
 /**
  * Lista de leituras
  * Type: list
- * - Last 6 register most recent
+ * - Last 6 most recent register
  *
  * @param {NormalizedEntry[]} entries
  * @returns {ReadingListDisplayItem[]}
@@ -25,7 +25,12 @@ export const getReadingListData = (
 ): ReadingListDisplayItem[] => {
     return entries
         .filter((entry) => entry.isRead || entry.readPages > 0)
-        .sort((a, b) => b.historyDate.getTime() - a.historyDate.getTime())
+        .sort((a, b) => {
+            // conversão para Date antes de extrair o tempo (ms)
+            const dateA = new Date(a.historyDate).getTime();
+            const dateB = new Date(b.historyDate).getTime();
+            return dateB - dateA;
+        })
         .slice(0, 6)
         .map((entry) => ({
             read: entry.isRead,
