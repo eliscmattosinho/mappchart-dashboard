@@ -1,7 +1,8 @@
-import { useReducer, useEffect, useCallback } from "react";
+import { useReducer, useEffect, useCallback, type ReactNode } from "react";
 import { DataContext, type Step } from "./DataContext";
 import { validateCSVFile, readFileAsText } from "@utils/fileUtils";
 import { useDataPipeline } from "@hooks/useDataPipeline";
+import { useLocalStorage } from "@hooks/useLocalStorage";
 
 import { dataReducer } from "./data.reducer";
 import { initialDataState } from "./data.initialState";
@@ -10,19 +11,35 @@ import {
   startProcessing,
   setResult,
   setError,
+  hydrateData,
   updateStepStatus as updateStepStatusAction,
 } from "./data.actions";
 
-import type { ReactNode } from "react";
-
 export function DataProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(dataReducer, initialDataState);
+  const { setItem, getItem } = useLocalStorage();
 
   const updateStepStatus = useCallback((id: string, status: Step["status"]) => {
     dispatch(updateStepStatusAction(id, status));
   }, []);
 
   const { execute } = useDataPipeline({ updateStepStatus });
+
+  useEffect(() => {
+    const savedData = getItem("mappchart_data");
+    const savedStats = getItem("mappchart_stats");
+
+    if (savedData && savedStats) {
+      dispatch(hydrateData(savedData, savedStats));
+    }
+  }, [getItem]);
+
+  useEffect(() => {
+    if (state.data && state.data.length > 0) {
+      setItem("mappchart_data", state.data);
+      setItem("mappchart_stats", state.pipelineStats);
+    }
+  }, [state.data, state.pipelineStats, setItem]);
 
   useEffect(() => {
     if (!state.file) return;

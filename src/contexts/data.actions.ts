@@ -1,4 +1,4 @@
-import type { PipelineResult } from "@data/types";
+import type { PipelineResult, NormalizedEntry } from "@data/types";
 import type { Step } from "./DataContext";
 import type { DataAction } from "./data.types";
 
@@ -14,6 +14,14 @@ export const startProcessing = (): DataAction => ({
 export const setResult = (result: PipelineResult): DataAction => ({
   type: "SET_RESULT",
   payload: result,
+});
+
+export const hydrateData = (
+  entries: NormalizedEntry[],
+  stats: Omit<PipelineResult, "entries">,
+): DataAction => ({
+  type: "HYDRATE_DATA",
+  payload: { entries, stats },
 });
 
 export const setError = (stepId: string): DataAction => ({

@@ -13,6 +13,13 @@ export type DataAction =
   | { type: "SET_FILE"; payload: File }
   | { type: "START_PROCESSING" }
   | { type: "SET_RESULT"; payload: PipelineResult }
+  | {
+    type: "HYDRATE_DATA";
+    payload: {
+      entries: NormalizedEntry[];
+      stats: Omit<PipelineResult, "entries">;
+    };
+  }
   | { type: "SET_ERROR"; payload: { stepId: string } }
   | {
     type: "UPDATE_STEP_STATUS";
