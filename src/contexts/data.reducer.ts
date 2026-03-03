@@ -30,6 +30,16 @@ export function dataReducer(state: DataState, action: DataAction): DataState {
         },
       };
 
+    // carregar dados salvos do localStorage
+    case "HYDRATE_DATA":
+      return {
+        ...state,
+        isLoading: false,
+        data: action.payload.entries,
+        pipelineStats: action.payload.stats,
+        steps: state.steps.map((s) => ({ ...s, status: "completed" })),
+      };
+
     case "SET_ERROR":
       return {
         ...state,
