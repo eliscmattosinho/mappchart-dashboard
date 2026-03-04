@@ -4,37 +4,30 @@ import type { RhythmTable } from "@data/calculations/badges/badges.types";
 
 /**
  * Quantidade de resenhas [Period]
- * - Incluir registros onde 'isRead == true' OU 'readPages > 0'
- * - AND que possuam o campo 'hasReview' como true
- *
- * @param {NormalizedEntry[]} entries
- * @returns {number}
+ * - Conta livros que possuem 'hasReview' como true
  */
 export const getReviewSummaryBadge = (entries: NormalizedEntry[]): number => {
-    return entries.filter(
-        (entry) => (entry.isRead || entry.readPages > 0) && entry.hasReview,
-    ).length;
+    return entries.filter((entry) => entry.hasReview).length;
 };
 
 /**
  * Quantidade de avaliações [Period]
- * - Incluir apenas onde 'isRead == true' AND 'readPages > 0'
- * - AND que possuam uma nota atribuída (ratingValue > 0).
+ * - Inclui qualquer livro que possua uma nota atribuída
+ * - livros abandonados podem ter avaliação (my reader profile ✨)
  *
  * @param {NormalizedEntry[]} entries
  * @returns {number}
  */
 export const getRatingSummaryBadge = (entries: NormalizedEntry[]): number => {
     return entries.filter((entry) => {
-        const hasRead = entry.isRead === true;
-        const hasProgress = entry.readPages > 0;
+        // Verifica se o ratingValue é um número válido (0 a 5)
+        // Isso inclui todos que tiverem avaliação feita, independente se lidos, abandonados ou "lendo"
+        const isRated =
+            entry.ratingValue !== undefined &&
+            entry.ratingValue !== null &&
+            entry.ratingValue >= 0;
 
-        // 0 = Abandonei, 1-5 = Avaliações positivas
-        // ratingValue == undefined, não entra no count
-        const hasValidRating =
-            entry.ratingValue !== undefined && entry.ratingValue > 0;
-
-        return hasRead && hasProgress && hasValidRating;
+        return isRated;
     }).length;
 };
 

@@ -11,8 +11,9 @@ import MonthContent from "@/sections/Dashboard/Period/MonthContent";
 import YearContent from "@/sections/Dashboard/Period/YearContent";
 
 /**
- * DashboardContent
- * Gerencia a troca de abas e a aplicação do tema
+ * Gerencia apenas a orquestração de abas e a aplicação visual do tema
+ *
+ * @returns {*} 
  */
 export const DashboardContent = () => {
     const { activeTab, setActiveTab } = useActiveTab();
