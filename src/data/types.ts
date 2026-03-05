@@ -1,3 +1,5 @@
+import type { FormatType } from "./normalizers/format";
+
 // Interfaces auxiliares
 export interface DateMetrics {
   historyDate: Date;
@@ -77,7 +79,7 @@ export interface NormalizedEntry {
   hour: number;
   timeSlot: string;
 
-  format: string;
+  format: FormatType;
   shelf: string;
   position: number;
 

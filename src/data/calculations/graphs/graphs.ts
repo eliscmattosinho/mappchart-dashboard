@@ -113,7 +113,7 @@ export const getReadingProgressData = (
 /**
  * Distribuição por formato (%)
  * Type: insight
- * Enum: 0->ebook, 1->physical, 2->audio
+ * Enum: 0 -> físico, 1 -> ebook, 2 -> audiobook
  *
  * @param {NormalizedEntry[]} entries
  * @returns {FormatDistributionItem[]}
@@ -121,10 +121,15 @@ export const getReadingProgressData = (
 export const getFormatDistribution = (
     entries: NormalizedEntry[],
 ): FormatDistributionItem[] => {
-    const distribution = selectEntriesByFormat(entries);
+    // Filtro: apenas o que foi lido ou está sendo lido
+    const validEntries = entries.filter(
+        (entry) => entry.isRead || (entry.readPages && entry.readPages > 0),
+    );
+
+    const distribution = selectEntriesByFormat(validEntries);
 
     return distribution.map((item) => ({
-        name: item.format,
+        key: item.format,
         value: item.percentage,
         label: `${item.format} (${item.count})`,
     }));

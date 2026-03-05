@@ -20,7 +20,7 @@ export interface ReadingProgressDonut {
 }
 
 export interface FormatDistributionItem {
-  name: string;
+  key: string;
   value: number;
   label: string;
 }

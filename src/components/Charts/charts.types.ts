@@ -26,6 +26,15 @@ export interface ReadingListProps {
  * FormatConsume
  * -> Most consumed format props
  */
+export interface FormatDistributionItem {
+  key: string;
+  value: number;
+  label: string;
+}
+
+export interface ReadByFormatProps {
+  items: FormatDistributionItem[];
+}
 
 /**
  * Author ranking
