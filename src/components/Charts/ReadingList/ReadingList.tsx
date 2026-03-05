@@ -17,7 +17,7 @@ const ReadingList = ({ items }: ReadingListProps) => {
   return (
     <div className="flex flex-col justify-start bg-[#F0E6FF] rounded-md p-6 shadow-xl w-full max-w-125 flex-1">
       <h2 className="philosopher-bold text-[#B35F44] text-2xl flex items-center gap-2">
-        Leituras recentes
+        Últimas leituras
         <span
           className="text-sm bg-[#B35F44]/15 px-2 py-0.5 rounded-full"
           title="Quantidade de leituras exibidas (máx. 6)"
