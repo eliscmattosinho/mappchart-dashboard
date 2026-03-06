@@ -39,6 +39,19 @@ export interface ReadByFormatProps {
 /**
  * Author ranking
  */
+export interface AuthorRankingItem {
+  position: number;
+  author: string;
+  totalBooks: number;
+  lastRead: Date;
+}
+
+/**
+ * Props para o componente de UI AuthorsByPeriod
+ */
+export interface AuthorsByPeriodProps {
+  items: AuthorRankingItem[];
+}
 
 /**
  * Activity

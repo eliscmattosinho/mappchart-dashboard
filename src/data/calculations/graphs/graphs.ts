@@ -271,8 +271,7 @@ export const getRatingDistributionData = (
 
 /**
  * Ranking de autores
- * Type: ranking list
- * - Pega os 3 autores com mais entradas no período, se empata, prioriza o que teve a leitura mais recente
+ * - Filtra autores com livros lidos ou em progresso no período
  *
  * @param {NormalizedEntry[]} entries
  * @returns {AuthorRankingItem[]}
@@ -280,44 +279,49 @@ export const getRatingDistributionData = (
 export const getAuthorRankingData = (
     entries: NormalizedEntry[],
 ): AuthorRankingItem[] => {
-    if (entries.length === 0) return [];
+    // Relevância: spenas o que foi lido ou está sendo lido
+    const validEntries = entries.filter(
+        (entry) => entry.isRead || (entry.readPages && entry.readPages > 0),
+    );
+
+    if (validEntries.length === 0) return [];
 
     const authorMap: Record<
         string,
         { author: string; count: number; lastDate: Date }
     > = {};
 
-    entries.forEach((entry) => {
+    validEntries.forEach((entry) => {
         const name = entry.author || "Autor Desconhecido";
 
         if (!authorMap[name]) {
             authorMap[name] = {
                 author: name,
                 count: 0,
-                lastDate: entry.historyDate,
+                lastDate: new Date(entry.historyDate),
             };
         }
 
         authorMap[name].count += 1;
 
-        if (entry.historyDate > authorMap[name].lastDate) {
-            authorMap[name].lastDate = entry.historyDate;
+        const entryDate = new Date(entry.historyDate);
+        if (entryDate > authorMap[name].lastDate) {
+            authorMap[name].lastDate = entryDate;
         }
     });
 
-    const ranking = Object.values(authorMap).sort((a, b) => {
-        if (b.count !== a.count) {
-            return b.count - a.count;
-        }
-        return b.lastDate.getTime() - a.lastDate.getTime();
-    });
-
-    return ranking.slice(0, 3).map((item, index) => ({
-        position: index + 1,
-        author: item.author,
-        totalBooks: item.count,
-        lastRead: item.lastDate,
-    }));
+    return Object.values(authorMap)
+        .sort(
+            (a, b) =>
+                b.count - a.count || b.lastDate.getTime() - a.lastDate.getTime(),
+        )
+        .slice(0, 3)
+        .map((item, index) => ({
+            position: index + 1,
+            author: item.author,
+            totalBooks: item.count,
+            lastRead: item.lastDate,
+        }));
 };
 
 /**
