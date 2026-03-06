@@ -2,7 +2,9 @@ import { trim } from "@/utils/parseUtils";
 
 export const normalizeAuthor = (rawAuthor: string): string => {
   let cleanAuthor = trim(rawAuthor);
-  if (!cleanAuthor || cleanAuthor === '""') return "Autor Desconhecido";
+
+  if (!cleanAuthor || cleanAuthor === '""' || cleanAuthor === '""')
+    return "Autor Desconhecido";
 
   // Troca acentos agudos ou apóstrofos "tortos" por apóstrofo padrão
   cleanAuthor = cleanAuthor.replace(/[´`’‘]/g, "'");
@@ -16,12 +18,13 @@ export const normalizeAuthor = (rawAuthor: string): string => {
   return cleanAuthor
     .toLowerCase()
     .split(" ")
+    .filter(Boolean)
     .map((word) => {
       const particles = ["de", "da", "do", "dos", "das", "von", "van"];
       if (particles.includes(word)) return word;
 
       //  apóstrofo padrão e o hífen
-      if (/[['-']/.test(word)) {
+      if (/[-']/.test(word)) {
         return word
           .split(/([-'])/)
           .map((part) => {

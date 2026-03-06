@@ -1,4 +1,10 @@
-export const trim = (text: string): string => text?.trim() || "";
+/**
+ * Remove espaços das extremidades e substitui múltiplos espaços internos por um único
+ */
+export const trim = (text: string): string => {
+  if (!text) return "";
+  return text.replace(/\s+/g, " ").trim();
+};
 
 export const toBoolean = (val: string): boolean =>
   val?.trim().toUpperCase() === "TRUE";
