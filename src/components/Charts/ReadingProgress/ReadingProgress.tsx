@@ -100,7 +100,7 @@ const ReadingProgress = ({ data }: ReadingProgressProps) => {
                 </span>
             </div>
 
-            <div className="h-48 w-full relative">
+            <div className="h-38 w-full relative">
                 <ReactECharts
                     option={option}
                     style={{ height: "100%", width: "100%" }}
@@ -109,7 +109,7 @@ const ReadingProgress = ({ data }: ReadingProgressProps) => {
 
             <div className="flex justify-between items-end mt-2">
                 <div className="flex flex-col gap-0.5">
-                    <h4 className="text-white/60 text-[10px] uppercase tracking-widest">
+                    <h4 className="text-white/60 text-[10px] uppercase tracking-widest text-nowrap">
                         Total do período
                     </h4>
                     <p className="w-full max-w-fit text-white font-bold text-lg">
