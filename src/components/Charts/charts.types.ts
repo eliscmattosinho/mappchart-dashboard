@@ -19,8 +19,19 @@ export interface ReadingListProps {
 }
 
 /**
- * TotalPages Props
+ * ReadingProgressDonut Props
  */
+export interface ReadingProgressDonut {
+  percentage: number;
+  label: string;
+  read: number;
+  total: number;
+  errorCount: number;
+}
+
+export interface ReadingProgressProps {
+  data: ReadingProgressDonut;
+}
 
 /**
  * FormatConsume
