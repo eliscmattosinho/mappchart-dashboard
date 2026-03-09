@@ -249,6 +249,17 @@ export const getActivityHistoryLineData = (
 export const getRatingDistributionData = (
     entries: NormalizedEntry[],
 ): RatingDistributionItem[] => {
+    // Filtro de Relevância:
+    // - Tem páginas lidas OU
+    // - Foi marcado como lido OU
+    // - Tem uma nota atribuída (incluindo 0 - Abandonei)
+    const validEntries = entries.filter(
+        (entry) =>
+            entry.isRead ||
+            (entry.readPages && entry.readPages > 0) ||
+            (entry.ratingValue !== undefined && entry.ratingValue !== null),
+    );
+
     const distribution: Record<number, RatingDistributionItem> = {
         0: { rating: 0, label: "Abandonei", count: 0 },
         1: { rating: 1, label: "Não gostei", count: 0 },
@@ -258,10 +269,12 @@ export const getRatingDistributionData = (
         5: { rating: 5, label: "Favoritei", count: 0 },
     };
 
-    entries.forEach((entry) => {
+    validEntries.forEach((entry) => {
         const val = entry.ratingValue;
 
-        if (val !== undefined && distribution[val] !== undefined) {
+        // Se val for 0, o JavaScript entende como 'falsy',
+        // por isso checamos explicitamente se não é undefined
+        if (val !== undefined && val !== null && distribution[val] !== undefined) {
             distribution[val].count++;
         }
     });

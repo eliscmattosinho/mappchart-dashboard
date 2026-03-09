@@ -69,8 +69,18 @@ export interface AuthorsByPeriodProps {
  */
 
 /**
- * GeneralRate
+ * OverallRatings
  */
+export interface OverallRatings {
+    rating: number;
+    label: string;
+    count: number;
+}
+
+export interface OverallRatingsProps {
+    data: OverallRatings[];
+}
+
 
 /**
  * AverageProgressByFormat
