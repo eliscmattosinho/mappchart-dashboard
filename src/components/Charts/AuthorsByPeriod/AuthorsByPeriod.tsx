@@ -24,7 +24,7 @@ export const AuthorsByPeriod = ({ items }: AuthorsByPeriodProps) => {
     if (!items?.length) return null;
 
     return (
-        <div className="flex flex-col gap-4 min-w-70">
+        <div className="flex flex-col gap-2 min-w-70">
             {/* Header do ranking */}
             <div className="flex items-center justify-start gap-1 text-white philosopher-bold text-2xl">
                 <Award className="text-white" size={22} strokeWidth={1.5} />

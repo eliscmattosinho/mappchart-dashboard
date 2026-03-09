@@ -73,5 +73,15 @@ export interface AuthorsByPeriodProps {
  */
 
 /**
- * ProgressByFormat
+ * AverageProgressByFormat
  */
+export interface AverageProgressByFormat {
+  format: string;
+  average: number;
+  label: string;
+  fullLabel: string;
+}
+
+export interface AverageProgByFormatProps {
+  data: AverageProgressByFormat[];
+}

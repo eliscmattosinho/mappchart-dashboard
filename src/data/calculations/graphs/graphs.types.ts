@@ -1,7 +1,6 @@
 /**
  * Tipos específicos para saída de cálculos e gráficos
  */
-
 export interface ReadingListDisplayItem {
   read: boolean;
   title: string;

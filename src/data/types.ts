@@ -1,4 +1,4 @@
-import type { FormatType } from "./normalizers/format";
+export type FormatType = "physical" | "ebook" | "audio" | "unknown";
 
 // Interfaces auxiliares
 export interface DateMetrics {

@@ -1,4 +1,4 @@
-import type { NormalizedEntry } from "@data/types";
+import type { NormalizedEntry, FormatType } from "@data/types";
 import type { TabPeriod } from "@contexts/Dashboard/TabContext";
 import { selectEntriesByFormat } from "@data/selectors/byFormat";
 import type {
@@ -335,36 +335,49 @@ export const getAuthorRankingData = (
 export const getAverageProgressByFormatData = (
     entries: NormalizedEntry[],
 ): AverageProgressFormatItem[] => {
-    if (entries.length === 0) return [];
+    // Relevância: apenas o que foi lido ou está sendo lido
+    const validEntries = entries.filter(
+        (entry) => entry.isRead || (entry.readPages && entry.readPages > 0),
+    );
 
-    const formatStats: Record<string, { totalProgress: number; count: number }> =
-        {};
+    if (!validEntries || validEntries.length === 0) return [];
 
-    entries.forEach((entry) => {
-        const format = entry.format || "unknown";
+    const displayKeys: FormatType[] = ["physical", "ebook", "audio"];
 
-        const individualProgress =
-            entry.totalPages > 0
-                ? Math.min((entry.readPages / entry.totalPages) * 100, 100)
-                : 0;
+    const labelMap: Record<FormatType, string> = {
+        physical: "Físico",
+        ebook: "E-book",
+        audio: "Audiobook",
+        unknown: "Outros",
+    };
 
-        if (!formatStats[format]) {
-            formatStats[format] = { totalProgress: 0, count: 0 };
-        }
+    const stats: Record<FormatType, { total: number; count: number }> = {
+        physical: { total: 0, count: 0 },
+        ebook: { total: 0, count: 0 },
+        audio: { total: 0, count: 0 },
+        unknown: { total: 0, count: 0 },
+    };
 
-        formatStats[format].totalProgress += individualProgress;
-        formatStats[format].count += 1;
+    validEntries.forEach(({ format, readPages, totalPages }) => {
+        const key = stats[format] ? format : "unknown";
+
+        const progress =
+            totalPages > 0 ? Math.min((readPages / totalPages) * 100, 100) : 0;
+
+        stats[key].total += progress;
+        stats[key].count++;
     });
 
-    return Object.keys(formatStats).map((format) => {
-        const { totalProgress, count } = formatStats[format];
-        const average = Math.round(totalProgress / count);
+    return displayKeys.map((k) => {
+        const { total, count } = stats[k];
+        const avg = count > 0 ? Math.round(total / count) : 0;
+        const name = labelMap[k];
 
         return {
-            format,
-            average,
-            label: `${average}%`,
-            fullLabel: `${format}: ${average}% médio`,
+            format: name,
+            average: avg,
+            label: `${avg}%`,
+            fullLabel: `${name}: ${avg}% médio`,
         };
     });
 };
