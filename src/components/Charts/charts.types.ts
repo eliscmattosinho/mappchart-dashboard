@@ -58,7 +58,7 @@ export interface AuthorRankingItem {
 }
 
 /**
- * Props para o componente de UI AuthorsByPeriod
+ * AuthorsByPeriod
  */
 export interface AuthorsByPeriodProps {
   items: AuthorRankingItem[];
@@ -69,18 +69,31 @@ export interface AuthorsByPeriodProps {
  */
 
 /**
+ * Read vs. Not Read
+ */
+export interface ReadVsUnreadItem {
+  name: string;
+  value: number;
+  percentage: number;
+  label: string;
+}
+
+export interface ReadVsUnreadProps {
+  data: ReadVsUnreadItem[];
+}
+
+/**
  * OverallRatings
  */
 export interface OverallRatings {
-    rating: number;
-    label: string;
-    count: number;
+  rating: number;
+  label: string;
+  count: number;
 }
 
 export interface OverallRatingsProps {
-    data: OverallRatings[];
+  data: OverallRatings[];
 }
-
 
 /**
  * AverageProgressByFormat
