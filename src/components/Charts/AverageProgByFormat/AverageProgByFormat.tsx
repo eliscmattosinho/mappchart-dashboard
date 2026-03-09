@@ -40,7 +40,7 @@ const AverageProgByFormat = ({ data }: AverageProgByFormatProps) => {
         },
         grid: {
             left: "15",
-            right: "40",
+            right: "60",
             bottom: "0%",
             top: "0%",
             containLabel: true,
@@ -70,6 +70,7 @@ const AverageProgByFormat = ({ data }: AverageProgByFormatProps) => {
                 type: "bar",
                 data: sortedData.map((item) => item.average),
                 barWidth: 24,
+                z: -1,
                 itemStyle: {
                     color: {
                         type: "linear",
@@ -86,7 +87,6 @@ const AverageProgByFormat = ({ data }: AverageProgByFormatProps) => {
                     shadowBlur: 10,
                     shadowColor: "rgba(0,0,0,0.4)",
                     shadowOffsetY: 4,
-                    zIndex: -1,
                 },
                 label: {
                     show: true,
@@ -104,10 +104,10 @@ const AverageProgByFormat = ({ data }: AverageProgByFormatProps) => {
     };
 
     return (
-        <div className="flex flex-col gap-5 bg-white/5 p-6 rounded-2xl border border-white/10 shadow-xl w-fit transition-all hover:bg-white/[0.07] flex-1">
+        <div className="flex flex-col gap-5 bg-white/5 p-6 rounded-2xl border border-white/10 shadow-xl transition-all hover:bg-white/[0.07] w-full max-w-md">
             {/* Header */}
-            <div className="flex items-center gap-2 text-white">
-                <h2 className="philosopher-bold text-2xl tracking-tight opacity-90 whitespace-nowrap">
+            <div className="flex items-center justify-start gap-2 text-white text-left">
+                <h2 className="philosopher-bold text-2xl tracking-tight opacity-90">
                     Progresso médio por formato
                 </h2>
                 <span title="Média de progresso de dos livros por formato">
@@ -132,7 +132,7 @@ const AverageProgByFormat = ({ data }: AverageProgByFormatProps) => {
                     ))}
                 </div>
 
-                <div className="h-40 w-64">
+                <div className="h-40 w-full">
                     <ReactECharts
                         option={option}
                         style={{ height: "100%", width: "100%" }}

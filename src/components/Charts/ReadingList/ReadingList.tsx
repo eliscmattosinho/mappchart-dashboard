@@ -76,8 +76,9 @@ const ReadingList = ({ items }: ReadingListProps) => {
                   >
                     {book.read ? (
                       <CheckCircle2
-                        className="w-7 h-7 text-[#5D3E8C] fill-[#5D3E8C]/20 mx-auto"
-                        strokeWidth={2.5}
+                        fill="currentColor"
+                        className="w-7 h-7 text-[#5D3E8C] stroke-white/85 mx-auto"
+                        strokeWidth={1.5}
                       />
                     ) : (
                       <BookProgress progress={book.progress} />
