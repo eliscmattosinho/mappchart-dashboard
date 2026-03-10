@@ -1,5 +1,6 @@
+import ChartContainer from "@/components/ChartContainer/ChartContainer";
 import ReactECharts from "echarts-for-react";
-import { BookCheck, Info } from "lucide-react";
+import { BookCheck } from "lucide-react";
 import type { ReadVsUnreadProps } from "../charts.types";
 import { useReadingActivityConfig } from "./useReadingActivityConfig";
 
@@ -8,21 +9,11 @@ const ReadingActivity = ({ data }: ReadVsUnreadProps) => {
         useReadingActivityConfig(data);
 
     return (
-        <div className="flex flex-col gap-6 bg-white/5 p-6 rounded-2xl border border-white/10 shadow-xl w-full max-w-md transition-all hover:bg-white/[0.07]">
-            {/* Header */}
-            <div className="flex items-center justify-start gap-2 text-white">
-                <BookCheck size={22} className="text-white" strokeWidth="1.2" />
-                <h2 className="philosopher-bold text-xl tracking-tight text-nowrap">
-                    Taxa de leitura
-                </h2>
-                <span title="Comparação entre livros concluídos e pendentes">
-                    <Info
-                        size={16}
-                        className="opacity-50 cursor-help hover:opacity-100 transition-opacity"
-                    />
-                </span>
-            </div>
-
+        <ChartContainer
+            title="Taxa de leitura"
+            icon={<BookCheck size={22} strokeWidth="1.2" />}
+            infoText="Comparação entre livros concluídos e pendentes"
+        >
             {/* Gráfico */}
             <div className="h-40 w-full relative">
                 <ReactECharts
@@ -75,7 +66,7 @@ const ReadingActivity = ({ data }: ReadVsUnreadProps) => {
                     analisadas no período.
                 </p>
             </div>
-        </div>
+        </ChartContainer>
     );
 };
 

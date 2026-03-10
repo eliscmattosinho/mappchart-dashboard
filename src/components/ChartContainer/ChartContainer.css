@@ -1,0 +1,9 @@
+.chart-container {
+    max-width: 100%;
+}
+
+@media (min-width: 780px) {
+    .chart-container {
+        max-width: var(--container-lg);
+    }
+}

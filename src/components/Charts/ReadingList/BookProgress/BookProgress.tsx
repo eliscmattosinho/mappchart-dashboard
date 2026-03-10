@@ -5,8 +5,9 @@ interface BookProgressProps {
   size?: number;
 }
 
-const BookProgress = ({ progress, size = 28 }: BookProgressProps) => {
-  const radius = 12;
+const BookProgress = ({ progress, size = 24 }: BookProgressProps) => {
+  const strokeWidth = 2.5;
+  const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
 
   const [animatedProgress, setAnimatedProgress] = useState(0);
@@ -23,39 +24,39 @@ const BookProgress = ({ progress, size = 28 }: BookProgressProps) => {
 
   return (
     <div
-      className="relative flex items-center justify-center mx-auto"
+      className="relative flex items-center justify-center group/progress"
       style={{ width: size, height: size }}
     >
       <svg className="transform -rotate-90" width={size} height={size}>
-        {/* Círculo de fundo (trilha) */}
+        {/* Trilho */}
         <circle
           cx={size / 2}
           cy={size / 2}
           r={radius}
           stroke="currentColor"
-          strokeWidth="3"
+          strokeWidth={strokeWidth}
           fill="transparent"
-          className="text-[#5D3E8C]/10"
+          className="text-white/15"
         />
-        {/* Círculo de progresso ativo */}
+        {/* Progresso ativo */}
         <circle
           cx={size / 2}
           cy={size / 2}
           r={radius}
           stroke="currentColor"
-          strokeWidth="3"
+          strokeWidth={strokeWidth}
           fill="transparent"
           strokeDasharray={circumference}
           style={{
             strokeDashoffset: offset,
-            transition: "stroke-dashoffset 1s ease-in-out",
+            transition: "stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1)",
           }}
           strokeLinecap="round"
-          className="text-[#5D3E8C]"
+          className="text-white/70 group-hover/progress:text-white transition-colors"
         />
       </svg>
 
-      <p className="absolute text-[8px] font-bold text-[#5D3E8C]/80 philosopher-bold">
+      <p className="absolute text-[7px] font-bold text-white/45 philosopher-bold tracking-tighter group-hover/progress:text-white/80 transition-colors">
         {progress}%
       </p>
     </div>

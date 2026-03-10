@@ -1,5 +1,6 @@
+import ChartContainer from "@/components/ChartContainer/ChartContainer";
 import ReactECharts from "echarts-for-react";
-import { AudioLines, Book, Info, Tablet } from "lucide-react";
+import { AudioLines, BarChart3, Book, Info, Tablet } from "lucide-react";
 import type { ReactNode } from "react";
 import type { AverageProgByFormatProps } from "../charts.types";
 import { useAverageProgConfig } from "./useAverageProgConfig";
@@ -15,20 +16,11 @@ const AverageProgByFormat = ({ data }: AverageProgByFormatProps) => {
     const { option, sortedData } = useAverageProgConfig(data);
 
     return (
-        <div className="flex flex-col gap-5 bg-white/5 p-6 rounded-2xl border border-white/10 shadow-xl transition-all hover:bg-white/[0.07] w-full max-w-md">
-            {/* Header */}
-            <div className="flex items-center justify-start gap-2 text-white">
-                <h2 className="philosopher-bold text-xl tracking-tight opacity-90">
-                    Progresso médio por formato
-                </h2>
-                <span title="Média de progresso dos livros por formato">
-                    <Info
-                        size={16}
-                        className="opacity-75 cursor-help hover:opacity-100 transition-opacity"
-                    />
-                </span>
-            </div>
-
+        <ChartContainer
+            title="Progresso médio por formato"
+            icon={<BarChart3 size={22} strokeWidth="1.2" />}
+            infoText="Média de progresso dos livros por formato"
+        >
             <div className="relative flex">
                 <div className="flex flex-col justify-around">
                     {sortedData.map((item) => (
@@ -48,10 +40,11 @@ const AverageProgByFormat = ({ data }: AverageProgByFormatProps) => {
                     <ReactECharts
                         option={option}
                         style={{ height: "100%", width: "100%" }}
+                        lazyUpdate={true}
                     />
                 </div>
             </div>
-        </div>
+        </ChartContainer>
     );
 };
 
