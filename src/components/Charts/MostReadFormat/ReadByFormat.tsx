@@ -14,7 +14,7 @@ const FORMAT_CONFIG = [
 const ReadByFormat = ({ items }: ReadByFormatProps) => {
     return (
         <div className="flex flex-col gap-1 w-full max-w-fit">
-            <div className="flex items-center gap-2 text-[#F0E6FF] philosopher-bold text-2xl">
+            <div className="flex items-center gap-2 text-[#F0E6FF] philosopher-bold text-xl">
                 <h2>Consumo por formato</h2>
                 <span
                     className="cursor-help opacity-75 transition-opacity hover:opacity-100"

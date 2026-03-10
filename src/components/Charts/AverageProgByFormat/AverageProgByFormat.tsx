@@ -107,7 +107,7 @@ const AverageProgByFormat = ({ data }: AverageProgByFormatProps) => {
         <div className="flex flex-col gap-5 bg-white/5 p-6 rounded-2xl border border-white/10 shadow-xl transition-all hover:bg-white/[0.07] w-full max-w-md">
             {/* Header */}
             <div className="flex items-center justify-start gap-2 text-white text-left">
-                <h2 className="philosopher-bold text-2xl tracking-tight opacity-90">
+                <h2 className="philosopher-bold text-xltracking-tight opacity-90">
                     Progresso médio por formato
                 </h2>
                 <span title="Média de progresso de dos livros por formato">

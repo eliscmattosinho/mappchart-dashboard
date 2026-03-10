@@ -118,7 +118,7 @@ const OverallRatings = ({ data }: OverallRatingsProps) => {
             <div className="flex items-center justify-start gap-2 text-white">
                 <div className="flex items-center gap-2">
                     <Star size={22} className="text-yellow-400 fill-yellow-400" />
-                    <h2 className="philosopher-bold text-2xl tracking-tight">
+                    <h2 className="philosopher-bold text-xl tracking-tight">
                         Distribuição de notas
                     </h2>
                     <span

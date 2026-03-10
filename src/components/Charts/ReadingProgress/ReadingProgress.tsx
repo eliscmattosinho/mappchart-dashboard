@@ -88,7 +88,7 @@ const ReadingProgress = ({ data }: ReadingProgressProps) => {
         <div className="flex flex-col gap-4 bg-white/5 p-5 rounded-2xl border border-white/10 shadow-xl min-w-70">
             <div className="flex items-center gap-2 text-white">
                 <BookOpen size={22} className="text-white" strokeWidth="1.2" />
-                <h2 className="philosopher-bold text-2xl tracking-tight">
+                <h2 className="philosopher-bold text-xl tracking-tight">
                     Páginas lidas
                 </h2>
 

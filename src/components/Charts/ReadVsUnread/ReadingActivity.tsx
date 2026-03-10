@@ -72,7 +72,7 @@ const ReadingActivity = ({ data }: ReadVsUnreadProps) => {
             {/* Header */}
             <div className="flex items-center justify-start gap-2 text-white">
                 <BookCheck size={22} className="text-white" strokeWidth="1.2" />
-                <h2 className="philosopher-bold text-2xl tracking-tight text-nowrap">
+                <h2 className="philosopher-bold text-xl tracking-tight text-nowrap">
                     Taxa de leitura
                 </h2>
                 <span title="Comparação entre livros concluídos e pendentes">

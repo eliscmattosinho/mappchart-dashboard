@@ -8,7 +8,7 @@ const MostActiveShelf = ({ value }: MostActiveShelfProps) => {
       <span className="text-xs uppercase tracking-widest text-white/60 mb-1">
         Estante mais ativa
       </span>
-      <h2 className="text-2xl font-bold text-white philosopher-regular">
+      <h2 className="text-xl font-bold text-white philosopher-regular">
         {value}
       </h2>
 
