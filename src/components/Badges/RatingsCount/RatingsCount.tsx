@@ -1,6 +1,4 @@
-interface RatingsCountProps {
-  count: number;
-}
+import type { RatingsCountProps } from "@badges/badges.types";
 
 const RatingsCount = ({ count }: RatingsCountProps) => {
   return (

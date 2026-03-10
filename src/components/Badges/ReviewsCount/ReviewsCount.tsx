@@ -1,6 +1,4 @@
-interface ReviewsCountProps {
-  count: number;
-}
+import type { ReviewsCountProps } from "@badges/badges.types";
 
 const ReviewsCount = ({ count }: ReviewsCountProps) => {
   const suffix = count <= 1 ? "escrita" : "escritas";

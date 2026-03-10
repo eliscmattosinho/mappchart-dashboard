@@ -1,6 +1,4 @@
-interface ReadingPaceProps {
-  status: string;
-}
+import type { ReadingPaceProps } from "@badges/badges.types";
 
 const ReadingPace = ({ status }: ReadingPaceProps) => {
   const isInactive = status === "Inativo";

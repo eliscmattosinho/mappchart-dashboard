@@ -1,6 +1,4 @@
-interface MostActiveShelfProps {
-  value: string;
-}
+import type { MostActiveShelfProps } from "@badges/badges.types";
 
 const MostActiveShelf = ({ value }: MostActiveShelfProps) => {
   return (
