@@ -1,0 +1,119 @@
+/**
+ * Itens da lista de leitura na UI
+ * -> Representação do estado processado de um livro para exibição rápida
+ */
+export interface ReadingListDisplayItem {
+  read: boolean;
+  title: string;
+  author: string;
+  rate: boolean;
+  review: boolean;
+  progress: number;
+}
+
+/**
+ * ReadingList props
+ */
+export interface ReadingListProps {
+  items: ReadingListDisplayItem[];
+}
+
+/**
+ * ReadingProgressDonut Props
+ */
+export interface ReadingProgressDonut {
+  percentage: number;
+  label: string;
+  read: number;
+  total: number;
+  errorCount: number;
+}
+
+export interface ReadingProgressProps {
+  data: ReadingProgressDonut;
+}
+
+/**
+ * FormatConsume
+ * -> Most consumed format props
+ */
+export interface FormatDistributionItem {
+  key: string;
+  value: number;
+  label: string;
+}
+
+export interface ReadByFormatProps {
+  items: FormatDistributionItem[];
+}
+
+/**
+ * Author ranking
+ */
+export interface AuthorRankingItem {
+  position: number;
+  author: string;
+  totalBooks: number;
+  lastRead: Date;
+}
+
+/**
+ * AuthorsByPeriod
+ */
+export interface AuthorsByPeriodProps {
+  items: AuthorRankingItem[];
+}
+
+/**
+ * ActivityHistory
+ */
+export interface ActivityLineItem {
+  label: string;
+  value: number;
+  sortKey: number;
+}
+
+export interface ActivityHistoryProps {
+  data: ActivityLineItem[];
+}
+
+/**
+ * Read vs. Not Read
+ */
+export interface ReadVsUnreadItem {
+  name: string;
+  value: number;
+  percentage: number;
+  label: string;
+}
+
+export interface ReadVsUnreadProps {
+  data: ReadVsUnreadItem[];
+}
+
+/**
+ * OverallRatings
+ */
+export interface OverallRatings {
+  rating: number;
+  label: string;
+  count: number;
+}
+
+export interface OverallRatingsProps {
+  data: OverallRatings[];
+}
+
+/**
+ * AverageProgressByFormat
+ */
+export interface AverageProgressByFormat {
+  format: string;
+  average: number;
+  label: string;
+  fullLabel: string;
+}
+
+export interface AverageProgByFormatProps {
+  data: AverageProgressByFormat[];
+}

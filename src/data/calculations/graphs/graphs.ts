@@ -1,4 +1,4 @@
-import type { NormalizedEntry } from "@data/types";
+import type { NormalizedEntry, FormatType } from "@data/types";
 import type { TabPeriod } from "@contexts/Dashboard/TabContext";
 import { selectEntriesByFormat } from "@data/selectors/byFormat";
 import type {
@@ -113,7 +113,7 @@ export const getReadingProgressData = (
 /**
  * Distribuição por formato (%)
  * Type: insight
- * Enum: 0->ebook, 1->physical, 2->audio
+ * Enum: 0 -> físico, 1 -> ebook, 2 -> audiobook
  *
  * @param {NormalizedEntry[]} entries
  * @returns {FormatDistributionItem[]}
@@ -121,10 +121,15 @@ export const getReadingProgressData = (
 export const getFormatDistribution = (
     entries: NormalizedEntry[],
 ): FormatDistributionItem[] => {
-    const distribution = selectEntriesByFormat(entries);
+    // Filtro: apenas o que foi lido ou está sendo lido
+    const validEntries = entries.filter(
+        (entry) => entry.isRead || (entry.readPages && entry.readPages > 0),
+    );
+
+    const distribution = selectEntriesByFormat(validEntries);
 
     return distribution.map((item) => ({
-        name: item.format,
+        key: item.format,
         value: item.percentage,
         label: `${item.format} (${item.count})`,
     }));
@@ -244,6 +249,17 @@ export const getActivityHistoryLineData = (
 export const getRatingDistributionData = (
     entries: NormalizedEntry[],
 ): RatingDistributionItem[] => {
+    // Filtro de Relevância:
+    // - Tem páginas lidas OU
+    // - Foi marcado como lido OU
+    // - Tem uma nota atribuída (incluindo 0 - Abandonei)
+    const validEntries = entries.filter(
+        (entry) =>
+            entry.isRead ||
+            (entry.readPages && entry.readPages > 0) ||
+            (entry.ratingValue !== undefined && entry.ratingValue !== null),
+    );
+
     const distribution: Record<number, RatingDistributionItem> = {
         0: { rating: 0, label: "Abandonei", count: 0 },
         1: { rating: 1, label: "Não gostei", count: 0 },
@@ -253,10 +269,12 @@ export const getRatingDistributionData = (
         5: { rating: 5, label: "Favoritei", count: 0 },
     };
 
-    entries.forEach((entry) => {
+    validEntries.forEach((entry) => {
         const val = entry.ratingValue;
 
-        if (val !== undefined && distribution[val] !== undefined) {
+        // Se val for 0, o JavaScript entende como 'falsy',
+        // por isso checamos explicitamente se não é undefined
+        if (val !== undefined && val !== null && distribution[val] !== undefined) {
             distribution[val].count++;
         }
     });
@@ -266,8 +284,7 @@ export const getRatingDistributionData = (
 
 /**
  * Ranking de autores
- * Type: ranking list
- * - Pega os 3 autores com mais entradas no período, se empata, prioriza o que teve a leitura mais recente
+ * - Filtra autores com livros lidos ou em progresso no período
  *
  * @param {NormalizedEntry[]} entries
  * @returns {AuthorRankingItem[]}
@@ -275,44 +292,49 @@ export const getRatingDistributionData = (
 export const getAuthorRankingData = (
     entries: NormalizedEntry[],
 ): AuthorRankingItem[] => {
-    if (entries.length === 0) return [];
+    // Relevância: spenas o que foi lido ou está sendo lido
+    const validEntries = entries.filter(
+        (entry) => entry.isRead || (entry.readPages && entry.readPages > 0),
+    );
+
+    if (validEntries.length === 0) return [];
 
     const authorMap: Record<
         string,
         { author: string; count: number; lastDate: Date }
     > = {};
 
-    entries.forEach((entry) => {
+    validEntries.forEach((entry) => {
         const name = entry.author || "Autor Desconhecido";
 
         if (!authorMap[name]) {
             authorMap[name] = {
                 author: name,
                 count: 0,
-                lastDate: entry.historyDate,
+                lastDate: new Date(entry.historyDate),
             };
         }
 
         authorMap[name].count += 1;
 
-        if (entry.historyDate > authorMap[name].lastDate) {
-            authorMap[name].lastDate = entry.historyDate;
+        const entryDate = new Date(entry.historyDate);
+        if (entryDate > authorMap[name].lastDate) {
+            authorMap[name].lastDate = entryDate;
         }
     });
 
-    const ranking = Object.values(authorMap).sort((a, b) => {
-        if (b.count !== a.count) {
-            return b.count - a.count;
-        }
-        return b.lastDate.getTime() - a.lastDate.getTime();
-    });
-
-    return ranking.slice(0, 3).map((item, index) => ({
-        position: index + 1,
-        author: item.author,
-        totalBooks: item.count,
-        lastRead: item.lastDate,
-    }));
+    return Object.values(authorMap)
+        .sort(
+            (a, b) =>
+                b.count - a.count || b.lastDate.getTime() - a.lastDate.getTime(),
+        )
+        .slice(0, 3)
+        .map((item, index) => ({
+            position: index + 1,
+            author: item.author,
+            totalBooks: item.count,
+            lastRead: item.lastDate,
+        }));
 };
 
 /**
@@ -326,36 +348,49 @@ export const getAuthorRankingData = (
 export const getAverageProgressByFormatData = (
     entries: NormalizedEntry[],
 ): AverageProgressFormatItem[] => {
-    if (entries.length === 0) return [];
+    // Relevância: apenas o que foi lido ou está sendo lido
+    const validEntries = entries.filter(
+        (entry) => entry.isRead || (entry.readPages && entry.readPages > 0),
+    );
 
-    const formatStats: Record<string, { totalProgress: number; count: number }> =
-        {};
+    if (!validEntries || validEntries.length === 0) return [];
 
-    entries.forEach((entry) => {
-        const format = entry.format || "unknown";
+    const displayKeys: FormatType[] = ["physical", "ebook", "audio"];
 
-        const individualProgress =
-            entry.totalPages > 0
-                ? Math.min((entry.readPages / entry.totalPages) * 100, 100)
-                : 0;
+    const labelMap: Record<FormatType, string> = {
+        physical: "Físico",
+        ebook: "E-book",
+        audio: "Audiobook",
+        unknown: "Outros",
+    };
 
-        if (!formatStats[format]) {
-            formatStats[format] = { totalProgress: 0, count: 0 };
-        }
+    const stats: Record<FormatType, { total: number; count: number }> = {
+        physical: { total: 0, count: 0 },
+        ebook: { total: 0, count: 0 },
+        audio: { total: 0, count: 0 },
+        unknown: { total: 0, count: 0 },
+    };
 
-        formatStats[format].totalProgress += individualProgress;
-        formatStats[format].count += 1;
+    validEntries.forEach(({ format, readPages, totalPages }) => {
+        const key = stats[format] ? format : "unknown";
+
+        const progress =
+            totalPages > 0 ? Math.min((readPages / totalPages) * 100, 100) : 0;
+
+        stats[key].total += progress;
+        stats[key].count++;
     });
 
-    return Object.keys(formatStats).map((format) => {
-        const { totalProgress, count } = formatStats[format];
-        const average = Math.round(totalProgress / count);
+    return displayKeys.map((k) => {
+        const { total, count } = stats[k];
+        const avg = count > 0 ? Math.round(total / count) : 0;
+        const name = labelMap[k];
 
         return {
-            format,
-            average,
-            label: `${average}%`,
-            fullLabel: `${format}: ${average}% médio`,
+            format: name,
+            average: avg,
+            label: `${avg}%`,
+            fullLabel: `${name}: ${avg}% médio`,
         };
     });
 };

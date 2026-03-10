@@ -1,3 +1,5 @@
+export type FormatType = "physical" | "ebook" | "audio" | "unknown";
+
 // Interfaces auxiliares
 export interface DateMetrics {
   historyDate: Date;
@@ -77,7 +79,7 @@ export interface NormalizedEntry {
   hour: number;
   timeSlot: string;
 
-  format: string;
+  format: FormatType;
   shelf: string;
   position: number;
 

@@ -117,9 +117,9 @@ PercentByFormat = QtdByFormat(Period) / QtdByPeriod(Period) * 100
 **Enum: read_mode**
 
 ```TS
-0 → ebook
-1 → physical
-2 → audio
+0 → pages → physical
+1 → porcentagem → ebook
+2 → minutagem → audio
 ```
 
 ### 4.4 Resenha Qtd. [Período]

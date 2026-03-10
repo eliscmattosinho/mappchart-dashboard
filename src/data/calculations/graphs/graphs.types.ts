@@ -1,7 +1,6 @@
 /**
  * Tipos específicos para saída de cálculos e gráficos
  */
-
 export interface ReadingListDisplayItem {
   read: boolean;
   title: string;
@@ -20,7 +19,7 @@ export interface ReadingProgressDonut {
 }
 
 export interface FormatDistributionItem {
-  name: string;
+  key: string;
   value: number;
   label: string;
 }

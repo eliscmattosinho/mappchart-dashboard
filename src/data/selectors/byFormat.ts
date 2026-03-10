@@ -19,8 +19,8 @@ export const selectEntriesByFormat = (
 
     // Inicializa o acumulador com todos os formatos (mesmo que estejam com 0)
     const counts: Record<FormatType, number> = {
-        ebook: 0,
         physical: 0,
+        ebook: 0,
         audio: 0,
         unknown: 0,
     };
@@ -28,15 +28,31 @@ export const selectEntriesByFormat = (
     // Conta as ocorrências
     entries.forEach((entry) => {
         const f = (entry.format as FormatType) || "unknown";
-        counts[f]++;
+
+        // Verifica se a chave existe no mapa de contagem para evitar erros de runtime
+        if (Object.prototype.hasOwnProperty.call(counts, f)) {
+            counts[f]++;
+        } else {
+            counts.unknown++;
+        }
     });
 
-    // Transforma em array com percentual
-    return (Object.keys(counts) as FormatType[])
-        .map((key) => ({
+    /**
+     * Ordem de saída fixa
+     * 1. physical (0)
+     * 2. ebook (1)
+     * 3. audio (2)
+     */
+    const orderedKeys: FormatType[] = ["physical", "ebook", "audio"];
+
+    return orderedKeys.map((key) => {
+        const count = counts[key];
+        const percentage = total > 0 ? Math.round((count / total) * 100) : 0;
+
+        return {
             format: key,
-            count: counts[key],
-            percentage: Math.round((counts[key] / total) * 100),
-        }))
-        .filter((item) => item.count > 0);
+            count: count,
+            percentage: percentage,
+        };
+    });
 };
