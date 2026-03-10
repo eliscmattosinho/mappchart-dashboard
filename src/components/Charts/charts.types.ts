@@ -65,8 +65,17 @@ export interface AuthorsByPeriodProps {
 }
 
 /**
- * Activity
+ * ActivityHistory
  */
+export interface ActivityLineItem {
+  label: string;
+  value: number;
+  sortKey: number;
+}
+
+export interface ActivityHistoryProps {
+  data: ActivityLineItem[];
+}
 
 /**
  * Read vs. Not Read
