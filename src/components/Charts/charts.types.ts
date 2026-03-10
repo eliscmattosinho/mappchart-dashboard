@@ -117,3 +117,18 @@ export interface AverageProgressByFormat {
 export interface AverageProgByFormatProps {
   data: AverageProgressByFormat[];
 }
+
+/**
+ * DashboardCharts
+ * Agrupador central de todos os dados de gráficos
+ */
+export interface DashboardCharts {
+  readingProgress: ReadingProgressDonut;
+  readingList: ReadingListDisplayItem[];
+  formatDistribution: FormatDistributionItem[];
+  authorRanking: AuthorRankingItem[];
+  averageProgressByFormat: AverageProgressByFormat[];
+  ratingDistribution: OverallRatings[];
+  readVsUnread: ReadVsUnreadItem[];
+  activityHistory: ActivityLineItem[];
+}
