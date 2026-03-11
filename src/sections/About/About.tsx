@@ -10,25 +10,23 @@ export default function About() {
                 <img src={Logo} className="w-full" alt="Nome da marca: MappChart"></img>
             </figure>
 
-            <div
-                className="bottom-sheet max-w-9/10 bg-linear-to-b from-[#553C84] to-[#2E204C] p-6 shadow-[16px_16px_16px_rgba(0,0,0,0.25)] rounded-[10px] pb-10"
-            >
+            <div className="bottom-sheet max-w-9/10 bg-linear-to-b from-[#553C84] to-[#2E204C] p-6 shadow-[16px_16px_16px_rgba(0,0,0,0.25)] rounded-[10px] pb-10">
                 <article className="flex flex-col gap-6 text-justify text-white">
                     <h2 className="title w-full philosopher-bold mt-3">Sobre</h2>
-                    <p>
+                    <p className="indent-5">
                         O MappChat é uma aplicação web que gera gráficos e insights de
                         leitura extraídos do arquivo .csv exportado pelo Maratona.app. Esta
                         aplicação ajuda a analisar a evolução e o ritmo de leitura ao
                         decorrer do tempo, além de análise de obras e autores consumidos.
                     </p>
-                    <p>
-                        💜 O Maratona.app se caracteriza por ser uma solução que trata cada
+                    <p className="indent-5">
+                        O Maratona.app se caracteriza por ser uma solução que trata cada
                         obra como uma experiência única, diminuindo a utilização de métricas
                         para dar espaço ao sentir do usuário final em relação à leitura
                         escolhida. O hábito de leitura passa a ser mais sobre feeling do que
                         sobre uma rotina estabelecida.
                     </p>
-                    <p>
+                    <p className="indent-5">
                         Embora a solução seja excelente em termos de se conectar e viver a
                         leitura em si, trazendo foco as percepções pessoais e uma avaliação
                         final que seja fidedigna da obra. Ao olhar para usuários que ainda
@@ -38,7 +36,7 @@ export default function About() {
                         a tantas opções, falta de direcionamento e acompanhamento de
                         evolução.
                     </p>
-                    <p>
+                    <p className="indent-5">
                         O MappChat surge como uma ferramenta auxiliar do Maratona.app, ele
                         coleta seu objetivo, seus dados e garante privacidade total com
                         processamento inteiramente client-side. Oferecendo ao final gráficos

@@ -29,7 +29,7 @@ export const AuthorsByPeriod = ({ items }: AuthorsByPeriodProps) => {
             <div className="flex items-center justify-start gap-1 text-white philosopher-bold text-xl">
                 <Award className="text-white" size={22} strokeWidth={1.5} />
 
-                <h3>Autores do período</h3>
+                <h3>Top 3 autores(as)</h3>
 
                 <span
                     className="cursor-help opacity-75 transition-opacity hover:opacity-100 mx-1"
