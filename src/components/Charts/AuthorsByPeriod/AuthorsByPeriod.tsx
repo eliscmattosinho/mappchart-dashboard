@@ -24,7 +24,7 @@ export const AuthorsByPeriod = ({ items }: AuthorsByPeriodProps) => {
     if (!items?.length) return null;
 
     return (
-        <div className="flex flex-col gap-2 min-w-70">
+        <div className="flex flex-col gap-3 min-w-70">
             {/* Header do ranking */}
             <div className="flex items-center justify-start gap-1 text-white philosopher-bold text-xl">
                 <Award className="text-white" size={22} strokeWidth={1.5} />
@@ -33,7 +33,7 @@ export const AuthorsByPeriod = ({ items }: AuthorsByPeriodProps) => {
 
                 <span
                     className="cursor-help opacity-75 transition-opacity hover:opacity-100 mx-1"
-                    title="Autores com mais leituras no período"
+                    title="Autores com mais obras no período"
                 >
                     <Info size={16} />
                 </span>
@@ -48,7 +48,7 @@ export const AuthorsByPeriod = ({ items }: AuthorsByPeriodProps) => {
                         <div key={item.author} className="group relative ">
                             {/* MEDALHA */}
                             <div
-                                className={`absolute left-2 top-1/2 -translate-y-1/2 opacity-0 transition-all duration-500 ease-in-out group-hover:opacity-100 ${style.text}`}
+                                className={`absolute left-1 top-1/2 -translate-y-1/2 opacity-0 transition-all duration-500 ease-in-out group-hover:opacity-100 ${style.text}`}
                             >
                                 <Award
                                     size={22}
@@ -60,7 +60,7 @@ export const AuthorsByPeriod = ({ items }: AuthorsByPeriodProps) => {
                             </div>
 
                             {/* CARD */}
-                            <div className="relative z-10 flex items-center gap-4 bg-white/5 p-3 rounded-xl border border-white/10 transition-all duration-500 ease-in-out group-hover:translate-x-10 group-hover:bg-white/10 group-hover:border-purple-500/30 shadow-lg cursor-pointer">
+                            <div className="relative z-10 flex items-center gap-4 bg-white/5 p-3 rounded-xl border border-white/10 transition-all duration-500 ease-in-out group-hover:translate-x-8 group-hover:bg-white/10 group-hover:border-white/65 shadow-lg cursor-pointer">
                                 <div className="relative shrink-0">
                                     {/* Moldura da imagem */}
                                     <div
@@ -75,7 +75,7 @@ export const AuthorsByPeriod = ({ items }: AuthorsByPeriodProps) => {
 
                                     {/* Badge de posição */}
                                     <span
-                                        className={`pointer-events-none absolute -top-1 -left-1 z-20 flex h-5 w-5 items-center justify-center rounded-full ${style.badge} backdrop-blur-md text-[10px] font-bold text-white shadow-xl border border-white/30`}
+                                        className={`pointer-events-none absolute -top-1 -left-1 z-20 flex h-5 w-5 items-center justify-center rounded-full ${style.badge} backdrop-blur-md text-[10px] font-bold text-white shadow-xl border border-white/55`}
                                     >
                                         {item.position}
                                     </span>
@@ -89,9 +89,9 @@ export const AuthorsByPeriod = ({ items }: AuthorsByPeriodProps) => {
                                     >
                                         {item.author}
                                     </span>
-                                    <span className="text-white/55 text-xs uppercase tracking-[0.15em] font-medium">
+                                    <p className="text-white/55 text-xs uppercase tracking-[0.15em] font-mono font-medium">
                                         {item.totalBooks} {item.totalBooks === 1 ? "obra" : "obras"}
-                                    </span>
+                                    </p>
                                 </div>
                             </div>
                         </div>

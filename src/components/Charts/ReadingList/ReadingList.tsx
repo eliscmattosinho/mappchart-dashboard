@@ -1,5 +1,6 @@
+import ChartContainer from "@components/ChartContainer/ChartContainer";
+import { Check, CheckCircle2, ListChecks } from "lucide-react";
 import { useEffect, useState } from "react";
-import { CheckCircle2, Check } from "lucide-react";
 import type { ReadingListProps } from "../charts.types";
 import BookProgress from "./BookProgress/BookProgress";
 
@@ -7,66 +8,105 @@ const ReadingList = ({ items }: ReadingListProps) => {
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    const raf = requestAnimationFrame(() => {
-      setIsMounted(true);
-    });
-
+    const raf = requestAnimationFrame(() => setIsMounted(true));
     return () => cancelAnimationFrame(raf);
   }, []);
 
+  // Colunas para o header
+  const columns = [
+    {
+      id: "status",
+      label: "S",
+      title: "Status de leitura",
+      width: "w-10",
+      align: "text-left",
+    },
+    {
+      id: "info",
+      label: "Título - Autor(a)",
+      title: "Informações da obra",
+      width: "",
+      align: "text-left",
+    },
+    {
+      id: "rate",
+      label: "A",
+      title: "Avaliação",
+      width: "w-10",
+      align: "text-center",
+    },
+    {
+      id: "review",
+      label: "R",
+      title: "Resenha",
+      width: "w-10",
+      align: "text-center",
+    },
+  ];
+
+  const ListBadge = (
+    <span
+      className="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-white/60 font-mono tracking-tighter uppercase"
+      title="Quantidade de leituras exibidas (máx. 6)"
+    >
+      {items.length} itens
+    </span>
+  );
+
   return (
-    <div className="flex flex-col justify-start bg-[#F0E6FF] rounded-md p-5 shadow-xl w-full flex-1">
-      <h2 className="philosopher-bold text-[#B35F44] text-xl flex items-center gap-2 text-nowrap">
-        Últimas leituras
-        <span
-          className="text-sm bg-[#B35F44]/15 px-2 py-0.5 rounded-full"
-          title="Quantidade de leituras exibidas (máx. 6)"
-        >
-          ({items.length})
-        </span>
-      </h2>
+    <ChartContainer
+      title="Últimas leituras"
+      icon={<ListChecks size={22} strokeWidth="1.2" />}
+      tag={ListBadge}
+      className="flex-1 max-w-none"
+    >
+      <div className="w-full overflow-hidden -mt-3.5">
+        <svg width="0" height="0" className="absolute">
+          <defs>
+            <linearGradient
+              id="purpleGradient"
+              x1="0%"
+              y1="0%"
+              x2="0%"
+              y2="100%"
+            >
+              <stop offset="0%" stopColor="#8b5cf6" />
+              <stop offset="100%" stopColor="#6366f1" />
+            </linearGradient>
+          </defs>
+        </svg>
 
-      <table className="w-full border-separate border-spacing-y-4">
-        <thead>
-          <tr className="text-center">
-            {/* Status */}
-            <th className="w-10" title="Status de leitura ou progresso atual">
-              <div className="w-8 h-8 rounded-full bg-[#B35F44] flex items-center justify-center text-white text-xs font-bold shadow-md mx-auto philosopher-bold">
-                S
-              </div>
-            </th>
-            {/* Book and author name */}
-            <th className="text-left px-2" title="Informações da obra">
-              <div className="flex items-center justify-start w-full max-w-fit bg-[#B35F44] text-white px-5 py-1.5 rounded-full text-[10px] uppercase tracking-widest font-bold shadow-sm philosopher-bold">
-                Título - Autor(a)
-              </div>
-            </th>
-            {/* Rate */}
-            <th className="w-10" title="Indica se você avaliou o livro">
-              <div className="w-8 h-8 rounded-full bg-[#B35F44] flex items-center justify-center text-white text-xs font-bold shadow-md mx-auto philosopher-bold">
-                A
-              </div>
-            </th>
-            {/* Review */}
-            <th className="w-10" title="Indica se você escreveu uma resenha">
-              <div className="w-8 h-8 rounded-full bg-[#B35F44] flex items-center justify-center text-white text-xs font-bold shadow-md mx-auto philosopher-bold">
-                R
-              </div>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {items.map((book, index) => {
-            const fullInfo = `${book.title} - ${book.author}`;
+        <table className="w-full border-separate border-spacing-y-4 border-spacing-x-0">
+          <thead>
+            <tr>
+              {columns.map((col) => (
+                <th
+                  key={col.id}
+                  className={`${col.width} ${col.align}`}
+                  title={col.title}
+                >
+                  <div
+                    className={`inline-flex items-center justify-center text-nowrap bg-white/5 border border-white/10 text-white/75 font-bold
+                    ${col.id === "info"
+                        ? "px-3 py-2 rounded-md text-[9px] uppercase tracking-widest"
+                        : "w-7 h-7 rounded-lg text-[10px] font-mono"
+                      }`}
+                  >
+                    {col.label}
+                  </div>
+                </th>
+              ))}
+            </tr>
+          </thead>
 
-            return (
+          <tbody>
+            {items.map((book, index) => (
               <tr
                 key={index}
-                className="group transition-all hover:translate-x-1 cursor-pointer"
+                className="group transition-all hover:bg-white/5 cursor-pointer"
               >
-                {/* Check || Progress bar */}
                 <td
-                  className="text-center align-middle"
+                  className="text-left align-middle"
                   title={
                     book.read ? "Concluído" : `Progresso: ${book.progress}%`
                   }
@@ -76,21 +116,26 @@ const ReadingList = ({ items }: ReadingListProps) => {
                   >
                     {book.read ? (
                       <CheckCircle2
-                        fill="currentColor"
-                        className="w-7 h-7 text-[#5D3E8C] stroke-white/85 mx-auto"
+                        className="w-6 h-6 text-white/80"
+                        stroke="white"
+                        fill="url(#purpleGradient)"
                         strokeWidth={1.5}
                       />
                     ) : (
-                      <BookProgress progress={book.progress} />
+                      <div className="w-6 h-6">
+                        <BookProgress progress={book.progress} />
+                      </div>
                     )}
                   </div>
                 </td>
 
-                {/* Book and Author name */}
-                <td className="px-2 align-middle max-w-0" title={fullInfo}>
-                  <p className="text-[#B35F44] font-semibold truncate text-lg philosopher-regular leading-tight">
-                    {book.title} -{" "}
-                    <span className="opacity-80">{book.author}</span>
+                {/* Info */}
+                <td className="px-2 align-middle max-w-0">
+                  <p className="text-white/80 text-left font-medium truncate text-base philosopher-regular leading-tight group-hover:text-white transition-colors">
+                    {book.title} <span className="text-white/30 mx-1">—</span>{" "}
+                    <span className="text-white/40 font-normal group-hover:text-white/60">
+                      {book.author}
+                    </span>
                   </p>
                 </td>
 
@@ -100,11 +145,11 @@ const ReadingList = ({ items }: ReadingListProps) => {
                   title={book.rate ? "Avaliado" : "Não avaliado"}
                 >
                   <Check
-                    className={`mx-auto transition-all duration-700 ease-out stroke-3 ${!isMounted
-                        ? "w-0 h-0 opacity-0 scale-0"
+                    className={`mx-auto transition-all duration-700 ease-out stroke-3 w-5 h-5 ${!isMounted
+                        ? "opacity-0 scale-0"
                         : book.rate
-                          ? "w-5 h-5 text-[#5D3E8C] opacity-100 scale-100"
-                          : "w-5 h-5 text-black opacity-15 scale-100"
+                          ? "text-white/70"
+                          : "text-white/35"
                       }`}
                   />
                 </td>
@@ -115,20 +160,20 @@ const ReadingList = ({ items }: ReadingListProps) => {
                   title={book.review ? "Resenhado" : "Não resenhado"}
                 >
                   <Check
-                    className={`mx-auto transition-all duration-700 ease-out stroke-3 ${!isMounted
-                        ? "w-0 h-0 opacity-0 scale-0"
+                    className={`mx-auto transition-all duration-700 ease-out stroke-3 w-5 h-5 ${!isMounted
+                        ? "opacity-0 scale-0"
                         : book.review
-                          ? "w-5 h-5 text-[#5D3E8C] opacity-100 scale-100"
-                          : "w-5 h-5 text-black opacity-15 scale-100"
+                          ? "text-white/70"
+                          : "text-white/35"
                       }`}
                   />
                 </td>
               </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </ChartContainer>
   );
 };
 

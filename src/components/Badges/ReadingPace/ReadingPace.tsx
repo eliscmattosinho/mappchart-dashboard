@@ -1,19 +1,17 @@
-interface ReadingPaceProps {
-  status: string;
-}
+import type { ReadingPaceProps } from "@badges/badges.types";
 
 const ReadingPace = ({ status }: ReadingPaceProps) => {
   const isInactive = status === "Inativo";
 
   return (
-    <div className="badge-item flex flex-col items-center justify-center p-4 border-l border-r border-white/10">
-      <span className="badge-label text-white/70 text-sm uppercase tracking-wider mb-2">
-        Ritmo de Leitura
-      </span>
+    <div className="badge-item flex flex-col items-center justify-center px-6 py-3 border-l border-r border-white/15">
+      <p className="badge-label text-white/65 text-sm font-mono font-medium uppercase tracking-wider mb-3">
+        Ritmo de leitura
+      </p>
 
       <h3
-        className={`text-3xl font-bold philosopher-bold px-4 py-1 rounded-full border transition-all duration-500 ${isInactive
-            ? "text-white/30 bg-white/5 border-white/5"
+        className={`text-2xl font-bold philosopher-bold px-4 py-2 rounded-full border transition-all duration-500 ${isInactive
+            ? "text-white/30 bg-white/15 border-white/15"
             : "text-white bg-white/10 border-white/5 shadow-sm"
           }`}
       >
@@ -27,10 +25,10 @@ const ReadingPace = ({ status }: ReadingPaceProps) => {
         ></span>
 
         <span
-          className={`text-[10px] tracking-tighter uppercase transition-colors duration-500 ${isInactive ? "text-white/50" : "text-white/60"
+          className={`text-[12px] font-mono tracking-tighter uppercase transition-colors duration-500 ${isInactive ? "text-white/50" : "text-white/65"
             }`}
         >
-          {isInactive ? "Sem atividade" : "Status Ativo"}
+          {isInactive ? "Sem atividade" : "Status ativo"}
         </span>
       </div>
     </div>

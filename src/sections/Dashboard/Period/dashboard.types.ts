@@ -1,0 +1,11 @@
+import type { DashboardBadges } from "@badges/badges.types";
+import type { DashboardCharts } from "@charts/charts.types";
+
+/**
+ * Interface que define o contrato de dados para o layout do dashboard.
+ * Centraliza o que o DashboardLayout precisa para renderizar.
+ */
+export interface DashboardLayoutProps {
+  badges: DashboardBadges;
+  charts: DashboardCharts;
+}

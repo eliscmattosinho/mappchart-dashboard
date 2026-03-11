@@ -13,7 +13,7 @@ import YearContent from "@/sections/Dashboard/Period/YearContent";
 /**
  * Gerencia apenas a orquestração de abas e a aplicação visual do tema
  *
- * @returns {*} 
+ * @returns {*}
  */
 export const DashboardContent = () => {
     const { activeTab, setActiveTab } = useActiveTab();
@@ -34,7 +34,7 @@ export const DashboardContent = () => {
         <div className={`dashboard-container py-5 ${themeClass}`}>
             <FolderTabs
                 folderProps={{
-                    width: "90vw",
+                    width: window.innerWidth > 768 ? "75vw" : "90vw",
                     height: "auto",
                 }}
                 onChangeTab={handleTabChange}
