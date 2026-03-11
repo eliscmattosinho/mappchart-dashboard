@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import type { ReadingListProps } from "../charts.types";
 import BookProgress from "./BookProgress/BookProgress";
 
+import "./ReadingList.css";
+
 const ReadingList = ({ items }: ReadingListProps) => {
   const [isMounted, setIsMounted] = useState(false);
 
@@ -11,38 +13,6 @@ const ReadingList = ({ items }: ReadingListProps) => {
     const raf = requestAnimationFrame(() => setIsMounted(true));
     return () => cancelAnimationFrame(raf);
   }, []);
-
-  // Colunas para o header
-  const columns = [
-    {
-      id: "status",
-      label: "S",
-      title: "Status de leitura",
-      width: "w-10",
-      align: "text-left",
-    },
-    {
-      id: "info",
-      label: "Título - Autor(a)",
-      title: "Informações da obra",
-      width: "",
-      align: "text-left",
-    },
-    {
-      id: "rate",
-      label: "A",
-      title: "Avaliação",
-      width: "w-10",
-      align: "text-center",
-    },
-    {
-      id: "review",
-      label: "R",
-      title: "Resenha",
-      width: "w-10",
-      align: "text-center",
-    },
-  ];
 
   const ListBadge = (
     <span
@@ -60,7 +30,7 @@ const ReadingList = ({ items }: ReadingListProps) => {
       tag={ListBadge}
       className="flex-1 max-w-none"
     >
-      <div className="w-full overflow-hidden -mt-3.5">
+      <div className="w-full overflow-x-auto overflow-y-hidden -mt-3.5 scrollbar-hide scrollbar-white">
         <svg width="0" height="0" className="absolute">
           <defs>
             <linearGradient
@@ -76,37 +46,56 @@ const ReadingList = ({ items }: ReadingListProps) => {
           </defs>
         </svg>
 
-        <table className="w-full border-separate border-spacing-y-4 border-spacing-x-0">
-          <thead>
-            <tr>
-              {columns.map((col) => (
-                <th
-                  key={col.id}
-                  className={`${col.width} ${col.align}`}
-                  title={col.title}
-                >
-                  <div
-                    className={`inline-flex items-center justify-center text-nowrap bg-white/5 border border-white/10 text-white/75 font-bold
-                    ${col.id === "info"
-                        ? "px-3 py-2 rounded-md text-[9px] uppercase tracking-widest"
-                        : "w-7 h-7 rounded-lg text-[10px] font-mono"
-                      }`}
-                  >
-                    {col.label}
-                  </div>
-                </th>
-              ))}
-            </tr>
-          </thead>
+        <div className="min-w-125 md:min-w-full flex flex-col mb-4">
+          {/* Header */}
+          <div className="grid grid-cols-[40px_40px_40px_1fr] md:grid-cols-[40px_1fr_40px_40px] items-center py-4">
+            <div
+              className="flex justify-start md:order-1"
+              title="Status de leitura"
+            >
+              <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 text-white/75 font-bold text-[10px] font-mono flex items-center justify-center uppercase">
+                S
+              </div>
+            </div>
 
-          <tbody>
+            <div
+              className="px-4 flex justify-start order-4 md:order-2"
+              title="Informações da obra"
+            >
+              <div className="inline-flex px-3 py-2 rounded-md bg-white/5 border border-white/10 text-white/75 font-bold text-[9px] uppercase tracking-widest">
+                Título - Autor(a)
+              </div>
+            </div>
+
+            <div
+              className="flex justify-center order-2 md:order-3"
+              title="Avaliação"
+            >
+              <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 text-white/75 font-bold text-[10px] font-mono flex items-center justify-center uppercase">
+                A
+              </div>
+            </div>
+
+            <div
+              className="flex justify-center order-3 md:order-4"
+              title="Resenha"
+            >
+              <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 text-white/75 font-bold text-[10px] font-mono flex items-center justify-center uppercase">
+                R
+              </div>
+            </div>
+          </div>
+
+          {/* Linhas de Dados */}
+          <div className="flex flex-col gap-4">
             {items.map((book, index) => (
-              <tr
+              <div
                 key={index}
-                className="group transition-all hover:bg-white/5 cursor-pointer"
+                className="grid grid-cols-[40px_40px_40px_1fr] md:grid-cols-[40px_1fr_40px_40px] items-center group transition-all hover:bg-white/5 cursor-pointer py-1 rounded-xl"
               >
-                <td
-                  className="text-left align-middle"
+                {/* Status */}
+                <div
+                  className="flex justify-start md:order-1"
                   title={
                     book.read ? "Concluído" : `Progresso: ${book.progress}%`
                   }
@@ -127,51 +116,51 @@ const ReadingList = ({ items }: ReadingListProps) => {
                       </div>
                     )}
                   </div>
-                </td>
+                </div>
 
                 {/* Info */}
-                <td className="px-2 align-middle max-w-0">
+                <div className="px-4 overflow-hidden order-4 md:order-2">
                   <p className="text-white/80 text-left font-medium truncate text-base philosopher-regular leading-tight group-hover:text-white transition-colors">
                     {book.title} <span className="text-white/30 mx-1">—</span>{" "}
                     <span className="text-white/40 font-normal group-hover:text-white/60">
                       {book.author}
                     </span>
                   </p>
-                </td>
+                </div>
 
-                {/* Rate */}
-                <td
-                  className="text-center align-middle"
+                {/* Rate Check */}
+                <div
+                  className="flex justify-center order-2 md:order-3"
                   title={book.rate ? "Avaliado" : "Não avaliado"}
                 >
                   <Check
-                    className={`mx-auto transition-all duration-700 ease-out stroke-3 w-5 h-5 ${!isMounted
+                    className={`transition-all duration-700 ease-out stroke-3 w-5 h-5 ${!isMounted
                         ? "opacity-0 scale-0"
                         : book.rate
                           ? "text-white/70"
                           : "text-white/35"
                       }`}
                   />
-                </td>
+                </div>
 
                 {/* Review */}
-                <td
-                  className="text-center align-middle"
+                <div
+                  className="flex justify-center order-3 md:order-4"
                   title={book.review ? "Resenhado" : "Não resenhado"}
                 >
                   <Check
-                    className={`mx-auto transition-all duration-700 ease-out stroke-3 w-5 h-5 ${!isMounted
+                    className={`transition-all duration-700 ease-out stroke-3 w-5 h-5 ${!isMounted
                         ? "opacity-0 scale-0"
                         : book.review
                           ? "text-white/70"
                           : "text-white/35"
                       }`}
                   />
-                </td>
-              </tr>
+                </div>
+              </div>
             ))}
-          </tbody>
-        </table>
+          </div>
+        </div>
       </div>
     </ChartContainer>
   );

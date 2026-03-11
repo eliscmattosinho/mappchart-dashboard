@@ -17,7 +17,7 @@ const AverageProgByFormat = ({ data }: AverageProgByFormatProps) => {
 
     return (
         <ChartContainer
-            title="Progresso médio por formato"
+            title="Progresso médio"
             icon={<BarChart3 size={22} strokeWidth="1.2" />}
             infoText="Média de progresso dos livros por formato"
         >

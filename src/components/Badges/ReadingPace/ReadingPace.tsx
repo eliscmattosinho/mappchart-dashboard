@@ -4,7 +4,7 @@ const ReadingPace = ({ status }: ReadingPaceProps) => {
   const isInactive = status === "Inativo";
 
   return (
-    <div className="badge-item flex flex-col items-center justify-center px-6 py-3 border-l border-r border-white/15">
+    <div className="max-w-fit flex flex-col items-center justify-center px-6 py-3 border-l border-r border-white/15">
       <p className="badge-label text-white/65 text-sm font-mono font-medium uppercase tracking-wider mb-3">
         Ritmo de leitura
       </p>
