@@ -16,7 +16,7 @@ const ReviewsCount = ({ count }: ReviewsCountProps) => {
           {suffix}
         </span>
       </div>
-      <p className="text-[10px] text-white/65 mt-1 italic lowercase">
+      <p className="text-[12px] text-white/65 mt-1 italic lowercase">
         Comentários registrados
       </p>
     </div>

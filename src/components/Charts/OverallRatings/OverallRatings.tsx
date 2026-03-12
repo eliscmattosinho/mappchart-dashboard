@@ -29,7 +29,7 @@ const OverallRatings = ({ data }: OverallRatingsProps) => {
                         <Ghost size={20} className="text-red-200/60" />
                     </div>
                     <div className="flex flex-col items-start justify-center gap-1">
-                        <p className="text-white/45 text-[10px] uppercase font-mono tracking-widest leading-none">
+                        <p className="text-white/45 text-[12px] uppercase font-mono tracking-widest leading-none">
                             Abandonados
                         </p>
                         <p className="text-white font-semibold text-sm leading-none">
@@ -39,7 +39,7 @@ const OverallRatings = ({ data }: OverallRatingsProps) => {
                 </div>
 
                 <div className="text-right">
-                    <p className="text-white/30 text-[10px] italic leading-tight">
+                    <p className="text-white/30 text-[12px] italic leading-tight">
                         Não contabilizados <br /> no gráfico
                     </p>
                 </div>

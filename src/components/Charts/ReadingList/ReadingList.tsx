@@ -1,5 +1,5 @@
 import ChartContainer from "@components/ChartContainer/ChartContainer";
-import { Check, CheckCircle2, ListChecks } from "lucide-react";
+import { Check, CheckCircle2, ListChecks, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { ReadingListProps } from "../charts.types";
 import BookProgress from "./BookProgress/BookProgress";
@@ -8,15 +8,22 @@ import "./ReadingList.css";
 
 const ReadingList = ({ items }: ReadingListProps) => {
   const [isMounted, setIsMounted] = useState(false);
+  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   useEffect(() => {
     const raf = requestAnimationFrame(() => setIsMounted(true));
     return () => cancelAnimationFrame(raf);
   }, []);
 
+  const handleCopy = (text: string, index: number) => {
+    navigator.clipboard.writeText(text);
+    setCopiedIndex(index);
+    setTimeout(() => setCopiedIndex(null), 2000);
+  };
+
   const ListBadge = (
     <span
-      className="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-white/60 font-mono tracking-tighter uppercase"
+      className="text-[12px] bg-white/10 px-2 py-0.5 rounded-full text-white/60 font-mono tracking-tighter uppercase"
       title="Quantidade de leituras exibidas (máx. 6)"
     >
       {items.length} itens
@@ -53,7 +60,7 @@ const ReadingList = ({ items }: ReadingListProps) => {
               className="flex justify-start md:order-1"
               title="Status de leitura"
             >
-              <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 text-white/75 font-bold text-[10px] font-mono flex items-center justify-center uppercase">
+              <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 text-white/75 font-bold text-[12px] font-mono flex items-center justify-center uppercase">
                 S
               </div>
             </div>
@@ -71,7 +78,7 @@ const ReadingList = ({ items }: ReadingListProps) => {
               className="flex justify-center order-2 md:order-3"
               title="Avaliação"
             >
-              <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 text-white/75 font-bold text-[10px] font-mono flex items-center justify-center uppercase">
+              <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 text-white/75 font-bold text-[12px] font-mono flex items-center justify-center uppercase">
                 A
               </div>
             </div>
@@ -80,7 +87,7 @@ const ReadingList = ({ items }: ReadingListProps) => {
               className="flex justify-center order-3 md:order-4"
               title="Resenha"
             >
-              <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 text-white/75 font-bold text-[10px] font-mono flex items-center justify-center uppercase">
+              <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 text-white/75 font-bold text-[12px] font-mono flex items-center justify-center uppercase">
                 R
               </div>
             </div>
@@ -119,16 +126,34 @@ const ReadingList = ({ items }: ReadingListProps) => {
                 </div>
 
                 {/* Info */}
-                <div className="px-4 overflow-hidden order-4 md:order-2">
-                  <p className="text-white/80 text-left font-medium truncate text-base philosopher-regular leading-tight group-hover:text-white transition-colors">
+                <div className="px-4 overflow-hidden order-4 md:order-2 flex items-center justify-between group/info">
+                  <p
+                    className="text-white/80 text-left font-medium truncate text-base philosopher-regular leading-tight group-hover:text-white transition-colors"
+                    title={`${book.title} - ${book.author}`}
+                  >
                     {book.title} <span className="text-white/30 mx-1">—</span>{" "}
                     <span className="text-white/40 font-normal group-hover:text-white/60">
                       {book.author}
                     </span>
                   </p>
+
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleCopy(`${book.title} - ${book.author}`, index);
+                    }}
+                    className="ml-1 p-1.5 rounded-md hover:bg-white/10 text-white/20 hover:text-white/80 transition-all opacity-0 group-hover/info:opacity-100 cursor-pointer"
+                    title="Copiar título e autor"
+                  >
+                    {copiedIndex === index ? (
+                      <Check size={14} className="text-green-400" />
+                    ) : (
+                      <Copy size={14} />
+                    )}
+                  </button>
                 </div>
 
-                {/* Rate Check */}
+                {/* Rate */}
                 <div
                   className="flex justify-center order-2 md:order-3"
                   title={book.rate ? "Avaliado" : "Não avaliado"}

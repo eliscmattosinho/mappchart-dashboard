@@ -75,7 +75,7 @@ export const AuthorsByPeriod = ({ items }: AuthorsByPeriodProps) => {
 
                                     {/* Badge de posição */}
                                     <span
-                                        className={`pointer-events-none absolute -top-1 -left-1 z-20 flex h-5 w-5 items-center justify-center rounded-full ${style.badge} backdrop-blur-md text-[10px] font-bold text-white shadow-xl border border-white/55`}
+                                        className={`pointer-events-none absolute -top-1 -left-1 z-20 flex h-5 w-5 items-center justify-center rounded-full ${style.badge} backdrop-blur-md text-[12px] font-bold text-white shadow-xl border border-white/55`}
                                     >
                                         {item.position}
                                     </span>

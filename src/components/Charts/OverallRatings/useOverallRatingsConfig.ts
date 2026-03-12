@@ -1,5 +1,5 @@
-import { useMemo } from "react";
 import type { CallbackDataParams } from "echarts/types/dist/shared";
+import { useMemo } from "react";
 import type { OverallRatings } from "../charts.types";
 
 // Labels constantes fora do hook para evitar re-renders desnecessários
@@ -44,12 +44,15 @@ export const useOverallRatingsConfig = (data: OverallRatings[]) => {
                     const labelTitle =
                         item.name === "❤️‍🔥" ? "Nota 5" : `Nota ${item.name}`;
 
+                    const count = item.value as number;
+                    const unitLabel = count === 1 ? "livro" : "livros";
+
                     return `
                     <div style="display: flex; flex-direction: column; gap: 2px; padding: 4px;">
                         <b style="color: #A78BFA; font-size: 13px;">⭐ ${labelTitle}</b>
                         <span style="opacity: 0.75; font-size: 11px; margin-bottom: 4px;">${description}</span>
                         <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 4px;">
-                            <b>${item.value}</b> livros
+                            <b>${count}</b> ${unitLabel}
                         </div>
                     </div>
                 `;
