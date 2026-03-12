@@ -1,34 +1,55 @@
-import { useActiveTab, type TabPeriod } from "@contexts/Dashboard/TabContext";
 import FolderTabs from "@components/Folder/FolderTabs/FolderTabs";
+import { useActiveTab, type TabPeriod } from "@contexts/Dashboard/TabContext";
+import React from "react";
 
 // import { useEntriesByPeriod } from "@hooks/useEntriesByPeriod";
 // import { runDashboardDebug } from "@/test/debug";
 
-import "./themes.css";
-
-import WeekContent from "@/sections/Dashboard/Period/WeekContent";
 import MonthContent from "@/sections/Dashboard/Period/MonthContent";
+import WeekContent from "@/sections/Dashboard/Period/WeekContent";
 import YearContent from "@/sections/Dashboard/Period/YearContent";
 
 /**
  * Gerencia apenas a orquestração de abas e a aplicação visual do tema
- *
- * @returns {*}
  */
-export const DashboardContent = () => {
+export const DashboardContent: React.FC = () => {
     const { activeTab, setActiveTab } = useActiveTab();
 
     // const { entries, isLoading } = useEntriesByPeriod();
 
-    const handleTabChange = (id: string) => {
+    const handleTabChange = (id: string): void => {
         setActiveTab(id as TabPeriod);
     };
 
-    const themeClass = `theme-${activeTab}`;
+    const themeClass: string = `theme-${activeTab}`;
 
     // if (!isLoading && entries.length > 0) {
     //     runDashboardDebug(entries, activeTab);
     // }
+
+    const tabs = [
+        {
+            id: "week" as const,
+            label: "Semana",
+            color: "#C2410C",
+            textColor: "#ECE4FF",
+            content: <WeekContent />,
+        },
+        {
+            id: "month" as const,
+            label: "Mês",
+            color: "#5B21B6",
+            textColor: "#ECE4FF",
+            content: <MonthContent />,
+        },
+        {
+            id: "year" as const,
+            label: "Ano",
+            color: "#141414",
+            textColor: "#ECE4FF",
+            content: <YearContent />,
+        },
+    ];
 
     return (
         <div className={`dashboard-container py-5 ${themeClass}`}>
@@ -39,29 +60,7 @@ export const DashboardContent = () => {
                 }}
                 onChangeTab={handleTabChange}
                 defaultActive={activeTab}
-                tabs={[
-                    {
-                        id: "week",
-                        label: "Semana",
-                        color: "#553C84",
-                        textColor: "#ECE4FF",
-                        content: <WeekContent />,
-                    },
-                    {
-                        id: "month",
-                        label: "Mês",
-                        color: "#ECE4FF",
-                        textColor: "#553C84",
-                        content: <MonthContent />,
-                    },
-                    {
-                        id: "year",
-                        label: "Ano",
-                        color: "#B9532F",
-                        textColor: "#ECE4FF",
-                        content: <YearContent />,
-                    },
-                ]}
+                tabs={tabs}
             />
         </div>
     );

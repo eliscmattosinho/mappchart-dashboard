@@ -2,8 +2,8 @@ import React from "react";
 import "./Folder.scss";
 
 import DoublePaw from "@detail/double-paw.svg";
-import PurpleDoublePaw from "@detail/purple-double-paw.svg";
 import Mouse from "@detail/mouse-toy.svg";
+import PurpleDoublePaw from "@detail/purple-double-paw.svg";
 import DarkMouse from "@detail/purple-mouse-toy.svg";
 
 export interface FolderProps {
@@ -18,8 +18,8 @@ export interface FolderProps {
   children?: React.ReactNode;
 }
 
-const DEFAULT_WIDTH = 300;
-const DEFAULT_HEIGHT = 230;
+const DEFAULT_WIDTH = 260;
+const DEFAULT_HEIGHT = 180;
 
 const Folder: React.FC<FolderProps> = ({
   color,
@@ -38,9 +38,8 @@ const Folder: React.FC<FolderProps> = ({
   const numericWidth = typeof width === "number" ? width : DEFAULT_WIDTH;
   const scale = numericWidth / DEFAULT_WIDTH;
 
-  // Dimensões calculadas para as imagens (CLS prevention)
-  const pawSize = 50 * scale;
-  const mouseSize = 20 * scale;
+  const pawSize = 40 * scale;
+  const mouseSize = 18 * scale;
 
   return (
     <div className="folder-container">
@@ -53,10 +52,10 @@ const Folder: React.FC<FolderProps> = ({
             "--folder-width": typeof width === "number" ? `${width}px` : width,
             "--folder-height":
               typeof height === "number" ? `${height}px` : height,
-            "--text-size": `${1.8 * scale}rem`,
+            "--text-size": `${1.4 * scale}rem`,
             "--paw-size": `${pawSize}px`,
             "--mouse-size": `${mouseSize}px`,
-            "--ear-text-size": `${1 * scale}rem`,
+            "--ear-text-size": `${0.85 * scale}rem`,
           } as React.CSSProperties
         }
       >
@@ -91,15 +90,18 @@ const Folder: React.FC<FolderProps> = ({
             </div>
           )}
 
-          {children ? (
-            children
-          ) : (
-            <p
-              className={`folder-text philosopher-bold pointer-events-none select-none ${!text ? "is-loading" : ""}`}
-            >
-              {text || "\u00A0"}
-            </p>
-          )}
+          <div className="folder-content-wrapper">
+            {children ? (
+              children
+            ) : (
+              <p
+                className={`folder-text philosopher-bold pointer-events-none select-none ${!text ? "is-loading" : ""
+                  }`}
+              >
+                {text || "\u00A0"}
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </div>

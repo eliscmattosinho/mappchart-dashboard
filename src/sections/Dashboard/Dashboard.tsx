@@ -1,10 +1,10 @@
-import { useData } from "@hooks/useData";
 import { TabProvider } from "@contexts/Dashboard/TabProvider";
+import { useData } from "@hooks/useData";
 import { useScroll } from "@hooks/useScroll";
 
+import "./Dashboard.css";
 import { DashboardContent } from "./DashboardContent";
 import Maboo from "/maboo.png";
-import "./Dashboard.css";
 
 export default function Dashboard() {
   const { data, isLoading } = useData();
@@ -19,17 +19,26 @@ export default function Dashboard() {
       <section
         id="dashboard-section"
         ref={dashboardRef}
-        className="flex flex-col items-center justify-center bg-[linear-gradient(180deg,#432F69_0%,#2E204C_100%)] py-5"
+        className="dashboard-glass-theme relative flex flex-col items-center pt-12 pb-20 overflow-hidden"
       >
-        {/* Header */}
-        <div className="w-full flex items-center justify-center text-center gap-2 py-10">
-          <figure className="flex justify-center items-center">
-            <img src={Maboo} alt="Logo MappChart" width={30} />
+        <header className="mb-16 flex flex-col items-center gap-4">
+          <figure className="maboo-wrapper p-3 rounded-2xl">
+            <img
+              src={Maboo}
+              alt="Logo MappChart"
+              width={40}
+              className="maboo-icon"
+            />
           </figure>
-          <p className="dashboard-title philosopher-regular text-white">
-            MappChart — Dashboard
-          </p>
-        </div>
+          <div className="text-center">
+            <h1 className="dashboard-main-title philosopher-bold text-white uppercase tracking-widest">
+              MappChart
+            </h1>
+            <p className="dashboard-subtitle font-mono text-purple-200 opacity-60">
+              Visualização de dados e insights
+            </p>
+          </div>
+        </header>
 
         <DashboardContent />
       </section>
