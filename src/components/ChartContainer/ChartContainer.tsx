@@ -1,8 +1,6 @@
 import { Info } from "lucide-react";
 import React from "react";
 
-import "./ChartContainer.css";
-
 interface ChartContainerProps {
   title: string;
   icon: React.ReactNode;
@@ -22,10 +20,10 @@ const ChartContainer = ({
 }: ChartContainerProps) => {
   return (
     <div
-      className={`chart-container flex flex-col gap-6 bg-white/5 p-6 rounded-2xl border border-white/10 shadow-xl w-full transition-all hover:bg-white/[0.07] ${className}`}
+      className={`flex flex-col gap-6 bg-white/5 p-6 rounded-2xl border border-white/10 shadow-xl w-full max-w-full transition-all hover:bg-white/[0.07] ${className}`}
     >
       {/* Header */}
-      <div className="flex items-center justify-between text-white">
+      <div className="flex items-center justify-between text-white flex-wrap gap-1">
         <div className="flex items-center gap-2">
           {/* Renderiza o ícone */}
           <span className="text-white/80">{icon}</span>

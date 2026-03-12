@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import "./Folder.scss";
 
 import DoublePaw from "@detail/double-paw.svg";
@@ -35,30 +35,7 @@ const Folder: React.FC<FolderProps> = ({
   const image = purple ? PurpleDoublePaw : DoublePaw;
   const mouse = purple ? DarkMouse : Mouse;
 
-  const [numericWidth, setNumericWidth] = useState(DEFAULT_WIDTH);
-
-  useEffect(() => {
-    const calculateWidth = () => {
-      if (typeof width === "number") {
-        setNumericWidth(width);
-        return;
-      }
-
-      if (typeof width === "string" && width.includes("vw")) {
-        const vw = parseFloat(width);
-        setNumericWidth((window.innerWidth * vw) / 100);
-        return;
-      }
-
-      setNumericWidth(DEFAULT_WIDTH);
-    };
-
-    calculateWidth();
-
-    window.addEventListener("resize", calculateWidth);
-    return () => window.removeEventListener("resize", calculateWidth);
-  }, [width]);
-
+  const numericWidth = typeof width === "number" ? width : DEFAULT_WIDTH;
   const scale = numericWidth / DEFAULT_WIDTH;
 
   // Dimensões calculadas para as imagens (CLS prevention)

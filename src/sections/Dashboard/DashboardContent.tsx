@@ -34,7 +34,7 @@ export const DashboardContent = () => {
         <div className={`dashboard-container py-5 ${themeClass}`}>
             <FolderTabs
                 folderProps={{
-                    width: window.innerWidth > 768 ? "75vw" : "90vw",
+                    width: "90vw",
                     height: "auto",
                 }}
                 onChangeTab={handleTabChange}

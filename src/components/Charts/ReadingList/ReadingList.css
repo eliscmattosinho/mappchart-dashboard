@@ -1,0 +1,13 @@
+.scrollbar-white::-webkit-scrollbar {
+  height: 6px;
+  cursor: pointer;
+}
+
+.scrollbar-white::-webkit-scrollbar-thumb {
+  background: white;
+  border-radius: 8px;
+}
+
+.scrollbar-white::-webkit-scrollbar-track {
+  background: transparent;
+}

@@ -1,29 +1,13 @@
-import { lazy, Suspense } from "react";
+import { useDashboardMetrics } from "@hooks/useDashboardMetrics";
+import DashboardLayout from "./DashboardLayout";
+import EmptyState from "@components/EmptyState/EmptyState";
 
-const Hourglass = lazy(() => import("@/components/Hourglass/Hourglass"));
+export default function MonthContent() {
+  const { badges, charts, hasData } = useDashboardMetrics();
 
-export default function WeekContent() {
-  return (
-    <div className="flex flex-col w-full items-center justify-center gap-10">
-      <Suspense fallback={null}>
-        <div className="charts-group flex flex-col w-full items-center justify-center gap-10">
-          <Hourglass size={220} />
-          <Hourglass size={220} />
-          <Hourglass size={220} />
-        </div>
+  if (!hasData) {
+    return <EmptyState message="Nenhum dado foi encontrado para esta semana." />;
+  }
 
-        <div className="charts-group flex flex-col w-full items-center justify-center gap-10">
-          <Hourglass size={220} />
-          <Hourglass size={220} />
-          <Hourglass size={220} />
-        </div>
-
-        <div className="charts-group flex flex-col w-full items-center justify-center gap-10">
-          <Hourglass size={220} />
-          <Hourglass size={220} />
-          <Hourglass size={220} />
-        </div>
-      </Suspense>
-    </div>
-  );
+  return <DashboardLayout badges={badges} charts={charts} />;
 }

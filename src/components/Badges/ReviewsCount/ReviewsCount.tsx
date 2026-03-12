@@ -4,7 +4,7 @@ const ReviewsCount = ({ count }: ReviewsCountProps) => {
   const suffix = count <= 1 ? "escrita" : "escritas";
 
   return (
-    <div className="badge-item flex flex-col items-center justify-center p-4">
+    <div className="max-w-fit flex flex-col items-center justify-center p-4">
       <span className="badge-label text-white/70 text-sm font-mono font-medium uppercase tracking-wider mb-1">
         Resenhas
       </span>
