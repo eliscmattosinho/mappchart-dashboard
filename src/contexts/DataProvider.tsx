@@ -1,4 +1,10 @@
-import { useReducer, useEffect, useCallback, type ReactNode } from "react";
+import {
+  useReducer,
+  useEffect,
+  useCallback,
+  useState,
+  type ReactNode,
+} from "react";
 import { DataContext, type Step } from "./DataContext";
 import { validateCSVFile, readFileAsText } from "@utils/fileUtils";
 import { useDataPipeline } from "@hooks/useDataPipeline";
@@ -17,14 +23,36 @@ import {
 
 export function DataProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(dataReducer, initialDataState);
+  const [isFinishing, setIsFinishing] = useState(false);
   const { setItem, getItem } = useLocalStorage();
 
-  // Memoiza a função de atualização para não causar re-renderizações infinitas na pipeline
+  /**
+   * Memoiza a função de atualização para não causar re-renderizações infinitas na pipeline
+   */
   const updateStepStatus = useCallback((id: string, status: Step["status"]) => {
     dispatch(updateStepStatusAction(id, status));
   }, []);
 
   const { execute } = useDataPipeline({ updateStepStatus });
+
+  // Pega o status das métricas
+  const metricsStep = state.steps.find((s) => s.id === "metrics");
+  const isMetricsDone = metricsStep?.status === "completed";
+
+  useEffect(() => {
+    if (!isMetricsDone) return;
+
+    const timer = setTimeout(() => {
+      setIsFinishing(true);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, [isMetricsDone]);
+
+  // Loader trava enquanto state.isLoading for true OU isFinishing for false
+  const effectiveLoading = state.file
+    ? state.isLoading || !isFinishing
+    : state.isLoading;
 
   // Hidrata o estado com dados do LocalStorage ao iniciar
   useEffect(() => {
@@ -80,6 +108,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       return;
     }
 
+    setIsFinishing(false);
     dispatch(setFile(uploadedFile));
   };
 
@@ -88,10 +117,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
       value={{
         file: state.file,
         data: state.data,
-        isLoading: state.isLoading,
+        isLoading: effectiveLoading,
         steps: state.steps,
         pipelineStats: state.pipelineStats,
         handleFileUpload,
+        updateStepStatus,
       }}
     >
       {children}
