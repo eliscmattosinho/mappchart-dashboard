@@ -1,82 +1,92 @@
-import "./StateProcess.css";
 import Paw from "@detail/paw.svg";
 
 type StepStatus = "pending" | "active" | "completed" | "error";
 
 interface Step {
-    id: string;
-    label: string;
-    status: StepStatus;
+  id: string;
+  label: string;
+  status: StepStatus;
 }
 
 interface StateProcessProps {
-    steps?: Step[];
-    variant?: "runtime" | "demo";
+  steps?: Step[];
+  variant?: "runtime" | "demo";
 }
 
 const DEMO_STEPS: Step[] = [
-    { id: "upload", label: "Recebendo arquivo CSV", status: "completed" },
-    { id: "parsing", label: "Convertendo arquivo", status: "completed" },
-    { id: "validation", label: "Validando dados", status: "completed" },
-    { id: "normalization", label: "Normalizando campos", status: "active" },
-    { id: "deduplication", label: "Removendo duplicatas", status: "pending" },
-    { id: "aggregation", label: "Indexando períodos", status: "pending" },
-    { id: "metrics", label: "Calculando métricas", status: "pending" },
-    { id: "charts", label: "Construindo gráficos", status: "pending" },
-    { id: "finalizing", label: "Finalizando dashboard", status: "pending" },
+  { id: "1", label: "Iniciando processo", status: "completed" },
+  { id: "2", label: "Lendo arquivos", status: "active" },
+  { id: "3", label: "Finalizando", status: "pending" },
 ];
 
 export default function StateProcess({
-    steps,
-    variant = "runtime",
+  steps,
+  variant = "runtime",
 }: StateProcessProps) {
-    const displaySteps = variant === "demo" ? DEMO_STEPS : (steps ?? DEMO_STEPS);
+  const displaySteps = variant === "demo" ? DEMO_STEPS : (steps ?? DEMO_STEPS);
+  const activeIndex = displaySteps.findIndex((s) => s.status === "active");
 
-    const activeIndex = displaySteps.findIndex(
-        (step) => step.status === "active",
-    );
+  const getVisibleSteps = () => {
+    if (activeIndex >= 0) return displaySteps.slice(0, activeIndex + 2);
+    const completedCount = displaySteps.filter(
+      (s) => s.status === "completed",
+    ).length;
+    return displaySteps.slice(0, Math.max(2, completedCount + 1));
+  };
 
-    const getVisibleSteps = () => {
-        if (activeIndex >= 0) {
-            return displaySteps.slice(0, activeIndex + 2);
-        }
+  const visibleSteps = getVisibleSteps();
 
-        const completedCount = displaySteps.filter(
-            (s) => s.status === "completed",
-        ).length;
-        return completedCount > 0
-            ? displaySteps.slice(0, completedCount + 1)
-            : displaySteps.slice(0, 2);
-    };
-
-    const visibleSteps = getVisibleSteps();
-
-    return (
-        <div className="bg-[rgba(85,60,132,0.4)] shadow-[10px_10px_12px_rgba(0,0,0,0.25)] backdrop-blur-xs rounded-md px-10 py-5 transition-all duration-500 ease-in-out">
-            <div className="flex flex-col gap-6">
-                <h3 className="w-full text-xl philosopher-bold text-center text-white">
-                    Carregando seus dados...
-                </h3>
-
-                <div className="steps-container flex flex-col gap-5">
-                    {visibleSteps.map((step) => (
-                        <div
-                            key={step.id}
-                            className="step-item slide-in flex items-center gap-4"
-                        >
-                            <div className={`paw-wrapper ${step.status}`}>
-                                <img src={Paw} alt="paw" className="paw-icon" />
-                            </div>
-
-                            <span
-                                className={`step-label ${step.status} transition-colors duration-300`}
-                            >
-                                {step.label}
-                            </span>
-                        </div>
-                    ))}
-                </div>
-            </div>
+  return (
+    <div className="relative z-10 bg-white/5 backdrop-blur-md border border-white/10 shadow-2xl rounded-2xl p-8 min-w-85 transition-all duration-700">
+      <div className="flex flex-col gap-8">
+        <div className="space-y-10 text-center">
+          <h3 className="text-xl font-semibold tracking-tight text-white/90">
+            Processando requisição
+          </h3>
         </div>
-    );
+
+        <div className="flex flex-col gap-5">
+          {visibleSteps.map((step) => (
+            <div
+              key={step.id}
+              className={`flex items-center gap-4 transition-all duration-500 ${step.status === "pending"
+                  ? "opacity-25 scale-95"
+                  : "opacity-100 scale-100"
+                }`}
+            >
+              <div className="relative">
+                <div
+                  className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-500 ${step.status === "completed"
+                      ? "bg-purple-600/30 border-purple-400/60 shadow-[0_0_10px_rgba(168,85,247,0.2)]"
+                      : step.status === "active"
+                        ? "bg-indigo-500/30 border-indigo-400 animate-pulse shadow-[0_0_15px_rgba(99,102,241,0.4)]"
+                        : "bg-white/5 border-white/10"
+                    }`}
+                >
+                  <img
+                    src={Paw}
+                    className={`w-5 h-5 transition-all ${step.status === "completed"
+                        ? "opacity-100"
+                        : "opacity-40 grayscale"
+                      }`}
+                    alt="status"
+                  />
+                </div>
+                {step.status === "active" && (
+                  <div className="absolute -inset-1 bg-indigo-500/20 rounded-full blur-sm" />
+                )}
+              </div>
+
+              <span
+                className={`text-sm font-medium tracking-wide transition-colors ${step.status === "active" ? "text-indigo-200" : "text-white/75"
+                  }`}
+              >
+                {step.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 }

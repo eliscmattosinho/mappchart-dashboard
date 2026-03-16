@@ -19,12 +19,14 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(dataReducer, initialDataState);
   const { setItem, getItem } = useLocalStorage();
 
+  // Memoiza a função de atualização para não causar re-renderizações infinitas na pipeline
   const updateStepStatus = useCallback((id: string, status: Step["status"]) => {
     dispatch(updateStepStatusAction(id, status));
   }, []);
 
   const { execute } = useDataPipeline({ updateStepStatus });
 
+  // Hidrata o estado com dados do LocalStorage ao iniciar
   useEffect(() => {
     const savedData = getItem("mappchart_data");
     const savedStats = getItem("mappchart_stats");
@@ -34,6 +36,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     }
   }, [getItem]);
 
+  // Persiste os dados sempre que houver mudança no resultado do processamento
   useEffect(() => {
     if (state.data && state.data.length > 0) {
       setItem("mappchart_data", state.data);
@@ -41,6 +44,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     }
   }, [state.data, state.pipelineStats, setItem]);
 
+  // Efeito principal de processamento do arquivo
   useEffect(() => {
     if (!state.file) return;
 
@@ -53,8 +57,6 @@ export function DataProvider({ children }: { children: ReactNode }) {
         const text = await readFileAsText(file);
         const result = await execute(text);
 
-        // console.log("Últimos 10 registros:", result.entries.slice(-10));
-
         dispatch(setResult(result));
       } catch (err) {
         console.error("Erro no processamento:", err);
@@ -65,6 +67,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
     process();
   }, [state.file, execute]);
 
+  /**
+   * Valida se é um CSV antes de iniciar o fluxo
+   */
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const uploadedFile = event.target.files?.[0];
     if (!uploadedFile) return;
