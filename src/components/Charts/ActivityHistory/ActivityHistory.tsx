@@ -9,7 +9,7 @@ const ActivityHistory = ({ data }: ActivityHistoryProps) => {
 
     const BadgeTag = (
         <div className="flex items-center justify-center px-3 py-1 bg-purple-500/45 rounded-full border border-purple-500/50">
-            <span className="text-[10px] text-white/75 font-mono uppercase tracking-widest">
+            <span className="text-[12px] text-white/75 font-mono uppercase tracking-widest">
                 Páginas / Tempo
             </span>
         </div>

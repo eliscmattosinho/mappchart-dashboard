@@ -1,16 +1,49 @@
+.about-section {
+  width: 100%;
+  min-height: 100vh;
+  background-image:
+    linear-gradient(to bottom, rgba(23, 14, 44, 0.85), rgba(52, 36, 82, 0.65)),
+    url("../../assets/images/purple-cat.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 .about-logo {
-    width: 250px;
+  width: 250px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
 }
 
 @media (min-width: 780px) {
-    .bottom-sheet {
-        max-width: 75%;
-        padding: 2rem 3rem 10rem 3rem;
-        border-bottom-left-radius: 0;
-        border-bottom-right-radius: 0;
-    }
+  .about-section {
+    background-attachment: fixed;
+  }
 
-    .about-logo {
-        width: 350px;
-    }
+  .bottom-sheet {
+    max-width: 75%;
+    padding: 2rem 3rem 10rem 3rem;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .about-logo {
+    width: 350px;
+  }
+
+  .glass-card {
+    background: rgba(85, 60, 132, 0.25);
+  }
+}
+
+@media (max-width: 779px) {
+  .about-section {
+    background-attachment: scroll;
+  }
 }

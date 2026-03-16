@@ -23,15 +23,15 @@ img {
 }
 
 .title {
-    font-size: clamp(1.5rem, calc(1.2rem + 1vw), 1.94rem);
-    line-height: 1.2;
+  font-size: clamp(1.5rem, calc(1.2rem + 1vw), 1.94rem);
+  line-height: 1.2;
 }
 
 .badge {
   background: rgba(85, 60, 132, 0.4);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  border-radius: 40px;
+  border-radius: 6px;
   padding: 10px 15px;
   white-space: nowrap;
 }

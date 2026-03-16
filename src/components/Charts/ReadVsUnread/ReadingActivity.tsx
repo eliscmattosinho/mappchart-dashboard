@@ -60,7 +60,7 @@ const ReadingActivity = ({ data }: ReadVsUnreadProps) => {
 
             {/* Totalizador */}
             <div className="text-center">
-                <p className="text-white/75 text-[10px] italic">
+                <p className="text-white/75 text-[12px] italic">
                     Total de{" "}
                     <span className="text-white font-semibold">{total} obras</span>{" "}
                     analisadas no período.

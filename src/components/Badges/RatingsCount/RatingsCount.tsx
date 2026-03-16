@@ -14,7 +14,7 @@ const RatingsCount = ({ count }: RatingsCountProps) => {
         </h3>
         <span className="text-white/65 text-xs">qtd</span>
       </div>
-      <p className="text-[10px] text-white/65 mt-1 italic lowercase">
+      <p className="text-[12px] text-white/65 mt-1 italic lowercase">
         Inclui abandonados {">="} 0
       </p>
     </div>

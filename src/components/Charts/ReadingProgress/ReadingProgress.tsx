@@ -31,7 +31,7 @@ const ReadingProgress = ({ data }: ReadingProgressProps) => {
             {/* Footer metrics */}
             <div className="flex justify-between items-end gap-4 mt-auto">
                 <div className="flex flex-col items-start gap-2 min-w-0">
-                    <h4 className="text-white/65 text-[10px] text-left uppercase tracking-widest font-mono leading-none truncate w-full">
+                    <h4 className="text-white/65 text-[12px] text-left uppercase tracking-widest font-mono leading-none truncate w-full">
                         Total do período
                     </h4>
                     <p className="text-white font-bold text-sm whitespace-nowrap">
@@ -43,7 +43,7 @@ const ReadingProgress = ({ data }: ReadingProgressProps) => {
                 </div>
 
                 <div className="text-right shrink-0">
-                    <p className="text-white/65 text-[10px] font-mono font-medium italic whitespace-nowrap">
+                    <p className="text-white/65 text-[12px] font-mono font-medium italic whitespace-nowrap">
                         {remaining.toLocaleString()} p. restantes
                     </p>
                 </div>

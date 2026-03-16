@@ -1,24 +1,41 @@
 .hero {
     width: 100%;
-    min-height: 100vh;
+    min-height: 100dvh;
+    box-sizing: border-box;
     background-image: url("../../assets/images/purple-cat.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
 .hero::before {
     content: "";
     position: absolute;
     inset: 0;
-    background-color: #2e204c4d;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    z-index: 1;
+    background-color: rgba(10, 7, 20, 0.75);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 0;
 }
 
 .hero>* {
     position: relative;
-    z-index: 2;
+}
+
+.hero-content {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    margin: 0 auto;
+    max-height: 100dvh;
+}
+
+@media (max-width: 768px) {
+    .hero-content {
+        gap: 2rem;
+    }
 }

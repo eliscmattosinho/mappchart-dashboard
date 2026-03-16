@@ -1,6 +1,6 @@
-import React, { useState, useMemo, memo } from "react";
-import Folder from "../Folder";
+import React, { memo, useMemo, useState } from "react";
 import type { FolderProps } from "../Folder";
+import Folder from "../Folder";
 import "./FolderTabs.scss";
 
 export interface FolderTabItem {
@@ -60,8 +60,8 @@ const FolderTabs: React.FC<FolderTabsProps> = memo(
                 style={
                   {
                     "--folder-color": tab.color,
-                    "--text-color": tab.textColor ?? "#000",
-                    left: `calc(${index} * clamp(90px, 25vw, 110px))`,
+                    "--text-color": tab.textColor ?? "#141414",
+                    left: `calc(${index} * clamp(100px, 22vw, 125px))`,
                     zIndex,
                   } as React.CSSProperties
                 }
@@ -79,6 +79,7 @@ const FolderTabs: React.FC<FolderTabsProps> = memo(
           {...folderProps}
           color={activeTab.color}
           textColor={activeTab.textColor ?? "#efefef"}
+          ear={null}
         >
           {activeTab.content}
         </Folder>
