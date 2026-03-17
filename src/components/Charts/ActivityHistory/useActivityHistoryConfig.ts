@@ -18,16 +18,16 @@ export const useActivityHistoryConfig = (data: ActivityLineItem[]) => {
                 formatter: (params: CallbackDataParams[]) => {
                     const item = params[0];
                     return `
-                    <div style="padding: 4px;">
-                        <b style="color: #A78BFA;">${item.name}</b><br/>
-                        <span style="opacity: 0.8;">${item.value} páginas lidas</span>
-                    </div>
-                `;
+                        <div style="padding: 4px;">
+                            <b style="color: #A78BFA;">${item.name}</b><br/>
+                            <span style="opacity: 0.8;">${item.value} páginas lidas</span>
+                        </div>
+                    `;
                 },
             },
             grid: {
-                left: "3%",
-                right: "4%",
+                left: "5%",
+                right: "6%",
                 bottom: "3%",
                 top: "15%",
                 containLabel: true,
@@ -56,12 +56,11 @@ export const useActivityHistoryConfig = (data: ActivityLineItem[]) => {
             },
             series: [
                 {
-                    name: "Páginas Lidas",
+                    name: "Páginas lidas",
                     type: "line",
                     smooth: true,
-                    showSymbol: false,
-                    symbol: "circle",
-                    symbolSize: 8,
+                    showSymbol: data.length === 1,
+                    connectNulls: true,
                     itemStyle: { color: "#A78BFA" },
                     lineStyle: {
                         width: 3,
