@@ -1,5 +1,4 @@
 import Folder from "@components/Folder/Folder";
-import Loader from "@components/Loader/Loader";
 import { Sparkles } from "@components/Sparkles/Sparkles";
 import { useData } from "@hooks/useData";
 import Header from "@sections/Header/Header";
@@ -12,8 +11,6 @@ export default function Hero() {
 
   return (
     <section className="hero relative min-h-dvh w-full flex flex-col overflow-hidden">
-      {isLoading && <Loader />}
-
       <Header />
 
       <div className="hero-content relative z-10 flex flex-col items-center justify-center px-16">
@@ -59,7 +56,7 @@ export default function Hero() {
             />
           </div>
 
-          <div className="flex flex-col items-center gap-8 w-full max-w-md">
+          <div className="flex flex-col items-center gap-10 w-full max-w-md">
             <BooksGoal />
 
             <div className="relative group">
@@ -67,19 +64,11 @@ export default function Hero() {
                 <label
                   htmlFor="csv-upload"
                   className={`
-                    relative z-10 flex items-center justify-center gap-3
-                    bg-linear-to-r from-purple-600 to-indigo-600 
-                    text-white font-medium rounded-full px-10 py-4 
-                    cursor-pointer shadow-lg shadow-purple-500/20
-                    hover:shadow-purple-500/40 hover:-translate-y-1
-                    transition-all duration-300 active:scale-95
-                    ${isLoading ? "opacity-50 cursor-not-allowed" : ""}
+                    relative z-10 flex items-center justify-center gap-3 bg-linear-to-r from-purple-600 to-indigo-600  text-white font-medium rounded-full w-full max-w-[90vw] sm:w-auto px-6 py-3 sm:px-10 sm:py-4  cursor-pointer shadow-lg shadow-purple-500/20 hover:shadow-purple-500/40 hover:-translate-y-1 transition-all duration-300 active:scale-95 ${isLoading ? "opacity-50 cursor-not-allowed" : ""}
                   `}
                 >
-                  <span className="text-lg philosopher-regular">
-                    {isLoading
-                      ? "Processando dados..."
-                      : "Analisar meu histórico .csv"}
+                  <span className="text-base sm:text-lg philosopher-regular text-center leading-tight">
+                    {isLoading ? "Processando dados..." : "Analisar CSV"}
                   </span>
                 </label>
               </Sparkles>

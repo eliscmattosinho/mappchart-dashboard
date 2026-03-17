@@ -17,6 +17,7 @@ export interface DataContextType {
   steps: Step[];
   pipelineStats: Omit<PipelineResult, "entries"> | null;
   handleFileUpload: (event: ChangeEvent<HTMLInputElement>) => void;
+  updateStepStatus: (id: string, status: StepStatus) => void;
 }
 
 export const DataContext = createContext<DataContextType | undefined>(
