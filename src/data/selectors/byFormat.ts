@@ -1,5 +1,4 @@
-import type { NormalizedEntry } from "../types";
-import type { FormatType } from "@data/normalizers/format";
+import type { FormatType, NormalizedEntry } from "../types";
 
 export interface FormatCount {
     format: FormatType;
