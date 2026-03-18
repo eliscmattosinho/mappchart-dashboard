@@ -68,68 +68,55 @@ export const getReadingListData = (
         });
 };
 
+
 /**
- * Porcentagem de páginas lidas / total (todos os registros)
- * Type: Donut Chart
- *
- * @param {NormalizedEntry[]} entries
- * @returns {ReadingProgressDonut}
+ * Porcentagem de páginas lidas / total (Físicos e E-books)
+ * -> Calcula o volume real de páginas lidas convertendo e-books de % para páginas
  */
 export const getReadingProgressData = (
     entries: NormalizedEntry[],
 ): ReadingProgressDonut => {
-    const sumReadsPage = entries.reduce(
-        (acc, curr) => acc + (curr.readPages || 0),
-        0,
-    );
-    const sumTotalPages = entries.reduce(
-        (acc, curr) => acc + (curr.totalPages || 0),
-        0,
-    );
+    let sumReadsPage = 0;
+    let sumTotalPages = 0;
+    let inconsistencyCount = 0;
 
-    // Dedo-duro: registros inconsistentes para o log
-    const inconsistencies = entries.filter((e) => e.readPages > e.totalPages);
+    entries.forEach((entry) => {
+        // Ignora audiobooks
+        if (entry.format === 'audio' || String(entry.format) === '2') return;
 
-    if (inconsistencies.length > 0) {
-        const titles = inconsistencies
-            .map((e) => `"${e.title}" (${e.readPages}/${e.totalPages})`)
-            .join(", ");
+        let current = Number(entry.readPages) || 0;
+        const total = Number(entry.totalPages) || 0;
 
-        console.warn(
-            `[🚨 Validate inconsistency] reads_page exceeds total_pages in: ${titles}`,
-        );
-    }
+        // Para ebook, o 'current' é uma porcentagem bruta
+        // Ent converte as páginas reais baseadas no total do livro
+        if (entry.format === 'ebook' && total > 0) {
+            current = (current / 100) * total;
+        }
 
-    // Regra de integridade: evitar divisão por zero
+        // lido nunca pode ser maior que o total do livro
+        if (current > total) {
+            inconsistencyCount++;
+            current = total;
+        }
+
+        sumReadsPage += current;
+        sumTotalPages += total;
+    });
+
     if (sumTotalPages === 0) {
-        return {
-            percentage: 0,
-            label: "0%",
-            read: sumReadsPage,
-            total: sumTotalPages,
-            errorCount: inconsistencies.length,
-        };
+        return { percentage: 0, label: "0%", read: 0, total: 0, errorCount: inconsistencyCount };
     }
 
-    /**
-     * Regra de integridade: especificação pelo contexto
-     * - Se (reads_page > total_pages), tratamos como 100% para não quebrar o gráfico
-     * - Se (reads_page == total_pages AND isRead == true), 100%.
-     */
-    let percentage = (sumReadsPage / sumTotalPages) * 100;
-
-    if (sumReadsPage > sumTotalPages) {
-        percentage = 100;
-    }
-
+    // Porcentagem global (Volume lido / Volume tot9al disponível)
+    const percentage = (sumReadsPage / sumTotalPages) * 100;
     const finalPercentage = Math.round(percentage);
 
     return {
         percentage: finalPercentage,
         label: `${finalPercentage}%`,
-        read: sumReadsPage,
-        total: sumTotalPages,
-        errorCount: inconsistencies.length,
+        read: Math.round(sumReadsPage),
+        total: Math.round(sumTotalPages),
+        errorCount: inconsistencyCount,
     };
 };
 
