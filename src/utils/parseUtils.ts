@@ -6,11 +6,29 @@ export const trim = (text: string): string => {
   return text.replace(/\s+/g, " ").trim();
 };
 
-export const toBoolean = (val: string): boolean =>
-  val?.trim().toUpperCase() === "TRUE";
+export const toBoolean = (val: string | boolean): boolean => {
+  if (typeof val === "boolean") return val;
+  return (
+    String(val || "")
+      .trim()
+      .toUpperCase() === "TRUE"
+  );
+};
 
-export const toNumber = (val: string): number => {
-  if (!val) return 0;
-  const parsed = Number(val.replace(",", "."));
-  return isNaN(parsed) ? 0 : parsed;
+/**
+ * Converte qualquer entrada (string ou number) em um número válido
+ */
+export const toSafeNumber = (
+  value: string | number | undefined | null,
+): number => {
+  if (value === undefined || value === null) return 0;
+
+  const cleaned = trim(String(value || "0"));
+
+  // padrão brasileiro/CSV (vírgula) -> para o padrão JS (ponto)
+  const normalized = cleaned.replace(",", ".");
+
+  const num = Number(normalized);
+
+  return isNaN(num) ? 0 : num;
 };

@@ -1,21 +1,21 @@
-import type { NormalizedEntry, FormatType } from "@data/types";
 import type { TabPeriod } from "@contexts/Dashboard/TabContext";
 import { selectEntriesByFormat } from "@data/selectors/byFormat";
+import type { FormatType, NormalizedEntry } from "@data/types";
 import type {
-    ReadingListDisplayItem,
-    ReadingProgressDonut,
-    FormatDistributionItem,
-    ReadVsUnreadItem,
     ActivityLineItem,
-    RatingDistributionItem,
     AuthorRankingItem,
     AverageProgressFormatItem,
+    FormatDistributionItem,
+    RatingDistributionItem,
+    ReadingListDisplayItem,
+    ReadingProgressDonut,
+    ReadVsUnreadItem,
 } from "./graphs.types";
 
 /**
  * Lista de leituras
  * Type: list
- * - Last 6 most recent register
+ * - Retorna os últimos 6 registros mais recentes (lidos ou em progresso)
  *
  * @param {NormalizedEntry[]} entries
  * @returns {ReadingListDisplayItem[]}
@@ -32,17 +32,40 @@ export const getReadingListData = (
             return dateB - dateA;
         })
         .slice(0, 6)
-        .map((entry) => ({
-            read: entry.isRead,
-            title: entry.title,
-            author: entry.author,
-            rate: !!(entry.ratingValue && entry.ratingValue > 0),
-            review: entry.hasReview,
-            progress:
-                entry.totalPages > 0
-                    ? Math.round((entry.readPages / entry.totalPages) * 100)
-                    : 0,
-        }));
+        .map((entry) => {
+            const modeMap: Record<string, "percentage" | "pages" | "time"> = {
+                ebook: "percentage",
+                audio: "time",
+                physical: "pages",
+                unknown: "pages",
+            };
+
+            const mode = modeMap[entry.format] || "pages";
+
+            let calculatedProgress = 0;
+
+            if (mode === "percentage") {
+                calculatedProgress = entry.readPages;
+            } else if (entry.totalPages > 0) {
+                calculatedProgress = (entry.readPages / entry.totalPages) * 100;
+            }
+
+            const normalizedProgress = Math.min(Math.max(calculatedProgress, 0), 100);
+
+            return {
+                read: entry.isRead,
+                title: entry.title,
+                author: entry.author,
+                rate: !!(entry.ratingValue && entry.ratingValue > 0),
+                review: entry.hasReview,
+
+                progress: Math.round(normalizedProgress),
+
+                progressCurrent: entry.readPages,
+                progressTotal: entry.totalPages,
+                readingMode: mode,
+            };
+        });
 };
 
 /**

@@ -1,5 +1,5 @@
 import ChartContainer from "@components/ChartContainer/ChartContainer";
-import { Check, CheckCircle2, ListChecks, Copy } from "lucide-react";
+import { Check, CheckCircle2, Copy, ListChecks } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { ReadingListProps } from "../charts.types";
 import BookProgress from "./BookProgress/BookProgress";
@@ -19,6 +19,21 @@ const ReadingList = ({ items }: ReadingListProps) => {
     navigator.clipboard.writeText(text);
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
+  };
+
+  /**
+   * Helper para formatar o progresso do tooltip exatamente como o Hook faz
+   */
+  const formatProgressLabel = (
+    current: number,
+    total: number,
+    mode: string,
+  ) => {
+    if (mode === "percentage" || total <= 0) {
+      return `${current.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
+    }
+    const percentage = Math.min(Math.max((current / total) * 100, 0), 100);
+    return `${percentage.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
   };
 
   const ListBadge = (
@@ -104,7 +119,9 @@ const ReadingList = ({ items }: ReadingListProps) => {
                 <div
                   className="flex justify-start md:order-1"
                   title={
-                    book.read ? "Concluído" : `Progresso: ${book.progress}%`
+                    book.read
+                      ? "Concluído"
+                      : `Progresso: ${formatProgressLabel(book.progressCurrent, book.progressTotal, book.readingMode)}`
                   }
                 >
                   <div
@@ -119,7 +136,11 @@ const ReadingList = ({ items }: ReadingListProps) => {
                       />
                     ) : (
                       <div className="w-6 h-6">
-                        <BookProgress progress={book.progress} />
+                        <BookProgress
+                          current={book.progressCurrent}
+                          total={book.progressTotal}
+                          mode={book.readingMode}
+                        />
                       </div>
                     )}
                   </div>

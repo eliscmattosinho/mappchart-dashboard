@@ -1,3 +1,5 @@
+import type { ReadingMode } from "@data/types";
+
 /**
  * Tipos específicos para saída de cálculos e gráficos
  */
@@ -8,6 +10,9 @@ export interface ReadingListDisplayItem {
   rate: boolean;
   review: boolean;
   progress: number;
+  progressCurrent: number;
+  progressTotal: number;
+  readingMode: ReadingMode;
 }
 
 export interface ReadingProgressDonut {

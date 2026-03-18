@@ -1,5 +1,8 @@
 export type FormatType = "physical" | "ebook" | "audio" | "unknown";
 
+// Para cálculo de progresso
+export type ReadingMode = "percentage" | "pages" | "time";
+
 // Interfaces auxiliares
 export interface DateMetrics {
   historyDate: Date;
@@ -80,6 +83,8 @@ export interface NormalizedEntry {
   timeSlot: string;
 
   format: FormatType;
+  readingMode?: ReadingMode;
+
   shelf: string;
   position: number;
 
