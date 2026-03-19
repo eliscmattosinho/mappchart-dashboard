@@ -14,7 +14,7 @@ export const normalizeDate = (rawTimestamp: string): DateMetrics => {
     year: date.getFullYear(),
     month: date.getMonth() + 1,
     week: getWeekNumber(date),
-    day: date.getDate(),
+    day: date.getDay(),
     hour: hour,
     timeSlot: getTimeSlot(hour),
   };

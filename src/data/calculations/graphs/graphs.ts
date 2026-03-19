@@ -1,21 +1,21 @@
-import type { NormalizedEntry, FormatType } from "@data/types";
 import type { TabPeriod } from "@contexts/Dashboard/TabContext";
 import { selectEntriesByFormat } from "@data/selectors/byFormat";
+import type { FormatType, NormalizedEntry } from "@data/types";
 import type {
-    ReadingListDisplayItem,
-    ReadingProgressDonut,
-    FormatDistributionItem,
-    ReadVsUnreadItem,
     ActivityLineItem,
-    RatingDistributionItem,
     AuthorRankingItem,
     AverageProgressFormatItem,
+    FormatDistributionItem,
+    RatingDistributionItem,
+    ReadingListDisplayItem,
+    ReadingProgressDonut,
+    ReadVsUnreadItem,
 } from "./graphs.types";
 
 /**
  * Lista de leituras
  * Type: list
- * - Last 6 most recent register
+ * - Retorna os últimos 6 registros mais recentes (lidos ou em progresso)
  *
  * @param {NormalizedEntry[]} entries
  * @returns {ReadingListDisplayItem[]}
@@ -32,81 +32,91 @@ export const getReadingListData = (
             return dateB - dateA;
         })
         .slice(0, 6)
-        .map((entry) => ({
-            read: entry.isRead,
-            title: entry.title,
-            author: entry.author,
-            rate: !!(entry.ratingValue && entry.ratingValue > 0),
-            review: entry.hasReview,
-            progress:
-                entry.totalPages > 0
-                    ? Math.round((entry.readPages / entry.totalPages) * 100)
-                    : 0,
-        }));
+        .map((entry) => {
+            const modeMap: Record<string, "percentage" | "pages" | "time"> = {
+                ebook: "percentage",
+                audio: "time",
+                physical: "pages",
+                unknown: "pages",
+            };
+
+            const mode = modeMap[entry.format] || "pages";
+
+            let calculatedProgress = 0;
+
+            if (mode === "percentage") {
+                calculatedProgress = entry.readPages;
+            } else if (entry.totalPages > 0) {
+                calculatedProgress = (entry.readPages / entry.totalPages) * 100;
+            }
+
+            const normalizedProgress = Math.min(Math.max(calculatedProgress, 0), 100);
+
+            return {
+                read: entry.isRead,
+                title: entry.title,
+                author: entry.author,
+                rate: !!(entry.ratingValue && entry.ratingValue > 0),
+                review: entry.hasReview,
+
+                progress: Math.round(normalizedProgress),
+
+                progressCurrent: entry.readPages,
+                progressTotal: entry.totalPages,
+                readingMode: mode,
+            };
+        });
 };
 
+
 /**
- * Porcentagem de páginas lidas / total (todos os registros)
- * Type: Donut Chart
- *
- * @param {NormalizedEntry[]} entries
- * @returns {ReadingProgressDonut}
+ * Porcentagem de páginas lidas / total (Físicos e E-books)
+ * -> Calcula o volume real de páginas lidas convertendo e-books de % para páginas
  */
 export const getReadingProgressData = (
     entries: NormalizedEntry[],
 ): ReadingProgressDonut => {
-    const sumReadsPage = entries.reduce(
-        (acc, curr) => acc + (curr.readPages || 0),
-        0,
-    );
-    const sumTotalPages = entries.reduce(
-        (acc, curr) => acc + (curr.totalPages || 0),
-        0,
-    );
+    let sumReadsPage = 0;
+    let sumTotalPages = 0;
+    let inconsistencyCount = 0;
 
-    // Dedo-duro: registros inconsistentes para o log
-    const inconsistencies = entries.filter((e) => e.readPages > e.totalPages);
+    entries.forEach((entry) => {
+        // Ignora audiobooks
+        if (entry.format === 'audio' || String(entry.format) === '2') return;
 
-    if (inconsistencies.length > 0) {
-        const titles = inconsistencies
-            .map((e) => `"${e.title}" (${e.readPages}/${e.totalPages})`)
-            .join(", ");
+        let current = Number(entry.readPages) || 0;
+        const total = Number(entry.totalPages) || 0;
 
-        console.warn(
-            `[🚨 Validate inconsistency] reads_page exceeds total_pages in: ${titles}`,
-        );
-    }
+        // Para ebook, o 'current' é uma porcentagem bruta
+        // Ent converte as páginas reais baseadas no total do livro
+        if (entry.format === 'ebook' && total > 0) {
+            current = (current / 100) * total;
+        }
 
-    // Regra de integridade: evitar divisão por zero
+        // lido nunca pode ser maior que o total do livro
+        if (current > total) {
+            inconsistencyCount++;
+            current = total;
+        }
+
+        sumReadsPage += current;
+        sumTotalPages += total;
+    });
+
     if (sumTotalPages === 0) {
-        return {
-            percentage: 0,
-            label: "0%",
-            read: sumReadsPage,
-            total: sumTotalPages,
-            errorCount: inconsistencies.length,
-        };
+        return { percentage: 0, label: "0%", read: 0, total: 0, errorCount: inconsistencyCount };
     }
 
-    /**
-     * Regra de integridade: especificação pelo contexto
-     * - Se (reads_page > total_pages), tratamos como 100% para não quebrar o gráfico
-     * - Se (reads_page == total_pages AND isRead == true), 100%.
-     */
-    let percentage = (sumReadsPage / sumTotalPages) * 100;
-
-    if (sumReadsPage > sumTotalPages) {
-        percentage = 100;
-    }
-
+    // Porcentagem global (Volume lido / Volume tot9al disponível)
+    const percentage = (sumReadsPage / sumTotalPages) * 100;
     const finalPercentage = Math.round(percentage);
 
     return {
         percentage: finalPercentage,
         label: `${finalPercentage}%`,
-        read: sumReadsPage,
-        total: sumTotalPages,
-        errorCount: inconsistencies.length,
+        read: Math.round(sumReadsPage),
+        total: Math.round(sumTotalPages),
+        errorCount: inconsistencyCount,
     };
 };
 
@@ -180,59 +190,53 @@ export const getReadVsUnreadPieData = (
  * Registro de atividade [Period]
  * Type: Line Chart
  * - Granularidade dinâmica baseada no período selecionado
- *
- * @param {NormalizedEntry[]} entries
- * @param {TabPeriod} period
- * @returns {ActivityLineItem[]}
  */
 export const getActivityHistoryLineData = (
     entries: NormalizedEntry[],
     period: TabPeriod,
 ): ActivityLineItem[] => {
-    if (entries.length === 0) return [];
-
     const activityMap: Record<string, ActivityLineItem> = {};
+    const now = new Date();
 
+    // Definição de eixos
+    if (period === "week") {
+        const days = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+        const currentDayOfWeek = now.getDay(); // 0 a 6
+
+        // Apenas até o dia atual da semana
+        for (let i = 0; i <= currentDayOfWeek; i++) {
+            activityMap[`day-${i}`] = { label: days[i], value: 0, sortKey: i };
+        }
+    } else if (period === "year") {
+        const months = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+        const currentMonth = now.getMonth() + 1; // 1 a 12
+
+        // Apenas até o mês atual
+        for (let i = 1; i <= currentMonth; i++) {
+            activityMap[`month-${i}`] = {
+                label: months[i - 1],
+                value: 0,
+                sortKey: i,
+            };
+        }
+    }
+
+    // Processamento de entradas
     entries.forEach((entry) => {
         let key = "";
-        let label = "";
-        let sortKey = 0;
+        if (period === "week") key = `day-${entry.day}`;
+        else if (period === "month") key = `week-${entry.week}`;
+        else if (period === "year") key = `month-${entry.month}`;
 
-        // Lógica de granularidade do contexto
-        if (period === "week") {
-            const days = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
-            key = `day-${entry.day}`;
-            label = days[entry.day];
-            sortKey = entry.day;
+        if (activityMap[key]) {
+            activityMap[key].value += entry.readPages || 0;
         } else if (period === "month") {
-            key = `week-${entry.week}`;
-            label = `Semana ${entry.week}`;
-            sortKey = entry.week;
-        } else if (period === "year") {
-            const months = [
-                "Jan",
-                "Fev",
-                "Mar",
-                "Abr",
-                "Mai",
-                "Jun",
-                "Jul",
-                "Ago",
-                "Set",
-                "Out",
-                "Nov",
-                "Dez",
-            ];
-            key = `month-${entry.month}`;
-            label = months[entry.month - 1];
-            sortKey = entry.month;
+            activityMap[key] = {
+                label: `Sem. ${entry.week}`,
+                value: entry.readPages || 0,
+                sortKey: entry.week,
+            };
         }
-
-        if (!activityMap[key]) {
-            activityMap[key] = { label, value: 0, sortKey };
-        }
-
-        activityMap[key].value += entry.readPages || 0;
     });
 
     return Object.values(activityMap).sort((a, b) => a.sortKey - b.sortKey);

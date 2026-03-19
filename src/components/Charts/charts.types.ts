@@ -1,3 +1,5 @@
+import type { ReadingMode } from "@data/types";
+
 /**
  * Itens da lista de leitura na UI
  * -> Representação do estado processado de um livro para exibição rápida
@@ -9,6 +11,9 @@ export interface ReadingListDisplayItem {
   rate: boolean;
   review: boolean;
   progress: number;
+  progressCurrent: number;
+  progressTotal: number;
+  readingMode: ReadingMode;
 }
 
 /**

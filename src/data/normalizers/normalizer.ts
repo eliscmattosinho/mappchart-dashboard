@@ -1,15 +1,16 @@
-import { toNumber, toBoolean } from "@/utils/parseUtils";
+import { toBoolean, toSafeNumber } from "@/utils/parseUtils";
 
 import { normalizeAuthor } from "./author";
 import { normalizeBookId } from "./bookId";
 import { normalizeDate } from "./date";
 import { normalizeFormat } from "./format";
 import { normalizeRating } from "./rating";
+import { normalizeReadPages } from "./readPages";
 import { normalizeReview } from "./review";
 import { normalizeShelf } from "./shelf";
 import { normalizeTitle } from "./title";
 
-import type { RawRow, NormalizedEntry } from "../types";
+import type { NormalizedEntry, RawRow } from "../types";
 
 /**
  * TRANSFORMATION LOGIC: Transforma linha bruta (RawRow) em uma entrada pronta para o Dashboard
@@ -19,24 +20,27 @@ export const normalizeEntry = (row: RawRow): NormalizedEntry => {
   const ratingData = normalizeRating(row.avaliacao);
   const reviewData = normalizeReview(row.resenha);
 
+  const progressData = normalizeReadPages(row.lidas, row.total);
+
   return {
     id: row.edicao_id,
     bookId: normalizeBookId(row.isbn),
     title: normalizeTitle(row.titulo),
     author: normalizeAuthor(row.autoria),
     isRead: toBoolean(row.lido),
-    readPages: toNumber(row.lidas),
-    totalPages: toNumber(row.total),
+
+    ...progressData,
+
     shelf: normalizeShelf(row.estante),
-    position: toNumber(row.posicao),
+    position: toSafeNumber(row.posicao),
     format: normalizeFormat(row.modo_leitura),
-    
+
     // Unificando as métricas de data
     ...dateData,
-    
+
     // Mapeando rating
     ...ratingData,
-    
+
     // Unificando as métricas de resenha
     ...reviewData,
   };
@@ -47,6 +51,7 @@ export * from "./bookId";
 export * from "./date";
 export * from "./format";
 export * from "./rating";
+export * from "./readPages";
 export * from "./review";
 export * from "./shelf";
 export * from "./title";
