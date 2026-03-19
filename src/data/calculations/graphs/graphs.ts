@@ -12,6 +12,8 @@ import type {
     ReadVsUnreadItem,
 } from "./graphs.types";
 
+import { getAudiobookProgressData } from "../stats/stats";
+
 /**
  * Lista de leituras
  * Type: list
@@ -80,6 +82,9 @@ export const getReadingProgressData = (
     let sumTotalPages = 0;
     let inconsistencyCount = 0;
 
+    // Sempre calcula o áudio, independente de ter páginas ou não
+    const audioMetrics = getAudiobookProgressData(entries);
+
     entries.forEach((entry) => {
         // Ignora audiobooks
         if (entry.format === 'audio' || String(entry.format) === '2') return;
@@ -103,12 +108,8 @@ export const getReadingProgressData = (
         sumTotalPages += total;
     });
 
-    if (sumTotalPages === 0) {
-        return { percentage: 0, label: "0%", read: 0, total: 0, errorCount: inconsistencyCount };
-    }
-
-    // Porcentagem global (Volume lido / Volume tot9al disponível)
-    const percentage = (sumReadsPage / sumTotalPages) * 100;
+    // Cálculo da porcentagem de páginas
+    const percentage = sumTotalPages > 0 ? (sumReadsPage / sumTotalPages) * 100 : 0;
     const finalPercentage = Math.round(percentage);
 
     return {
@@ -117,6 +118,7 @@ export const getReadingProgressData = (
         read: Math.round(sumReadsPage),
         total: Math.round(sumTotalPages),
         errorCount: inconsistencyCount,
+        audioMetrics,
     };
 };
 

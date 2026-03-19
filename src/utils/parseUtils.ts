@@ -32,3 +32,20 @@ export const toSafeNumber = (
 
   return isNaN(num) ? 0 : num;
 };
+
+/**
+ * Converte minutos em string legível (ex: 125 -> "2h 5m")
+ */
+export const formatMinutes = (min: number | string | undefined | null): string => {
+  const totalMin = Number(min) || 0;
+  
+  if (totalMin <= 0) return "0m";
+
+  const h = Math.floor(totalMin / 60);
+  const m = Math.round(totalMin % 60);
+
+  if (h > 0) {
+    return m > 0 ? `${h}h ${m}m` : `${h}h`;
+  }
+  return `${m}m`;
+};

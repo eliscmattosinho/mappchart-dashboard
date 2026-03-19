@@ -7,6 +7,8 @@ export const useReadingProgressConfig = (
 ) => {
     const { percentage, read, total } = data;
 
+    const hasData = total > 0;
+
     const option = useMemo(
         () => ({
             tooltip: {
@@ -14,6 +16,7 @@ export const useReadingProgressConfig = (
                 backgroundColor: "#1A1625",
                 borderColor: "rgba(255, 255, 255, 0.75)",
                 textStyle: { color: "#fff", fontSize: 12 },
+                show: hasData,
                 formatter: (params: CallbackDataParams) => {
                     if (params.name === "Páginas lidas") {
                         return `✨ Lidas: ${read.toLocaleString()} págs`;
@@ -55,34 +58,36 @@ export const useReadingProgressConfig = (
                     emphasis: { scale: false },
                     data: [
                         {
-                            value: read,
+                            value: hasData ? read : 0,
                             name: "Páginas lidas",
                             itemStyle: {
-                                color: {
-                                    type: "linear",
-                                    x: 0,
-                                    y: 0,
-                                    x2: 0,
-                                    y2: 1,
-                                    colorStops: [
-                                        { offset: 0, color: "#A78BFA" },
-                                        { offset: 1, color: "#6366F1" },
-                                    ],
-                                },
+                                color: hasData
+                                    ? {
+                                        type: "linear",
+                                        x: 0,
+                                        y: 0,
+                                        x2: 0,
+                                        y2: 1,
+                                        colorStops: [
+                                            { offset: 0, color: "#A78BFA" },
+                                            { offset: 1, color: "#6366F1" },
+                                        ],
+                                    }
+                                    : "transparent",
                             },
                         },
                         {
-                            value: total - read > 0 ? total - read : 0,
+                            value: hasData ? (total - read > 0 ? total - read : 0) : 1,
                             name: "Restante",
                             itemStyle: { color: "rgba(255, 255, 255, 0.05)" },
                             label: { show: false },
-                            tooltip: { show: true },
+                            tooltip: { show: hasData },
                         },
                     ],
                 },
             ],
         }),
-        [percentage, read, total],
+        [percentage, read, total, hasData],
     );
 
     return { option };

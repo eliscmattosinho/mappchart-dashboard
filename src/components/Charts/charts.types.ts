@@ -1,4 +1,5 @@
 import type { ReadingMode } from "@data/types";
+import type { AudioMetrics } from "@data/calculations/stats/stats.types";
 
 /**
  * Itens da lista de leitura na UI
@@ -32,6 +33,7 @@ export interface ReadingProgressDonut {
   read: number;
   total: number;
   errorCount: number;
+  audioMetrics?: AudioMetrics;
 }
 
 export interface ReadingProgressProps {

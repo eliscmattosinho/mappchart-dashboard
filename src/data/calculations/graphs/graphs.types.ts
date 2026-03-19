@@ -1,4 +1,5 @@
 import type { ReadingMode } from "@data/types";
+import type { AudioMetrics } from "@data/calculations/stats/stats.types";
 
 /**
  * Tipos específicos para saída de cálculos e gráficos
@@ -21,6 +22,7 @@ export interface ReadingProgressDonut {
   read: number;
   total: number;
   errorCount: number;
+  audioMetrics?: AudioMetrics;
 }
 
 export interface FormatDistributionItem {
