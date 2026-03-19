@@ -3,11 +3,12 @@ import { DataContext } from "@contexts/DataContext";
 import { TabContext } from "@contexts/Dashboard/TabContext";
 import { getDashboardBadges } from "@data/calculations/badges/getDashboardBadges";
 import { getDashboardCharts } from "@data/calculations/graphs/getDashboardCharts";
+import { getDashboardStats } from "@data/calculations/stats/getDashboardStats";
 import { filterEntriesByPeriod } from "@utils/filterEntriesByPeriod";
 
 /**
  * Hook para extração de métricas
- * -> Consome os dados normalizados e o período ativo para gerar badges e gráficos
+ * -> Consome os dados normalizados e o período ativo para gerar badges, gráficos e stats
  */
 export const useDashboardMetrics = () => {
   const dataContext = useContext(DataContext);
@@ -51,6 +52,12 @@ export const useDashboardMetrics = () => {
     [filteredEntries, period],
   );
 
+  // Calcula os dados brutos/cards (Stats)
+  const stats = useMemo(
+    () => getDashboardStats(filteredEntries),
+    [filteredEntries],
+  );
+
   // Calcula os dados dos gráficos e listas (Logic -> Charts UI)
   const charts = useMemo(
     () => getDashboardCharts(filteredEntries, period),
@@ -60,6 +67,7 @@ export const useDashboardMetrics = () => {
   return {
     period,
     badges,
+    stats,
     charts,
     totalEntries: entries?.length || 0,
     totalFiltered: filteredEntries.length,

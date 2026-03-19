@@ -57,6 +57,13 @@ export const getDashboardCharts = (
                 read: 0,
                 total: 0,
                 errorCount: 0,
+                audioMetrics: {
+                    totalMinutesRead: 0,
+                    totalMinutesRemaining: 0,
+                    percentage: 0,
+                    formattedTime: "0m",
+                    formattedTotalTime: "0m",
+                },
             },
             formatDistribution: [],
             readVsUnread: [
