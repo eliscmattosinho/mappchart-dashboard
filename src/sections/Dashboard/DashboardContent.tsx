@@ -31,7 +31,7 @@ export const DashboardContent: React.FC = () => {
         {
             id: "week" as const,
             label: "Semana",
-            color: "#C2410C",
+            color: "darkblue",
             textColor: "#ECE4FF",
             content: <WeekContent />,
         },
