@@ -38,7 +38,7 @@ const ReadingProgress = ({ data }: ReadingProgressProps) => {
                 <div className="flex items-center gap-2 text-white/80">
                     <Headphones size={14} strokeWidth={2} />
                     <p className="text-sm uppercase tracking-widest font-mono font-bold">
-                        Tempo de Áudio
+                        Tempo de áudio
                     </p>
                 </div>
 
@@ -59,7 +59,10 @@ const ReadingProgress = ({ data }: ReadingProgressProps) => {
                     <h4 className="text-white/45 text-xs uppercase tracking-widest font-mono leading-none truncate w-full">
                         Volume lido
                     </h4>
-                    <p className="text-white font-bold text-xs whitespace-nowrap">
+                    <p
+                        className="text-white font-bold text-xs whitespace-nowrap cursor-help"
+                        title={`Total do acervo: ${total.toLocaleString()} páginas`}
+                    >
                         {(read || 0).toLocaleString()}{" "}
                         <span className="text-white/45 font-normal text-xs uppercase">
                             págs
@@ -68,7 +71,10 @@ const ReadingProgress = ({ data }: ReadingProgressProps) => {
                 </div>
 
                 <div className="text-right shrink-0">
-                    <p className="text-white/65 text-xs font-mono font-medium italic whitespace-nowrap">
+                    <p
+                        className="text-white/65 text-xs font-mono font-medium italic whitespace-nowrap cursor-help"
+                        title={`Faltam ${remaining.toLocaleString()} de ${total.toLocaleString()} páginas`}
+                    >
                         {remaining.toLocaleString()} p. restantes
                     </p>
                 </div>
