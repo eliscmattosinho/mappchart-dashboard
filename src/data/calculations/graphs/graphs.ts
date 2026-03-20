@@ -1,5 +1,6 @@
 import type { TabPeriod } from "@contexts/Dashboard/TabContext";
 import { selectEntriesByFormat } from "@data/selectors/byFormat";
+import { selectEntriesByShelf } from "@data/selectors/byShelf";
 import type { FormatType, NormalizedEntry } from "@data/types";
 import type {
     ActivityLineItem,
@@ -70,7 +71,6 @@ export const getReadingListData = (
         });
 };
 
-
 /**
  * Porcentagem de páginas lidas / total (Físicos e E-books)
  * -> Calcula o volume real de páginas lidas convertendo e-books de % para páginas
@@ -87,14 +87,14 @@ export const getReadingProgressData = (
 
     entries.forEach((entry) => {
         // Ignora audiobooks
-        if (entry.format === 'audio' || String(entry.format) === '2') return;
+        if (entry.format === "audio" || String(entry.format) === "2") return;
 
         let current = Number(entry.readPages) || 0;
         const total = Number(entry.totalPages) || 0;
 
         // Para ebook, o 'current' é uma porcentagem bruta
         // Ent converte as páginas reais baseadas no total do livro
-        if (entry.format === 'ebook' && total > 0) {
+        if (entry.format === "ebook" && total > 0) {
             current = (current / 100) * total;
         }
 
@@ -156,8 +156,10 @@ export const getFormatDistribution = (
  */
 export const getReadVsUnreadPieData = (
     entries: NormalizedEntry[],
+    selectedShelf?: string | "all",
 ): ReadVsUnreadItem[] => {
-    const total = entries.length;
+    const filteredEntries = selectEntriesByShelf(entries, selectedShelf);
+    const total = filteredEntries.length;
 
     if (total === 0) {
         return [
@@ -166,7 +168,7 @@ export const getReadVsUnreadPieData = (
         ];
     }
 
-    const readCount = entries.filter((e) => e.isRead).length;
+    const readCount = filteredEntries.filter((e) => e.isRead).length;
     const unreadCount = total - readCount;
 
     const readPercentage = Math.round((readCount / total) * 100);

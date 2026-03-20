@@ -22,6 +22,7 @@ import type { DashboardLayoutProps } from "./dashboard.types";
 export default function DashboardLayout({
   badges,
   charts,
+  onShelfChange,
 }: DashboardLayoutProps) {
   return (
     <div className="w-full max-w-350 mx-auto p-4 md:p-6 lg:p-10">
@@ -72,7 +73,10 @@ export default function DashboardLayout({
 
           {/* Atividade de Leitura (Lidos vs Não Lidos) */}
           <div className="md:order-3 xl:order-4">
-            <ReadingActivity data={charts.readVsUnread} />
+            <ReadingActivity
+              data={charts.readVsUnread}
+              onShelfChange={onShelfChange}
+            />
           </div>
 
           {/* Container original dos G2 (apenas Desktop) */}
@@ -96,9 +100,7 @@ export default function DashboardLayout({
             <AuthorsByPeriod items={charts.authorRanking} />
           </div>
 
-          {/* 9. Fluxo de leitura
-              Tablet -> expansão total (col-span-2)
-          */}
+          {/* Fluxo de leitura Tablet -> expansão total (col-span-2) */}
           <div className="md:col-span-2 xl:col-span-1 md:order-8 xl:order-9">
             <ActivityHistory data={charts.activityHistory} />
           </div>

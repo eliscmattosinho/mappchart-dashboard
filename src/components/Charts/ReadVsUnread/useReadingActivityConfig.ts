@@ -1,17 +1,17 @@
 import { useMemo } from "react";
 import type { CallbackDataParams } from "echarts/types/dist/shared";
-import type { ReadVsUnreadProps } from "../charts.types";
+import type { ReadVsUnreadItem } from "../charts.types";
 
-export const useReadingActivityConfig = (data: ReadVsUnreadProps["data"]) => {
+export const useReadingActivityConfig = (chartData: ReadVsUnreadItem[]) => {
     // Cálculos de negócio isolados
     const stats = useMemo(() => {
-        const read = data.find((d) => d.name === "Lidos")?.value || 0;
-        const unread = data.find((d) => d.name === "Não Lidos")?.value || 0;
+        const read = chartData.find((d) => d.name === "Lidos")?.value || 0;
+        const unread = chartData.find((d) => d.name === "Não Lidos")?.value || 0;
         const total = read + unread;
         const percentage = total > 0 ? Math.round((read / total) * 100) : 0;
 
         return { read, unread, total, percentage };
-    }, [data]);
+    }, [chartData]);
 
     // Gráfico
     const option = useMemo(
@@ -20,9 +20,8 @@ export const useReadingActivityConfig = (data: ReadVsUnreadProps["data"]) => {
                 trigger: "item",
                 backgroundColor: "#1A1625",
                 textStyle: { color: "#fff", fontSize: 12, fontFamily: "Philosopher" },
-                formatter: (params: CallbackDataParams) => {
-                    return `<b>${params.name}</b>: ${params.value} obras (${params.percent}%)`;
-                },
+                formatter: (params: CallbackDataParams) =>
+                    `<b>${params.name}</b>: ${params.value} obras (${params.percent}%)`,
             },
             series: [
                 {
