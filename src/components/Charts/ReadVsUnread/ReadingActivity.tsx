@@ -1,12 +1,15 @@
-import ChartContainer from "@/components/ChartContainer/ChartContainer";
+import ChartContainer from "@components/ChartContainer/ChartContainer";
+import ShelfFilter from "@components/FilterBar/ShelfFilter";
 import ReactECharts from "echarts-for-react";
 import { BookCheck } from "lucide-react";
 import type { ReadVsUnreadProps } from "../charts.types";
 import { useReadingActivityConfig } from "./useReadingActivityConfig";
 
-const ReadingActivity = ({ data }: ReadVsUnreadProps) => {
+const ReadingActivity = ({ data, onShelfChange }: ReadVsUnreadProps) => {
+    const { chartData, shelves, selectedShelf } = data;
+
     const { option, read, unread, total, percentage } =
-        useReadingActivityConfig(data);
+        useReadingActivityConfig(chartData);
 
     return (
         <ChartContainer
@@ -14,6 +17,14 @@ const ReadingActivity = ({ data }: ReadVsUnreadProps) => {
             icon={<BookCheck size={22} strokeWidth="1.2" />}
             infoText="Comparação entre livros concluídos e pendentes"
         >
+            <div className="flex justify-end">
+                <ShelfFilter
+                    shelves={shelves}
+                    selected={selectedShelf}
+                    onChange={onShelfChange}
+                />
+            </div>
+
             {/* Gráfico */}
             <div className="h-40 w-full relative">
                 <ReactECharts
@@ -58,12 +69,22 @@ const ReadingActivity = ({ data }: ReadVsUnreadProps) => {
                 </div>
             </div>
 
-            {/* Totalizador */}
-            <div className="text-center">
-                <p className="text-white/75 text-[12px] italic">
+            {/* Rodapé informativo */}
+            <div className="text-center mt-4">
+                <p className="text-white/75 text-[12px] italic font-mono">
                     Total de{" "}
                     <span className="text-white font-semibold">{total} obras</span>{" "}
-                    analisadas no período.
+                    analisadas
+                    {selectedShelf !== "all" && (
+                        <>
+                            {" "}
+                            na estante{" "}
+                            <span className="text-white font-semibold">
+                                "{selectedShelf}"
+                            </span>
+                        </>
+                    )}
+                    .
                 </p>
             </div>
         </ChartContainer>

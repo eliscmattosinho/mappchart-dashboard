@@ -68,7 +68,7 @@ const ReadingList = ({ items }: ReadingListProps) => {
           </defs>
         </svg>
 
-        <div className="min-w-125 md:min-w-full flex flex-col mb-4">
+        <div className="min-w-3/4 md:min-w-full flex flex-col mb-4">
           {/* Header */}
           <div className="grid grid-cols-[40px_40px_40px_1fr] md:grid-cols-[40px_1fr_40px_40px] items-center py-4">
             <div
