@@ -94,8 +94,21 @@ export interface ReadVsUnreadItem {
   label: string;
 }
 
+/**
+ * Estrutura de dados encapsulada
+ */
+export interface ReadVsUnreadData {
+  chartData: ReadVsUnreadItem[];
+  shelves: string[];
+  selectedShelf: string;
+}
+
+/**
+ * Props do Componente ReadingActivity
+ */
 export interface ReadVsUnreadProps {
-  data: ReadVsUnreadItem[];
+  data: ReadVsUnreadData;
+  onShelfChange: (shelf: string) => void;
 }
 
 /**
@@ -136,6 +149,6 @@ export interface DashboardCharts {
   authorRanking: AuthorRankingItem[];
   averageProgressByFormat: AverageProgressByFormat[];
   ratingDistribution: OverallRatings[];
-  readVsUnread: ReadVsUnreadItem[];
+  readVsUnread: ReadVsUnreadData;
   activityHistory: ActivityLineItem[];
 }

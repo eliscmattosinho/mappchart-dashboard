@@ -10,4 +10,5 @@ export interface DashboardLayoutProps {
   badges: DashboardBadges;
   charts: DashboardCharts;
   stats: DashboardStatsData;
+  onShelfChange: (shelf: string) => void;
 }
