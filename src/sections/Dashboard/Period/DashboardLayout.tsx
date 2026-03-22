@@ -55,15 +55,14 @@ export default function DashboardLayout({
               Desktop: Volta para 1 coluna com os 2 primeiros badges
           */}
           <div className="md:col-span-2 xl:col-span-1 md:order-5 xl:order-3 bg-white/2 md:bg-white/4 xl:bg-transparent rounded-3xl p-4 md:p-10 xl:p-0 border border-white/5 xl:border-none">
-            {/* grid-cols-1 para min-[480px]:grid-cols-2 */}
-            <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-2 xl:grid-cols-1 gap-10 md:gap-8 lg:gap-10">
+            <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-2 xl:flex xl:flex-col gap-10 md:gap-8 lg:gap-10 h-full">
               {/* G1: Resenhas e Avaliações */}
-              <div className="flex flex-col items-center justify-around gap-10 md:gap-8 lg:gap-10">
+              <div className="flex flex-col items-center justify-around gap-10 md:gap-8 lg:gap-8 h-full mb-20">
                 <ReviewsCount count={badges.reviewsCount} />
                 <RatingsCount count={badges.ratingsCount} />
               </div>
 
-              {/* G2: Estante e Ritmo (Aparece aqui apenas no Tablet/Mobile) */}
+              {/* G2 Mobile: Estante e Ritmo (Sobe para cá apenas no Tablet/Mobile) */}
               <div className="flex flex-col md:flex xl:hidden items-center justify-around gap-10 md:gap-8 lg:gap-10">
                 <MostActiveShelf value={badges.mostActiveShelf} />
                 <ReadingPace status={badges.readingRhythm} />
@@ -79,7 +78,9 @@ export default function DashboardLayout({
             />
           </div>
 
-          {/* Container original dos G2 (apenas Desktop) */}
+          {/* G2 - DESKTOP SOLO (Estante e Ritmo)
+              Apenas Desktop, mantendo xl:order-5
+          */}
           <div className="hidden xl:flex flex-col items-center justify-around gap-10 xl:order-5">
             <MostActiveShelf value={badges.mostActiveShelf} />
             <ReadingPace status={badges.readingRhythm} />
