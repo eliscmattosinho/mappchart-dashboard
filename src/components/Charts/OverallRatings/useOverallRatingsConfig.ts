@@ -62,7 +62,7 @@ export const useOverallRatingsConfig = (data: OverallRatings[]) => {
                 left: "5%",
                 right: "5%",
                 bottom: "5%",
-                top: "5%",
+                top: "15%",
                 containLabel: true,
             },
             xAxis: {
@@ -83,7 +83,7 @@ export const useOverallRatingsConfig = (data: OverallRatings[]) => {
                 splitLine: { show: false },
                 axisLabel: { show: false },
                 axisLine: { show: false },
-                max: (value: { max: number }) => Math.ceil(value.max * 1.2) || 1,
+                max: (value: { max: number }) => Math.ceil(value.max * 1.3) || 1,
             },
             series: [
                 {
@@ -92,6 +92,7 @@ export const useOverallRatingsConfig = (data: OverallRatings[]) => {
                     data: chartData.map((d) => d.count),
                     barWidth: 30,
                     z: -1,
+                    selectedMode: false,
                     itemStyle: {
                         color: {
                             type: "linear",
@@ -115,6 +116,9 @@ export const useOverallRatingsConfig = (data: OverallRatings[]) => {
                         fontWeight: "bold",
                         fontFamily: "Philosopher",
                         distance: 5,
+                    },
+                    emphasis: {
+                        disabled: true,
                     },
                 },
             ],

@@ -56,8 +56,8 @@ const ReadingProgress = ({ data }: ReadingProgressProps) => {
             {/* Footer metrics (Físico / E-book) */}
             <div className="flex justify-between items-end gap-4 mt-6">
                 <div className="flex flex-col items-start gap-1 min-w-0">
-                    <h4 className="text-white/45 text-xs uppercase tracking-widest font-mono leading-none truncate w-full">
-                        Volume lido
+                    <h4 className="text-white/45 text-left text-xs uppercase tracking-widest font-mono leading-none w-full">
+                        Lidas
                     </h4>
                     <p
                         className="text-white font-bold text-xs whitespace-nowrap cursor-help"

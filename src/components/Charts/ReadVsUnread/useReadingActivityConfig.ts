@@ -19,7 +19,11 @@ export const useReadingActivityConfig = (chartData: ReadVsUnreadItem[]) => {
             tooltip: {
                 trigger: "item",
                 backgroundColor: "#1A1625",
-                textStyle: { color: "#fff", fontSize: 12, fontFamily: "Philosopher" },
+                textStyle: { 
+                    color: "#fff", 
+                    fontSize: 12, 
+                    fontFamily: "Philosopher" 
+                },
                 formatter: (params: CallbackDataParams) =>
                     `<b>${params.name}</b>: ${params.value} obras (${params.percent}%)`,
             },
@@ -32,6 +36,7 @@ export const useReadingActivityConfig = (chartData: ReadVsUnreadItem[]) => {
                     startAngle: 90,
                     itemStyle: { borderRadius: 4 },
                     label: { show: false },
+                    selectedMode: false,
                     emphasis: {
                         scale: true,
                         itemStyle: {
@@ -67,7 +72,7 @@ export const useReadingActivityConfig = (chartData: ReadVsUnreadItem[]) => {
                 },
             ],
         }),
-        [stats],
+        [stats]
     );
 
     return { option, ...stats };

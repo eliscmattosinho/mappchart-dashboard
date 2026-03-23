@@ -23,13 +23,13 @@ const OverallRatings = ({ data }: OverallRatingsProps) => {
             </div>
 
             {/* Footer (Abandonados) */}
-            <div className="flex items-start justify-between pt-4 border-t border-white/10 mt-auto">
+            <div className="flex flex-col items-start justify-start gap-4 pt-4 border-t border-white/10 mt-auto min-[481px]:flex-row min-[481px]:justify-between min-[481px]:flex-nowrap min-[481px]:gap-16">
                 <div className="flex items-center justify-center gap-3">
                     <div className="p-2 bg-red-500/30 rounded-lg border border-red-500/20">
                         <Ghost size={20} className="text-red-200/60" />
                     </div>
                     <div className="flex flex-col items-start justify-center gap-1">
-                        <p className="text-white/45 text-[12px] uppercase font-mono tracking-widest leading-none">
+                        <p className="text-white/45 text-xs uppercase font-mono tracking-widest leading- text-leftnone">
                             Abandonados
                         </p>
                         <p className="text-white font-semibold text-sm leading-none">
@@ -39,8 +39,8 @@ const OverallRatings = ({ data }: OverallRatingsProps) => {
                 </div>
 
                 <div className="text-right">
-                    <p className="text-white/30 text-[12px] italic leading-tight">
-                        Não contabilizados <br /> no gráfico
+                    <p className="text-white/30 text-xs italic leading-tight text-left">
+                        Não contabilizados no gráfico
                     </p>
                 </div>
             </div>

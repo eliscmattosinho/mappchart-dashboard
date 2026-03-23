@@ -17,7 +17,7 @@ const ReadingActivity = ({ data, onShelfChange }: ReadVsUnreadProps) => {
             icon={<BookCheck size={22} strokeWidth="1.2" />}
             infoText="Comparação entre livros concluídos e pendentes"
         >
-            <div className="flex justify-end">
+            <div className="flex justify-center min-[481px]:justify-end">
                 <ShelfFilter
                     shelves={shelves}
                     selected={selectedShelf}
@@ -38,8 +38,8 @@ const ReadingActivity = ({ data, onShelfChange }: ReadVsUnreadProps) => {
             <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/10 mt-auto">
                 {/* Lidos */}
                 <div className="flex flex-col p-3 bg-white/5 rounded-xl border border-white/5 transition-colors hover:border-white/20">
-                    <div className="flex justify-between items-start mb-2">
-                        <span className="text-white/45 text-[12px] uppercase font-mono tracking-widest leading-none">
+                    <div className="flex items-center flex-wrap justify-between gap-2 mb-2">
+                        <span className="text-white/45 text-xs uppercase font-mono tracking-widest text-left leading-normal">
                             Lidos
                         </span>
                         <span className="text-white/85 text-xs font-bold">
@@ -54,8 +54,8 @@ const ReadingActivity = ({ data, onShelfChange }: ReadVsUnreadProps) => {
 
                 {/* Não lidos */}
                 <div className="flex flex-col p-3 bg-white/5 rounded-xl border border-white/5 transition-colors hover:border-white/20">
-                    <div className="flex justify-between items-start mb-2">
-                        <span className="text-white/45 text-[12px] uppercase font-mono tracking-widest leading-none">
+                    <div className="flex items-center flex-wrap justify-between gap-2 mb-2">
+                        <span className="text-white/45 text-xs uppercase font-mono tracking-widest text-left leading-normal">
                             Não lidos
                         </span>
                         <span className="text-white/85 text-xs font-semibold">
@@ -70,7 +70,7 @@ const ReadingActivity = ({ data, onShelfChange }: ReadVsUnreadProps) => {
             </div>
 
             {/* Rodapé informativo */}
-            <div className="text-center mt-4">
+            <div className="text-center mt-2">
                 <p className="text-white/75 text-[12px] italic font-mono">
                     Total de{" "}
                     <span className="text-white font-semibold">{total} obras</span>{" "}

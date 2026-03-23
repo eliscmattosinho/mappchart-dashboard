@@ -8,7 +8,7 @@ interface ShelfFilterProps {
 
 const ShelfFilter = ({ shelves, selected, onChange }: ShelfFilterProps) => {
     return (
-        <div className="flex items-center gap-3 bg-white/5 py-2 px-4 w-fit rounded-md border border-white/10 justify-start transition-all hover:bg-white/8">
+        <div className="flex items-center gap-3 bg-white/5 py-2 px-2 min-[481px]:px-4 w-fit rounded-md border border-white/10 justify-start transition-all hover:bg-white/8">
             <Filter size={14} className="text-white" />
             <select
                 id="shelf-select"

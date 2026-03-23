@@ -25,17 +25,19 @@ export const AuthorsByPeriod = ({ items }: AuthorsByPeriodProps) => {
 
     return (
         <div className="flex flex-col gap-3">
-            {/* Header do ranking */}
-            <div className="flex items-center justify-start gap-1 text-white philosopher-bold text-xl">
-                <Award className="text-white" size={22} strokeWidth={1.5} />
+            <div className="flex items-center justify-start gap-2 text-white philosopher-bold text-base min-[481px]:text-lg md:text-xl tracking-tight">
+                <Award
+                    className="text-white w-4 h-4 min-[481px]:w-5 min-[481px]:h-5"
+                    strokeWidth={1.5}
+                />
 
                 <h3>Top 3 autores(as)</h3>
 
                 <span
-                    className="cursor-help opacity-75 transition-opacity hover:opacity-100 mx-1"
+                    className="cursor-help opacity-75 transition-opacity hover:opacity-100"
                     title="Autores com mais obras no período"
                 >
-                    <Info size={16} />
+                    <Info className="w-4 h-4" />
                 </span>
             </div>
 
@@ -46,12 +48,11 @@ export const AuthorsByPeriod = ({ items }: AuthorsByPeriodProps) => {
 
                     return (
                         <div key={item.author} className="group relative">
-                            {/* MEDALHA */}
                             <div
                                 className={`absolute top-1/2 -translate-y-1/2 opacity-0 transition-all duration-500 ease-in-out group-hover:opacity-100 ${style.text}`}
                             >
                                 <Award
-                                    size={22}
+                                    size={20}
                                     fill="currentColor"
                                     stroke="#fff"
                                     strokeWidth={1.2}
@@ -60,36 +61,35 @@ export const AuthorsByPeriod = ({ items }: AuthorsByPeriodProps) => {
                             </div>
 
                             {/* CARD */}
-                            <div className="relative z-10 flex items-center gap-4 bg-white/5 p-3 rounded-xl border border-white/10 transition-all duration-500 ease-in-out group-hover:translate-x-6 group-hover:bg-white/10 group-hover:border-white/65 shadow-lg cursor-pointer">
+                            <div className="relative z-10 flex items-center gap-3 min-[481px]:gap-4 bg-white/5 p-3 rounded-xl border border-white/10 transition-all duration-500 ease-in-out group-hover:translate-x-6 group-hover:bg-white/10 group-hover:border-white/65 shadow-lg cursor-pointer">
                                 <div className="relative shrink-0">
-                                    {/* Moldura da imagem */}
                                     <div
-                                        className={`w-12 h-12 rounded-full border-2 ${style.border} overflow-hidden shadow-inner`}
+                                        className={`w-10 h-10 min-[481px]:w-12 min-[481px]:h-12 rounded-full border-2 ${style.border} overflow-hidden shadow-inner shrink-0`}
                                     >
                                         <img
                                             src={getAuthorPhoto(item.author, index)}
                                             alt={item.author}
-                                            className="w-full h-full object-cover"
+                                            className="w-full h-full object-cover block"
                                         />
                                     </div>
 
                                     {/* Badge de posição */}
                                     <span
-                                        className={`pointer-events-none absolute -top-1 -left-1 z-20 flex h-5 w-5 items-center justify-center rounded-full ${style.badge} backdrop-blur-md text-[12px] font-bold text-white shadow-xl border border-white/55`}
+                                        className={`pointer-events-none absolute -top-1 -left-1 z-20 flex h-4 w-4 min-[481px]:h-5 min-[481px]:w-5 items-center justify-center rounded-full ${style.badge} backdrop-blur-md text-[10px] min-[481px]:text-[12px] font-bold text-white shadow-xl border border-white/55`}
                                     >
                                         {item.position}
                                     </span>
                                 </div>
 
                                 {/* Informações do autor */}
-                                <div className="flex flex-col items-start justify-center">
+                                <div className="flex flex-col items-start justify-center overflow-hidden">
                                     <span
-                                        className="text-white philosopher-bold text-lg leading-tight truncate max-w-40"
+                                        className="text-white philosopher-bold text-sm min-[481px]:text-base md:text-lg leading-tight truncate max-w-40"
                                         title={item.author}
                                     >
                                         {item.author}
                                     </span>
-                                    <p className="text-white/55 text-xs uppercase tracking-[0.15em] font-mono font-medium">
+                                    <p className="text-white/55 text-[10px] min-[481px]:text-xs uppercase tracking-[0.15em] font-mono font-medium">
                                         {item.totalBooks} {item.totalBooks === 1 ? "obra" : "obras"}
                                     </p>
                                 </div>
