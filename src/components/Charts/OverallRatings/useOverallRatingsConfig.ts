@@ -26,12 +26,14 @@ export const useOverallRatingsConfig = (data: OverallRatings[]) => {
     // ECharts
     const option = useMemo(
         () => ({
+            hoverLayerThreshold: 1000,
             tooltip: {
                 show: true,
                 trigger: "axis",
                 backgroundColor: "#1A1625",
                 borderColor: "rgba(255, 255, 255, 0.75)",
                 borderWidth: 1,
+                confine: true,
                 textStyle: {
                     color: "#F3E8FF",
                     fontSize: 12,
@@ -93,6 +95,9 @@ export const useOverallRatingsConfig = (data: OverallRatings[]) => {
                     barWidth: 30,
                     z: -1,
                     selectedMode: false,
+                    emphasis: {
+                        disabled: true,
+                    },
                     itemStyle: {
                         color: {
                             type: "linear",
@@ -116,9 +121,6 @@ export const useOverallRatingsConfig = (data: OverallRatings[]) => {
                         fontWeight: "bold",
                         fontFamily: "Philosopher",
                         distance: 5,
-                    },
-                    emphasis: {
-                        disabled: true,
                     },
                 },
             ],

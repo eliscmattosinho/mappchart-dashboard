@@ -14,6 +14,14 @@ body {
   font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
+canvas {
+  touch-action: none;
+}
+
+.echarts-for-react {
+  touch-action: pan-y;
+}
+
 img {
   display: inline-block;
   max-width: 100%;

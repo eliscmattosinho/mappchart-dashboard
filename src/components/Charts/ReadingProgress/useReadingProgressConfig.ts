@@ -11,10 +11,12 @@ export const useReadingProgressConfig = (
 
     const option = useMemo(
         () => ({
+            hoverLayerThreshold: 1000,
             tooltip: {
                 trigger: "item",
                 backgroundColor: "#1A1625",
                 borderColor: "rgba(255, 255, 255, 0.75)",
+                confine: true,
                 textStyle: { color: "#fff", fontSize: 12 },
                 show: hasData,
                 formatter: (params: CallbackDataParams) => {
