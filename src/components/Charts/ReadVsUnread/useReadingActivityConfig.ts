@@ -16,13 +16,15 @@ export const useReadingActivityConfig = (chartData: ReadVsUnreadItem[]) => {
     // Gráfico
     const option = useMemo(
         () => ({
+            hoverLayerThreshold: 1000,
             tooltip: {
                 trigger: "item",
                 backgroundColor: "#1A1625",
-                textStyle: { 
-                    color: "#fff", 
-                    fontSize: 12, 
-                    fontFamily: "Philosopher" 
+                confine: true,
+                textStyle: {
+                    color: "#fff",
+                    fontSize: 12,
+                    fontFamily: "Philosopher",
                 },
                 formatter: (params: CallbackDataParams) =>
                     `<b>${params.name}</b>: ${params.value} obras (${params.percent}%)`,
@@ -38,7 +40,7 @@ export const useReadingActivityConfig = (chartData: ReadVsUnreadItem[]) => {
                     label: { show: false },
                     selectedMode: false,
                     emphasis: {
-                        scale: true,
+                        scale: false,
                         itemStyle: {
                             shadowBlur: 10,
                             shadowOffsetX: 0,
@@ -72,7 +74,7 @@ export const useReadingActivityConfig = (chartData: ReadVsUnreadItem[]) => {
                 },
             ],
         }),
-        [stats]
+        [stats],
     );
 
     return { option, ...stats };

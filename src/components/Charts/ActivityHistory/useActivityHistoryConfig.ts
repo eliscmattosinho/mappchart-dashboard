@@ -5,11 +5,13 @@ import type { ActivityLineItem } from "../charts.types";
 export const useActivityHistoryConfig = (data: ActivityLineItem[]) => {
     return useMemo(
         () => ({
+            hoverLayerThreshold: 1000,
             tooltip: {
                 trigger: "axis",
                 backgroundColor: "#1A1625",
                 borderColor: "rgba(255, 255, 255, 0.1)",
                 borderWidth: 1,
+                confine: true,
                 textStyle: {
                     color: "#F3E8FF",
                     fontFamily: "Philosopher",
@@ -61,6 +63,9 @@ export const useActivityHistoryConfig = (data: ActivityLineItem[]) => {
                     smooth: true,
                     showSymbol: data.length === 1,
                     connectNulls: true,
+                    emphasis: {
+                        disabled: true,
+                    },
                     itemStyle: { color: "#A78BFA" },
                     lineStyle: {
                         width: 3,

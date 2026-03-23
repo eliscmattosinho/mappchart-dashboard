@@ -14,6 +14,7 @@ export const useAverageProgConfig = (data: AverageProgressByFormat[]) => {
 
     const option = useMemo(
         () => ({
+            hoverLayerThreshold: 1000,
             tooltip: {
                 show: true,
                 trigger: "axis",
@@ -22,6 +23,8 @@ export const useAverageProgConfig = (data: AverageProgressByFormat[]) => {
                 borderWidth: 1,
                 textStyle: { color: "#fff", fontSize: 12 },
                 axisPointer: { type: "shadow" },
+                confine: true,
+                enterable: false,
                 formatter: (params: CallbackDataParams[]) => {
                     const item = params[0];
                     return `💖 ${item.name}: ${item.value}% médio`;
