@@ -382,8 +382,13 @@ export const getAverageProgressByFormatData = (
     validEntries.forEach(({ format, readPages, totalPages }) => {
         const key = stats[format] ? format : "unknown";
 
-        const progress =
-            totalPages > 0 ? Math.min((readPages / totalPages) * 100, 100) : 0;
+        let progress = 0;
+
+        if (format === "ebook") {
+            progress = Math.min(readPages, 100);
+        } else if (totalPages > 0) {
+            progress = Math.min((readPages / totalPages) * 100, 100);
+        }
 
         stats[key].total += progress;
         stats[key].count++;
