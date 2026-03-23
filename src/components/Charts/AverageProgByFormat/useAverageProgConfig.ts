@@ -55,6 +55,7 @@ export const useAverageProgConfig = (data: AverageProgressByFormat[]) => {
                     data: sortedData.map((item) => item.average),
                     barWidth: 24,
                     z: -1,
+                    selectedMode: false,
                     itemStyle: {
                         color: {
                             type: "linear",
