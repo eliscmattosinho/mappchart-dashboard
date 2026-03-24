@@ -3,6 +3,7 @@ import { Sparkles } from "@components/Sparkles/Sparkles";
 import { useData } from "@hooks/useData";
 import Header from "@sections/Header/Header";
 import BooksGoal from "./BooksGoal/BooksGoal";
+import { DemoLink } from "./DemoLink/DemoLink";
 import FolderCarousel from "./FolderCarousel/FolderCarousel";
 import "./Hero.css";
 
@@ -82,6 +83,8 @@ export default function Hero() {
                 disabled={isLoading}
               />
             </div>
+
+            <DemoLink />
           </div>
         </div>
       </div>
