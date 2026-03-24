@@ -1,6 +1,6 @@
 import ChartContainer from "@components/ChartContainer/ChartContainer";
 import { Check, CheckCircle2, Copy, ListChecks } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import type { ReadingListProps } from "../charts.types";
 import BookProgress from "./BookProgress/BookProgress";
 
@@ -14,16 +14,22 @@ const ReadingList = ({ items }: ReadingListProps) => {
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [positions, setPositions] = useState<number[]>([]);
 
+  // Montagem inicial suave
   useEffect(() => {
     const raf = requestAnimationFrame(() => setIsMounted(true));
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  useEffect(() => {
-    const updatePositions = () => {
+  // Cálculo de posições otimizado (evita Layout Thrashing)
+  const updatePositions = useCallback(() => {
+    if (!containerRef.current) return;
+
+    // Agendamos a leitura para o próximo frame de renderização
+    requestAnimationFrame(() => {
       if (!containerRef.current) return;
 
-      const containerTop = containerRef.current.getBoundingClientRect().top;
+      const containerRect = containerRef.current.getBoundingClientRect();
+      const containerTop = containerRect.top;
 
       const newPositions = rowRefs.current.map((row) => {
         if (!row) return 0;
@@ -31,19 +37,32 @@ const ReadingList = ({ items }: ReadingListProps) => {
         return rect.top - containerTop + rect.height / 2;
       });
 
-      setPositions(newPositions);
-    };
+      // Só atualiza se houver mudança real para evitar re-renders infinitos
+      setPositions((prev) =>
+        JSON.stringify(prev) === JSON.stringify(newPositions)
+          ? prev
+          : newPositions,
+      );
+    });
+  }, []);
 
+  useEffect(() => {
+    // perf
+    const resizeObserver = new ResizeObserver(updatePositions);
+
+    if (containerRef.current) {
+      resizeObserver.observe(containerRef.current);
+    }
+
+    // Listener de scroll passivo (sem bloqueiar a thread principal)
+    window.addEventListener("scroll", updatePositions, { passive: true });
     updatePositions();
 
-    window.addEventListener("resize", updatePositions);
-    window.addEventListener("scroll", updatePositions);
-
     return () => {
-      window.removeEventListener("resize", updatePositions);
+      resizeObserver.disconnect();
       window.removeEventListener("scroll", updatePositions);
     };
-  }, [items]);
+  }, [items, updatePositions]);
 
   const handleCopy = (text: string, index: number) => {
     navigator.clipboard.writeText(text);
@@ -143,7 +162,7 @@ const ReadingList = ({ items }: ReadingListProps) => {
             <div className="flex flex-col gap-4">
               {items.map((book, index) => (
                 <div
-                  key={index}
+                  key={`${book.title}-${index}`}
                   ref={(el) => {
                     rowRefs.current[index] = el;
                   }}
@@ -186,7 +205,8 @@ const ReadingList = ({ items }: ReadingListProps) => {
                       className="flex-1 min-w-0 text-white/80 text-left font-medium text-base philosopher-regular leading-tight group-hover:text-white transition-colors truncate"
                       title={`${book.title} - ${book.author}`}
                     >
-                      {book.title} <span className="text-white/30 mx-1">—</span>{" "}
+                      {book.title}
+                      <span className="text-white/30 mx-1">—</span>
                       <span className="text-white/40 font-normal group-hover:text-white/60">
                         {book.author}
                       </span>
@@ -198,7 +218,7 @@ const ReadingList = ({ items }: ReadingListProps) => {
                         handleCopy(`${book.title} - ${book.author}`, index);
                       }}
                       title="Copiar título e autor"
-                      className="hidden md:flex shrink-0 ml-1 p-1.5 rounded-md hover:bg-white/10 text-white/20 hover:text-white/80 transition-all opacity-0 group-hover/info:opacity-100 cursor-pointer"
+                      className="hidden md:flex shrink-0 ml-1 p-1.5 rounded-md hover:bg-white/10 text-white/20 hover:text-white/80 transition-all lg:opacity-0 lg:group-hover/info:opacity-100 cursor-pointer"
                     >
                       {copiedIndex === index ? (
                         <Check size={14} className="text-green-400" />
@@ -209,14 +229,20 @@ const ReadingList = ({ items }: ReadingListProps) => {
                   </div>
 
                   {/* Rate */}
-                  <div className="flex justify-center order-2 md:order-3">
+                  <div
+                    className="flex justify-center order-2 md:order-3"
+                    title={book.rate ? "Avaliado" : "Não avaliado"}
+                  >
                     <Check
                       className={`transition-all duration-700 ease-out stroke-3 w-5 h-5 ${!isMounted ? "opacity-0 scale-0" : book.rate ? "text-white/70" : "text-white/35"}`}
                     />
                   </div>
 
                   {/* Review */}
-                  <div className="flex justify-center order-3 md:order-4">
+                  <div
+                    className="flex justify-center order-3 md:order-4"
+                    title={book.review ? "Resenhado" : "Não resenhado"}
+                  >
                     <Check
                       className={`transition-all duration-700 ease-out stroke-3 w-5 h-5 ${!isMounted ? "opacity-0 scale-0" : book.review ? "text-white/70" : "text-white/35"}`}
                     />
@@ -233,10 +259,10 @@ const ReadingList = ({ items }: ReadingListProps) => {
             <div
               key={index}
               className="absolute right-0 -translate-y-1/2"
-              style={{ top }}
+              style={{ top: `${top}px` }}
             >
-              <div className="relative flex items-center pointer-events-auto">
-                <div className="absolute inset-0 bg-linear-to-l from-transparent via-white/5 to-transparent backdrop-blur-[2px] rounded-md" />
+              <div className="relative flex items-center pointer-events-auto mr-2">
+                <div className="absolute inset-0 bg-white/5 backdrop-blur-[2px] rounded-md border border-white/5" />
 
                 <button
                   onClick={(e) => {
@@ -247,7 +273,7 @@ const ReadingList = ({ items }: ReadingListProps) => {
                     );
                   }}
                   title="Copiar título e autor"
-                  className="relative p-2 rounded-md text-white/55 hover:text-white/80 cursor-pointer"
+                  className="relative p-2 rounded-md text-white/55 active:text-white cursor-pointer"
                 >
                   {copiedIndex === index ? (
                     <Check size={14} className="text-green-400" />
@@ -264,4 +290,4 @@ const ReadingList = ({ items }: ReadingListProps) => {
   );
 };
 
-export default ReadingList;
+export default memo(ReadingList);

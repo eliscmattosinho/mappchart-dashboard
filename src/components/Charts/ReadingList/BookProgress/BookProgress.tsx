@@ -77,7 +77,7 @@ const BookProgress = ({
         />
       </svg>
 
-      <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-white/65 philosopher-bold tracking-tighter group-hover/progress:text-white/80 transition-colors pointer-events-none">
+      <span className="absolute inset-0 flex items-center justify-center text-[8px] font-bold text-white/65 philosopher-bold tracking-tighter group-hover/progress:text-white/80 transition-colors pointer-events-none">
         {displayLabel}
       </span>
     </div>

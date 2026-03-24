@@ -10,7 +10,7 @@ export const DemoLink = () => {
     <a
       href="#"
       onClick={handleClick}
-      className="-mt-4 font-mono text-white text-[12px] underline opacity-65 hover:opacity-100 transition-opacity cursor-pointer"
+      className="-mt-1 font-mono text-white text-center text-sm underline opacity-65 hover:opacity-100 transition-opacity cursor-pointer"
     >
       Não tenho dados, mas quero ver.
     </a>
