@@ -22,6 +22,12 @@ canvas {
   touch-action: pan-y;
 }
 
+.chart-container {
+  contain: strict;
+  width: 100%;
+  height: 400px;
+}
+
 img {
   display: inline-block;
   max-width: 100%;

@@ -1,6 +1,10 @@
-import ChartContainer from "@/components/ChartContainer/ChartContainer";
-import ReactECharts from "echarts-for-react";
+import { memo } from "react";
 import { BookOpen, Headphones } from "lucide-react";
+
+// Componentes de UI
+import ChartContainer from "@/components/ChartContainer/ChartContainer";
+import Chart from "@components/Charts/Chart";
+
 import type { ReadingProgressProps } from "../charts.types";
 import { useReadingProgressConfig } from "./useReadingProgressConfig";
 
@@ -20,16 +24,16 @@ const ReadingProgress = ({ data }: ReadingProgressProps) => {
             title="Progresso de leitura"
             icon={<BookOpen size={22} strokeWidth="1.2" />}
             infoText="Visão geral do progresso acumulado (Páginas e Áudio)"
-            className="flex-1 max-w-0"
+            className="flex-1 max-w-none"
         >
-            {/* Gráfico donut central */}
+            {/* Gráfico donut central otimizado */}
             <div className="h-38 w-full relative">
-                <ReactECharts
+                <Chart
                     option={option}
-                    style={{ height: "100%", width: "100%" }}
+                    height="100%"
+                    width="100%"
                     notMerge={true}
                     lazyUpdate={true}
-                    opts={{ renderer: "canvas" }}
                 />
             </div>
 
@@ -83,4 +87,4 @@ const ReadingProgress = ({ data }: ReadingProgressProps) => {
     );
 };
 
-export default ReadingProgress;
+export default memo(ReadingProgress);

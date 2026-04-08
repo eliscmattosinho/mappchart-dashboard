@@ -1,10 +1,11 @@
+import { memo } from "react";
 import { useDashboardMetrics } from "@hooks/useDashboardMetrics";
 import DashboardLayout from "./DashboardLayout";
 import EmptyState from "@components/EmptyState/EmptyState";
 
-export default function WeeklyContent() {
+function WeekContent() {
   const { badges, charts, stats, hasData, setSelectedShelf } =
-    useDashboardMetrics();
+    useDashboardMetrics("week");
 
   if (!hasData) {
     return (
@@ -21,3 +22,5 @@ export default function WeeklyContent() {
     />
   );
 }
+
+export default memo(WeekContent);

@@ -6,7 +6,7 @@ import "./FolderTabs.scss";
 export interface FolderTabItem {
   id: string;
   label: string;
-  content: React.ReactNode;
+  content?: React.ReactNode;
   color: string;
   textColor?: string;
 }
@@ -16,10 +16,11 @@ interface FolderTabsProps {
   defaultActive?: string;
   folderProps: Omit<FolderProps, "children" | "ear" | "color" | "textColor">;
   onChangeTab?: (id: string) => void;
+  customContent?: React.ReactNode; 
 }
 
 const FolderTabs: React.FC<FolderTabsProps> = memo(
-  ({ tabs, defaultActive, folderProps, onChangeTab }) => {
+  ({ tabs, defaultActive, folderProps, onChangeTab, customContent }) => {
     const [active, setActive] = useState(defaultActive ?? tabs[0]?.id);
 
     const activeTab = useMemo(
@@ -27,7 +28,6 @@ const FolderTabs: React.FC<FolderTabsProps> = memo(
       [tabs, active],
     );
 
-    // Clique
     const handleTabClick = (id: string) => {
       setActive(id);
       if (onChangeTab) {
@@ -43,7 +43,6 @@ const FolderTabs: React.FC<FolderTabsProps> = memo(
           {tabs.map((tab, index) => {
             const isActive = tab.id === active;
 
-            // Empilhamento visual
             let zIndex: number;
             if (isActive) {
               zIndex = 100;
@@ -81,7 +80,7 @@ const FolderTabs: React.FC<FolderTabsProps> = memo(
           textColor={activeTab.textColor ?? "#efefef"}
           ear={null}
         >
-          {activeTab.content}
+          {customContent ?? activeTab.content}
         </Folder>
       </div>
     );

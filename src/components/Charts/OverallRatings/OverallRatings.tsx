@@ -1,6 +1,10 @@
-import ChartContainer from "@/components/ChartContainer/ChartContainer";
-import ReactECharts from "echarts-for-react";
+import { memo } from "react";
 import { Ghost, Star } from "lucide-react";
+
+// Componentes de UI
+import ChartContainer from "@/components/ChartContainer/ChartContainer";
+import Chart from "@components/Charts/Chart";
+
 import type { OverallRatingsProps } from "../charts.types";
 import { useOverallRatingsConfig } from "./useOverallRatingsConfig";
 
@@ -13,12 +17,14 @@ const OverallRatings = ({ data }: OverallRatingsProps) => {
             icon={<Star size={22} strokeWidth="1.2" />}
             infoText="Visão geral das avaliações registradas no período"
         >
-            {/* Gráfico */}
+            {/* Gráfico Otimizado */}
             <div className="h-48 w-full">
-                <ReactECharts
+                <Chart
                     option={option}
-                    style={{ height: "100%", width: "100%" }}
+                    height="100%"
+                    width="100%"
                     lazyUpdate={true}
+                    notMerge={true}
                 />
             </div>
 
@@ -29,7 +35,7 @@ const OverallRatings = ({ data }: OverallRatingsProps) => {
                         <Ghost size={20} className="text-red-200/60" />
                     </div>
                     <div className="flex flex-col items-start justify-center gap-1">
-                        <p className="text-white/45 text-xs uppercase font-mono tracking-widest leading- text-leftnone">
+                        <p className="text-white/45 text-xs uppercase font-mono tracking-widest leading-none text-left">
                             Abandonados
                         </p>
                         <p className="text-white font-semibold text-sm leading-none">
@@ -48,4 +54,4 @@ const OverallRatings = ({ data }: OverallRatingsProps) => {
     );
 };
 
-export default OverallRatings;
+export default memo(OverallRatings);

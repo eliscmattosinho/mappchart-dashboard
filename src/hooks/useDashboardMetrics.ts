@@ -1,4 +1,4 @@
-import { TabContext } from "@contexts/Dashboard/TabContext";
+import { TabContext, type TabPeriod } from "@contexts/Dashboard/TabContext";
 import { DataContext } from "@contexts/DataContext";
 import { getDashboardBadges } from "@data/calculations/badges/getDashboardBadges";
 import { getDashboardCharts } from "@data/calculations/graphs/getDashboardCharts";
@@ -7,81 +7,68 @@ import { selectUniqueShelves } from "@data/selectors/byShelf";
 import { filterEntriesByPeriod } from "@utils/filterEntriesByPeriod";
 import { useContext, useEffect, useMemo, useState } from "react";
 
-/**
- * Hook para extração de métricas
- * -> Consome os dados normalizados e o período ativo para gerar badges, gráficos e stats
- */
-export const useDashboardMetrics = () => {
+export const useDashboardMetrics = (targetPeriod: TabPeriod) => {
   const dataContext = useContext(DataContext);
   const tabContext = useContext(TabContext);
 
   if (!dataContext || !tabContext) {
-    throw new Error(
-      "useDashboardMetrics deve ser usado dentro de DataProvider e TabProvider",
-    );
+    throw new Error("useDashboardMetrics deve ser usado dentro de Providers");
   }
 
   const { data: entries, updateStepStatus } = dataContext;
-  const { activeTab: period } = tabContext;
+  const { activeTab } = tabContext;
 
   const [selectedShelf, setSelectedShelf] = useState<string>("all");
-  const [prevPeriod, setPrevPeriod] = useState(period);
+  const [isProcessing, setIsProcessing] = useState(true);
 
-  if (period !== prevPeriod) {
-    setPrevPeriod(period);
-    setSelectedShelf("all");
-  }
-
-  useEffect(() => {
-    if (
-      entries &&
-      entries.length > 0 &&
-      typeof updateStepStatus === "function"
-    ) {
-      updateStepStatus("metrics", "active");
-
-      // Simula o tempo de geração visual (2.5s)
-      const timer = setTimeout(
-        () => updateStepStatus("metrics", "completed"),
-        2500,
-      );
-      return () => clearTimeout(timer);
-    }
-  }, [entries, updateStepStatus]);
-
-  // Filtra as entradas baseadas no utilitário de período (week, month, year)
+  // Filtro inicial (rápido)
   const filteredEntries = useMemo(() => {
     if (!entries || entries.length === 0) return [];
-    return filterEntriesByPeriod(entries, period);
-  }, [entries, period]);
+    return filterEntriesByPeriod(entries, targetPeriod);
+  }, [entries, targetPeriod]);
 
-  // Calcula os indicadores (Badges)
+  // Cálculos pesados (Badges, Stats, Charts)
   const shelves = useMemo(
     () => selectUniqueShelves(filteredEntries),
     [filteredEntries],
   );
-  const badges = useMemo(
-    () => getDashboardBadges(filteredEntries, period),
-    [filteredEntries, period],
-  );
 
-  // Calcula os dados brutos/cards (Stats)
-  const stats = useMemo(
-    () => getDashboardStats(filteredEntries),
-    [filteredEntries],
-  );
+  const badges = useMemo(() => {
+    return getDashboardBadges(filteredEntries, targetPeriod);
+  }, [filteredEntries, targetPeriod]);
 
-  // Calcula os dados dos gráficos e listas (Logic -> Charts UI)
-  const charts = useMemo(
-    () => getDashboardCharts(filteredEntries, period, selectedShelf, shelves),
-    [filteredEntries, period, selectedShelf, shelves],
-  );
+  const stats = useMemo(() => {
+    return getDashboardStats(filteredEntries);
+  }, [filteredEntries]);
+
+  const charts = useMemo(() => {
+    // maior gargalo. O ECharts gera opções complexas aqui.
+    return getDashboardCharts(
+      filteredEntries,
+      targetPeriod,
+      selectedShelf,
+      shelves,
+    );
+  }, [filteredEntries, targetPeriod, selectedShelf, shelves]);
+
+  // Efeito para reportar status sem travar a UI
+  useEffect(() => {
+    if (activeTab === targetPeriod && entries?.length > 0) {
+      // garantir que a transição de aba terminou
+      const timer = setTimeout(() => {
+        updateStepStatus?.("metrics", "completed");
+        setIsProcessing(false);
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [activeTab, targetPeriod, entries, updateStepStatus]);
 
   return {
     badges,
     stats,
     charts,
     setSelectedShelf,
+    isProcessing,
     hasData: filteredEntries.length > 0,
   };
 };

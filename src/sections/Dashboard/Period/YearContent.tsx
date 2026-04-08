@@ -1,10 +1,11 @@
+import { memo } from "react";
 import { useDashboardMetrics } from "@hooks/useDashboardMetrics";
 import DashboardLayout from "./DashboardLayout";
 import EmptyState from "@components/EmptyState/EmptyState";
 
-export default function YearContent() {
+function YearContent() {
   const { badges, charts, stats, hasData, setSelectedShelf } =
-    useDashboardMetrics();
+    useDashboardMetrics("year");
 
   if (!hasData) {
     return <EmptyState message="Nenhum dado foi encontrado para este ano." />;
@@ -19,3 +20,5 @@ export default function YearContent() {
     />
   );
 }
+
+export default memo(YearContent);

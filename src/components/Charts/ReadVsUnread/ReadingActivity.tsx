@@ -1,7 +1,11 @@
+import { memo } from "react";
+import { BookCheck } from "lucide-react";
+
+// Componentes de UI
 import ChartContainer from "@components/ChartContainer/ChartContainer";
 import ShelfFilter from "@components/FilterBar/ShelfFilter";
-import ReactECharts from "echarts-for-react";
-import { BookCheck } from "lucide-react";
+import Chart from "@components/Charts/Chart";
+
 import type { ReadVsUnreadProps } from "../charts.types";
 import { useReadingActivityConfig } from "./useReadingActivityConfig";
 
@@ -25,12 +29,13 @@ const ReadingActivity = ({ data, onShelfChange }: ReadVsUnreadProps) => {
                 />
             </div>
 
-            {/* Gráfico */}
             <div className="h-40 w-full relative">
-                <ReactECharts
+                <Chart
                     option={option}
-                    style={{ height: "100%", width: "100%" }}
+                    height="100%"
+                    width="100%"
                     lazyUpdate={true}
+                    notMerge={true}
                 />
             </div>
 
@@ -91,4 +96,4 @@ const ReadingActivity = ({ data, onShelfChange }: ReadVsUnreadProps) => {
     );
 };
 
-export default ReadingActivity;
+export default memo(ReadingActivity);

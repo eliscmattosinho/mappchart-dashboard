@@ -1,0 +1,11 @@
+.chart-container {
+  contain: layout size;
+
+  width: 100%;
+  position: relative;
+
+  .chart-placeholder {
+    background-color: rgba(0, 0, 0, 0.03);
+    border-radius: 4px;
+  }
+}
